@@ -22,7 +22,7 @@ namespace Employees
         private void AppDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             #if DEBUG   // In debug mode do not custom-handle the exception, let Visual Studio handle it
-
+            // smal comment
             e.Handled = false;
 
             #else
