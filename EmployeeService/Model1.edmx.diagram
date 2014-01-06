@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="84ab9a0eb1884f049c7ee884447a9833" Name="Diagram1" >
+        <EntityTypeShape EntityType="Model1.Employee" Width="2" PointX="4.375" PointY="2.25" />
+        <EntityTypeShape EntityType="Model1.Attendance_Transaction" Width="2" PointX="7.125" PointY="1.375" />
+        <EntityTypeShape EntityType="Model1.Monthly_Schedule" Width="1.875" PointX="7.125" PointY="4.25" />
+        <AssociationConnector Association="Model1.EmployeeAttendance_Transaction" />
+        <AssociationConnector Association="Model1.EmployeeMonthly_Schedule" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,246 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.ServiceModel;
+using System.Text;
+
+namespace EmployeeService
+{
+    // NOTE: You can use the "Rename"  command on the "Refactor" menu to change the class name "Service1" in code, svc and config file together.
+    // NOTE: In order to launch WCF Test Client for testing this service, please select Service1.svc or Service1.svc.cs at the Solution Explorer and start debugging.
+    public class Service1 : IService1
+    {
+        public List<IEmployee> getEmployees()
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IEmployee> emps = new List<IEmployee>();
+                foreach (var item in ctx.Employees.ToList())
+                {
+                    IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin);
+                    emps.Add(emp);
+                }
+                return emps;
+            }
+        }
+
+        public List<IAttendance_Transaction> getAttendance_TransactionByNameDate(int empID, DateTime date)
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IAttendance_Transaction> sstoreturn = new List<IAttendance_Transaction>();
+                foreach (var item in ctx.Attendance_Transaction.ToList())
+                {
+                    if (item.EmployeeId == empID && item.Transaction_Date.Day == date.Day && item.Transaction_Date.Month == date.Month && item.Transaction_Date.Year == date.Year)
+                    {
+                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
+                        sstoreturn.Add(tt);
+                    }
+                }
+                return sstoreturn;
+            }
+        }
+
+        public List<IAttendance_Transaction> getAtt_TransByTwoDays(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IAttendance_Transaction> sstoreturn = new List<IAttendance_Transaction>();
+                DateTime dateMinTwo = DateTime.Now.AddDays(-2);
+                foreach (var item in ctx.Attendance_Transaction.ToList())
+                {
+                    if (item.EmployeeId == empID && item.Transaction_Date >= dateMinTwo)
+                    {
+                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
+                        sstoreturn.Add(tt);
+                    }
+                }
+                return sstoreturn;
+            }
+        }
+
+        public List<IMonthly_Schedule> getMonthly_Schedule()
+        {
+            using (var ctx = new Model1Container())
+            {
+                return new List<IMonthly_Schedule>();
+            }
+        }
+
+        public IEmployee getEmployee(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int getStepedINCount(int CurrEmployeeId)
+        {
+            using (var ctx = new Model1Container())
+            {
+                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+
+                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_In)
+                    .Where(c => c.Transaction_Date >= currenteDate).Count();
+            }
+        }
+
+        public int getStepedOUTCount(int CurrEmployeeId)
+        {
+            using (var ctx = new Model1Container())
+            {
+                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+
+                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_Out)
+                    .Where(c => c.Transaction_Date >= currenteDate).Count();
+            }
+        }
+
+        int IService1.getCheckedIN(int CurrEmployeeId)
+        {
+            using (var ctx = new Model1Container())
+            {
+                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+
+                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_In)
+                    .Where(c => c.Transaction_Date >= currenteDate).Count();
+            }
+        }
+
+        int IService1.getCheckedOUT(int CurrEmployeeId)
+        {
+            using (var ctx = new Model1Container())
+            {
+                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+
+                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_Out)
+                    .Where(c => c.Transaction_Date >= currenteDate).Count();
+            }
+        }
+
+        public bool Enroll(byte[] Template, string firstName, string lastName, string email, DateTime startDate, bool isActive, DateTime deactiveDate, Employee_Type empType, int salary, bool isAmin, byte[] image)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Employee stud = new Employee() { First_Name = firstName, Last_Name = lastName, Email = email, FingurePrint = Template, Start_Date = startDate, Is_Active = isActive, Deactivate_Date = deactiveDate, Employee_Type = empType, Salary = salary, Is_Admin = isAmin, Image = image };
+                ctx.Employees.Add(stud);
+                ctx.SaveChanges();
+            }
+            return true;
+        }
+
+
+
+        public void checkIn(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Attendance_Transaction att = new Attendance_Transaction() { EmployeeId = empID, Is_Fixed = false, Transaction_Date = DateTime.Now, Transaction_Type = Transaction_Type.Check_In };
+                ctx.Attendance_Transaction.Add(att);
+                ctx.SaveChanges();
+            }
+        }
+
+        public void checkOut(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Attendance_Transaction att = new Attendance_Transaction() { EmployeeId = empID, Is_Fixed = false, Transaction_Date = DateTime.Now, Transaction_Type = Transaction_Type.Check_Out };
+                ctx.Attendance_Transaction.Add(att);
+                ctx.SaveChanges();
+            }
+        }
+
+        public void stepIn(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Attendance_Transaction att = new Attendance_Transaction() { EmployeeId = empID, Is_Fixed = false, Transaction_Date = DateTime.Now, Transaction_Type = Transaction_Type.Step_In };
+                ctx.Attendance_Transaction.Add(att);
+                ctx.SaveChanges();
+            }
+        }
+
+        public void stepOut(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Attendance_Transaction att = new Attendance_Transaction() { EmployeeId = empID, Is_Fixed = false, Transaction_Date = DateTime.Now, Transaction_Type = Transaction_Type.Step_Out };
+                ctx.Attendance_Transaction.Add(att);
+                ctx.SaveChanges();
+            }
+        }
+
+        public List<IEmployee> getDeveloperEmployees()
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IEmployee> emps = new List<IEmployee>();
+                foreach (var item in ctx.Employees.ToList())
+                {
+                    if (item.Employee_Type == Employee_Type.Developer)
+                    {
+                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin);
+                        emps.Add(emp);
+                    }
+                }
+                return emps;
+            }
+        }
+
+        public List<IEmployee> getTechnical_SupportEmployees()
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IEmployee> emps = new List<IEmployee>();
+                foreach (var item in ctx.Employees.ToList())
+                {
+                    if (item.Employee_Type == Employee_Type.Technical_Support)
+                    {
+                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin);
+                        emps.Add(emp);
+                    }
+                }
+                return emps;
+            }
+        }
+
+        public void newAttend(int empID, DateTime startDate, DateTime endDate, int startHour, int endHour, Schedule_Type type)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Monthly_Schedule mched = new Monthly_Schedule() { Start_Date = startDate, End_Date = endDate, Attend_Start_Time = startHour, Attend_End_Time = endHour, EmployeeId = empID, Schedule_Type = type };
+                ctx.Monthly_Schedule.Add(mched);
+                ctx.SaveChanges();
+            }
+        }
+
+
+
+
+        public void fixAttendanceTrans(int attendanceID, DateTime newDate)
+        {
+            using (var ctx = new Model1Container())
+            {
+                var attend = ctx.Attendance_Transaction.Find(attendanceID);
+                if (attend != null)
+                {
+                    attend.Transaction_Date = newDate;
+                    attend.Is_Fixed = true;
+                }
+                ctx.SaveChanges();
+            }
+        }
+
+
+        public void doSpecifiedAction(int empID, DateTime date, Transaction_Type type)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Attendance_Transaction att = new Attendance_Transaction() { EmployeeId = empID, Is_Fixed = true, Transaction_Date = date, Transaction_Type = type };
+                ctx.Attendance_Transaction.Add(att);
+                ctx.SaveChanges();
+            }
+        }
+    }
+}

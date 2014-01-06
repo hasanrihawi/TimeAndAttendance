@@ -1,0 +1,78 @@
+﻿<Window x:Class="Employees.attendance"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="attendance" 
+        Height="1043.725" Width="1479" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" FontSize="18" WindowState="Maximized" WindowStyle="None">
+    <Grid>
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Top" Margin="10">
+                <Image Source="/images/company-logo.png" Margin="10" Stretch="None"></Image>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Top" Margin="10">
+                <TextBlock Padding="5">please choose group of employees and then a range of date to set the attendance time</TextBlock>
+            </StackPanel>
+            <StackPanel Name="ss1" DockPanel.Dock="Left" Margin="20">
+                <GroupBox Padding="10"
+                  Height="{Binding ActualHeight, ElementName=ss1}">
+                    <StackPanel>
+                        <TextBlock Margin="5">please choose employee type to edit:</TextBlock>
+                        <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
+                        <WrapPanel>
+                            <Button Content="Check All" Margin="10" Padding="5" Click="Button_Click"></Button>
+                            <Button Content="UnCheck All" Margin="10" Padding="5" Click="Button_Click_1"></Button>
+                        </WrapPanel>
+                        <TextBlock Padding="5">select employees you want to add attendance time</TextBlock>
+                        <ListBox Name="emplist" Margin="5" Padding="5" SelectionChanged="emplist_SelectionChanged" Height="300" ScrollViewer.VerticalScrollBarVisibility="Visible">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Name="stkPanel" Orientation="Horizontal" Margin="10">
+                                        <CheckBox Name="ckbEmp" VerticalAlignment="Center"  Margin="0,0,5,0"/>
+                                        <TextBlock VerticalAlignment="Center">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0} {1}">
+                                                    <Binding Path="First_Name" />
+                                                    <Binding Path="Last_Name"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+            <StackPanel Name="ss2" DockPanel.Dock="Right" Margin="20,20,20,10">
+                <GroupBox Padding="10"
+                  Height="{Binding ActualHeight, ElementName=ss2}">
+                    <StackPanel>
+                        <TextBlock Margin="10,2" Text="Please choose multiple ranges of dates to determine schedules (use CTRL key):"></TextBlock>
+                        <Calendar Name="calender" SelectionMode="MultipleRange"  HorizontalAlignment="Left" Margin="10,10,0,10" >
+                            <!--<Calendar.RenderTransform>
+                                <ScaleTransform ScaleX="2.5" ScaleY="2.5" />
+                            </Calendar.RenderTransform>-->
+                        </Calendar>
+                        <TextBlock Margin="10,2" Text="Please choose type:"></TextBlock>
+                        <ComboBox Name="ScheduleTypeCB" Width="200" Margin="10,2" HorizontalAlignment="Left" ItemsSource="{Binding Schedule_Type}"></ComboBox>
+                        <TextBlock Margin="10,2" Text="Start Time:"></TextBlock>
+                        <WrapPanel Margin="10,2">
+                            <TextBox Width="40" Text="{Binding ElementName=timeSart, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="10" Padding="5" TextAlignment="Center"></TextBox>
+                            <!--<ComboBox Width="40" Margin="10"></ComboBox>-->
+                            <Slider Name="timeSart" VerticalAlignment="Center" Maximum="24" Minimum="1" Value="9" Width="500" Margin="10" IsSnapToTickEnabled="True" TickFrequency="1"/>
+                        </WrapPanel>
+                        <TextBlock Text="End Time:" Margin="10,2"></TextBlock>
+                        <WrapPanel Margin="10,2">
+                            <TextBox Width="40" Text="{Binding ElementName=timeEnd, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="10" Padding="5" TextAlignment="Center"></TextBox>
+                            <!--<ComboBox Width="40" Margin="10"></ComboBox>-->
+                            <Slider Name="timeEnd" Maximum="24" VerticalAlignment="Center" Minimum="1" Value="19" Width="500" Margin="10" IsSnapToTickEnabled="True" TickFrequency="1"/>
+                        </WrapPanel>
+                        <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                            <Button Content="Exit" Margin="10" Padding="5" Click="Button_Click_3"></Button>
+                            <Button Name="btnaddAttend" Content="Add Attendance +" Margin="10" Padding="5" Button.IsDefault ="True"  Click="Button_Click_2"></Button>
+                        </WrapPanel>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

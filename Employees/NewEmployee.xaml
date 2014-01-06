@@ -1,0 +1,73 @@
+﻿<Window x:Class="Employees.NewEmployee"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NewEmployee"
+        Height="800" Width="1000" WindowStartupLocation="CenterScreen" WindowStyle="None" Loaded="Window_Loaded" FontSize="18" WindowState="Maximized">
+    <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top">
+            <Image Source="/images/company-logo.png" Margin="10" Stretch="None"></Image>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <WrapPanel Margin="20" HorizontalAlignment="Right">
+                <Button Content="Cancel" Margin="10" Click="Button_Click" IsCancel="true" Padding="5"></Button>
+                <Button Name="addEmpBtn" IsEnabled="False" Content="Save Employee" Margin="10" Click="addEmpBtn_Click" IsDefault="True" Padding="5"></Button>
+            </WrapPanel>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Left" Margin="10">
+            <GroupBox Header="Employee FingurePrint " Padding="10">
+                <StackPanel Margin="10">
+                    <TextBlock>Please Scan Your Fingure...</TextBlock>
+                    <Image Name="scanedpic" Source="/images/scan_fingure.gif" Width="300" Height="300" Stretch="Uniform"></Image>
+                    <TextBlock Name="neededtxt">Fingure Print Samples Needed 4</TextBlock>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Right" Margin="10">
+            <GroupBox Header="Employee Information " Padding="20">
+                    <DockPanel>
+                    <StackPanel>
+                        <TextBlock>size preferred about 256 * 256</TextBlock>
+                        <Image Name="empImage" Source="/images/unknown-person.jpg" Width="300" Stretch="UniformToFill" Margin="10"></Image>
+                        <Button Content="browse" Height="35" Width="70" Padding="4" Click="Button_Click_1"></Button>
+                    </StackPanel>
+                    <Grid >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="155"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock  Grid.Column="0" Grid.Row="0" Padding="5" Margin="5">First Name:</TextBlock>
+                        <TextBox Name="firstNametb" Width="178" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Left" Padding="5" Margin="5,5,0,5"></TextBox>
+                        <TextBlock  Grid.Column="0" Grid.Row="1" Padding="5" Margin="5">Last Name:</TextBlock>
+                        <TextBox Name="lastNametb" Width="178" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" Padding="5" Margin="5,5,0,5"/>
+                        <TextBlock Margin="5" Grid.Column="0" Grid.Row="2" Padding="5" >Email:</TextBlock>
+                        <TextBox Name="emailtb" Width="367" Grid.Column="1" Grid.Row="2" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></TextBox>
+                        <TextBlock Margin="5" Grid.Column="0" Grid.Row="3" Padding="5">Type:</TextBlock>
+                        <ComboBox Name="empTypecb" Width="215" Grid.Column="1" Grid.Row="3" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></ComboBox>
+                        <!--<TextBlock Margin="5" Grid.Column="0" Grid.Row="4" Padding="5">Start Date:</TextBlock>
+                    <DatePicker Name="startDateDP" Grid.Column="1" Grid.Row="4" Margin="5" Padding="5" FirstDayOfWeek="Monday"/>-->
+                        <!--<TextBlock Margin="5,5,5,0" Grid.Column="0" Grid.Row="5" Padding="5" Height="34" VerticalAlignment="Top">Is Active:</TextBlock>
+                    <CheckBox Name="isActivechb" Margin="5,15" Grid.Column="1" Grid.Row="5" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>
+                    <TextBlock Margin="5" Grid.Column="0" Grid.Row="6" Padding="5">Deactivate Date:</TextBlock>
+                    <DatePicker Name="deactiveDateDP" Grid.Column="1" Grid.Row="6" Margin="5" Padding="5"/>
+                    <TextBlock Margin="5" Grid.Column="0" Grid.Row="7" Padding="5">Salary:</TextBlock>
+                    <TextBox Name="salarytb" Width="211" Grid.Column="1" Grid.Row="7" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></TextBox>-->
+                        <!--<TextBlock Margin="5" Grid.Column="0" Grid.Row="8" Padding="5">Is Admin:</TextBlock>
+                        <CheckBox Name="isAdminchb" Margin="5,15" Grid.Column="1" Grid.Row="8" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>-->
+                    </Grid>
+                    </DockPanel>
+            </GroupBox>
+        </StackPanel>
+    </DockPanel>
+</Window>

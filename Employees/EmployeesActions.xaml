@@ -1,0 +1,50 @@
+﻿<Window x:Class="Employees.EmployeesActions"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EmployeesActions"
+        Height="434" Width="985" Loaded="Window_Loaded" WindowStyle="None" WindowState="Maximized" FontSize="18">
+    <Grid>
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Top" Margin="10">
+                <Image Source="/images/company-logo.png" Margin="10" Stretch="None"></Image>
+            </StackPanel>
+            <StackPanel Name="sbEmp" DockPanel.Dock="Top">
+                <ListBox Name="employeeLB" HorizontalAlignment="Stretch"
+                     Width="{Binding ActualWidth, ElementName=sbEmp}"
+                   Height="{Binding ActualHeight, ElementName=sbEmp}"
+                     >
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Height="Auto" Width="Auto" Background="#E6E6E6" Margin="10">
+                                <StackPanel.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Fix An Action" Click="MenuItem_Click"></MenuItem>
+                                        <MenuItem Header="Edit Profile" Click="MenuItem_Click_1"></MenuItem>
+                                        <MenuItem Header="Activate Employee"></MenuItem>
+                                        <MenuItem Header="Deactivate Employee" IsEnabled="{Binding Is_Active}"></MenuItem>
+                                        <MenuItem Header="Monthly Report"></MenuItem>
+                                        <MenuItem Header="Delete Employee"></MenuItem>
+                                    </ContextMenu>
+                                </StackPanel.ContextMenu>
+                                <Image x:Name="imgBlock" IsManipulationEnabled="True" Source="{Binding Image}" Height="90" Width="90" Margin="5"></Image>
+                                <TextBlock TextAlignment="Center" Margin="5">
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0} {1}">
+                                            <Binding Path="First_Name" />
+                                            <Binding Path="Last_Name"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

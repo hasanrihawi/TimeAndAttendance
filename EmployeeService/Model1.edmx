@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Model1.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityContainer Name="Model1StoreContainer">
+    <EntitySet Name="Employees" EntityType="Model1.Store.Employees" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Attendance_Transaction" EntityType="Model1.Store.Attendance_Transaction" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Monthly_Schedule" EntityType="Model1.Store.Monthly_Schedule" store:Type="Tables" Schema="dbo" />
+    <AssociationSet Name="EmployeeAttendance_Transaction" Association="Model1.Store.EmployeeAttendance_Transaction">
+      <End Role="Employee" EntitySet="Employees" />
+      <End Role="Attendance_Transaction" EntitySet="Attendance_Transaction" />
+    </AssociationSet>
+    <AssociationSet Name="EmployeeMonthly_Schedule" Association="Model1.Store.EmployeeMonthly_Schedule">
+      <End Role="Employee" EntitySet="Employees" />
+      <End Role="Monthly_Schedule" EntitySet="Monthly_Schedule" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Employees">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="First_Name" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Last_Name" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Email" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="FingurePrint" Type="varbinary(max)" Nullable="false" />
+    <Property Name="Start_Date" Type="datetime" Nullable="false" />
+    <Property Name="Is_Active" Type="bit" Nullable="false" />
+    <Property Name="Deactivate_Date" Type="datetime" Nullable="false" />
+    <Property Name="Image" Type="varbinary(max)" Nullable="true" />
+    <Property Name="Employee_Type" Type="int" Nullable="false" />
+    <Property Name="Salary" Type="int" Nullable="false" />
+    <Property Name="Is_Admin" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Attendance_Transaction">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Transaction_Date" Type="datetime" Nullable="false" />
+    <Property Name="Transaction_Type" Type="int" Nullable="false" />
+    <Property Name="Is_Fixed" Type="bit" Nullable="false" />
+    <Property Name="EmployeeId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Monthly_Schedule">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Start_Date" Type="datetime" Nullable="false" />
+    <Property Name="End_Date" Type="datetime" Nullable="false" />
+    <Property Name="Attend_Start_Time" Type="int" Nullable="false" />
+    <Property Name="Attend_End_Time" Type="int" Nullable="false" />
+    <Property Name="Schedule_Type" Type="int" Nullable="false" />
+    <Property Name="EmployeeId" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="EmployeeAttendance_Transaction">
+    <End Role="Employee" Type="Model1.Store.Employees" Multiplicity="1" />
+    <End Role="Attendance_Transaction" Type="Model1.Store.Attendance_Transaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Attendance_Transaction">
+        <PropertyRef Name="EmployeeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="EmployeeMonthly_Schedule">
+    <End Role="Employee" Type="Model1.Store.Employees" Multiplicity="1" />
+    <End Role="Monthly_Schedule" Type="Model1.Store.Monthly_Schedule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Monthly_Schedule">
+        <PropertyRef Name="EmployeeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="Model1" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" annotation:UseStrongSpatialTypes="false">
+        <EntityContainer Name="Model1Container" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Employees" EntityType="Model1.Employee" />
+          <EntitySet Name="Attendance_Transaction" EntityType="Model1.Attendance_Transaction" />
+          <EntitySet Name="Monthly_Schedule" EntityType="Model1.Monthly_Schedule" />
+          <AssociationSet Name="EmployeeAttendance_Transaction" Association="Model1.EmployeeAttendance_Transaction">
+            <End Role="Employee" EntitySet="Employees" />
+            <End Role="Attendance_Transaction" EntitySet="Attendance_Transaction" />
+          </AssociationSet>
+          <AssociationSet Name="EmployeeMonthly_Schedule" Association="Model1.EmployeeMonthly_Schedule">
+            <End Role="Employee" EntitySet="Employees" />
+            <End Role="Monthly_Schedule" EntitySet="Monthly_Schedule" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="First_Name" Type="String" Nullable="false" />
+          <Property Name="Last_Name" Type="String" Nullable="false" />
+          <Property Name="Email" Type="String" Nullable="false" />
+          <Property Name="FingurePrint" Type="Binary" Nullable="false" />
+          <Property Name="Start_Date" Type="DateTime" Nullable="false" />
+          <Property Name="Is_Active" Type="Boolean" Nullable="false" />
+          <Property Name="Deactivate_Date" Type="DateTime" Nullable="false" />
+          <Property Name="Image" Type="Binary" Nullable="true" />
+          <Property Name="Employee_Type" Type="Model1.Employee_Type" Nullable="false" />
+          <Property Name="Salary" Type="Int32" Nullable="false" />
+          <Property Name="Is_Admin" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Attendance_Transaction" Relationship="Model1.EmployeeAttendance_Transaction" FromRole="Employee" ToRole="Attendance_Transaction" />
+          <NavigationProperty Name="Monthly_Schedule" Relationship="Model1.EmployeeMonthly_Schedule" FromRole="Employee" ToRole="Monthly_Schedule" />
+        </EntityType>
+        <EntityType Name="Attendance_Transaction">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Transaction_Date" Type="DateTime" Nullable="false" />
+          <Property Name="Transaction_Type" Type="Model1.Transaction_Type" Nullable="false" />
+          <Property Name="Is_Fixed" Type="Boolean" Nullable="false" />
+          <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Employee" Relationship="Model1.EmployeeAttendance_Transaction" FromRole="Attendance_Transaction" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="Monthly_Schedule">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Start_Date" Type="DateTime" Nullable="false" />
+          <Property Name="End_Date" Type="DateTime" Nullable="false" />
+          <Property Name="Attend_Start_Time" Type="Int32" Nullable="false" />
+          <Property Name="Attend_End_Time" Type="Int32" Nullable="false" />
+          <Property Name="Schedule_Type" Type="Model1.Schedule_Type" Nullable="false" />
+          <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Employee" Relationship="Model1.EmployeeMonthly_Schedule" FromRole="Monthly_Schedule" ToRole="Employee" />
+        </EntityType>
+        <Association Name="EmployeeAttendance_Transaction">
+          <End Type="Model1.Employee" Role="Employee" Multiplicity="1" />
+          <End Type="Model1.Attendance_Transaction" Role="Attendance_Transaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Attendance_Transaction">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EmployeeMonthly_Schedule">
+          <End Type="Model1.Employee" Role="Employee" Multiplicity="1" />
+          <End Type="Model1.Monthly_Schedule" Role="Monthly_Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Monthly_Schedule">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EnumType Name="Employee_Type">
+          <Member Name="Developer" Value="1" />
+          <Member Name="Technical_Support" Value="2" />
+        </EnumType>
+        <EnumType Name="Transaction_Type">
+          <Member Name="Check_In" Value="1" />
+          <Member Name="Check_Out" Value="2" />
+          <Member Name="Step_In" Value="3" />
+          <Member Name="Step_Out" Value="4" />
+          <Member Name="Extend" Value="5" />
+        </EnumType>
+        <EnumType Name="Schedule_Type">
+          <Member Name="Attendance" Value="1" />
+          <Member Name="Weekend" Value="2" />
+          <Member Name="holiday" Value="3" />
+          <Member Name="Vacation" Value="4" />
+          <Member Name="leave" Value="5" />
+        </EnumType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+    <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Model1StoreContainer" CdmEntityContainer="Model1Container">
+    <EntitySetMapping Name="Employees">
+      <EntityTypeMapping TypeName="IsTypeOf(Model1.Employee)">
+        <MappingFragment StoreEntitySet="Employees">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="First_Name" ColumnName="First_Name" />
+          <ScalarProperty Name="Last_Name" ColumnName="Last_Name" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="FingurePrint" ColumnName="FingurePrint" />
+          <ScalarProperty Name="Start_Date" ColumnName="Start_Date" />
+          <ScalarProperty Name="Is_Active" ColumnName="Is_Active" />
+          <ScalarProperty Name="Deactivate_Date" ColumnName="Deactivate_Date" />
+          <ScalarProperty Name="Image" ColumnName="Image" />
+          <ScalarProperty Name="Employee_Type" ColumnName="Employee_Type" />
+          <ScalarProperty Name="Salary" ColumnName="Salary" />
+          <ScalarProperty Name="Is_Admin" ColumnName="Is_Admin" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Attendance_Transaction">
+      <EntityTypeMapping TypeName="IsTypeOf(Model1.Attendance_Transaction)">
+        <MappingFragment StoreEntitySet="Attendance_Transaction">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Transaction_Date" ColumnName="Transaction_Date" />
+          <ScalarProperty Name="Transaction_Type" ColumnName="Transaction_Type" />
+          <ScalarProperty Name="Is_Fixed" ColumnName="Is_Fixed" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Monthly_Schedule">
+      <EntityTypeMapping TypeName="IsTypeOf(Model1.Monthly_Schedule)">
+        <MappingFragment StoreEntitySet="Monthly_Schedule">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Start_Date" ColumnName="Start_Date" />
+          <ScalarProperty Name="End_Date" ColumnName="End_Date" />
+          <ScalarProperty Name="Attend_Start_Time" ColumnName="Attend_Start_Time" />
+          <ScalarProperty Name="Attend_End_Time" ColumnName="Attend_End_Time" />
+          <ScalarProperty Name="Schedule_Type" ColumnName="Schedule_Type" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping></edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+        <DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
