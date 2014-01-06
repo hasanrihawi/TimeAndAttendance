@@ -106,7 +106,7 @@ namespace Employees
             IAttendance_Transaction stepIn = new IAttendance_Transaction();
             IAttendance_Transaction stepOut = new IAttendance_Transaction();
             IAttendance_Transaction lastItem = new IAttendance_Transaction();
-
+            
 
             #region get the first checkIn today
 

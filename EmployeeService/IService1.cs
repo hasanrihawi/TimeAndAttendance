@@ -50,7 +50,8 @@ namespace EmployeeService
         void fixAttendanceTrans(int attendanceID, DateTime newDate);
         [OperationContract]
         void doSpecifiedAction(int empID, DateTime date, Transaction_Type type);
-
+        [OperationContract]
+        IAttendance_Transaction getLastAction(int empID);
 
         // TODO: Add your service operations here
     }

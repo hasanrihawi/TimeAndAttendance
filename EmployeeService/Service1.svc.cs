@@ -242,5 +242,20 @@ namespace EmployeeService
                 ctx.SaveChanges();
             }
         }
+
+
+        public IAttendance_Transaction getLastAction(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+                List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
+                    .Where(c => c.Transaction_Date >= DateTime.Now.AddDays(-1)).ToList();
+                temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                Attendance_Transaction at = temp.Last();
+                IAttendance_Transaction newAtt = new IAttendance_Transaction(at.Id, at.Transaction_Date, at.Transaction_Type, at.Is_Fixed, at.EmployeeId);
+                return newAtt;
+            }
+        }
     }
 }
