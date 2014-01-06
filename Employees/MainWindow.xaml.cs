@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
+using System.Security;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -382,15 +383,25 @@ namespace Employees
             startTimer(5);
 
 
-            //System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", EncryptUtil.GetPassword());
-            //string message = string.Format("You have checked in at {0}",DateTime.Now);
-            //MailMessage mail = new MailMessage("REDACTED","REDACTED@example.com","Check in",message);
+            System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
+            string message = string.Format("You have checked in at {0}",DateTime.Now);
+            MailMessage mail = new MailMessage("REDACTED","REDACTED@example.com","Check in",message);
             //NetworkCredential auth = new NetworkCredential("REDACTED",secur
-            //SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
-            //client.EnableSsl = true;
-            //mail.IsBodyHtml = true;
-            //client.Credentials = SMTPUserInfo;
-            //client.Send(mail);
+            SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
+            client.EnableSsl = true;
+            mail.IsBodyHtml = true;
+            client.Credentials = SMTPUserInfo;
+            client.Send(mail);
+        }
+
+        public static SecureString GetPassword(string clearPass = "REDACTED")
+        {
+            SecureString pass = new SecureString();
+            for (int i = 0; i < clearPass.Length; i += 2)
+            {
+                pass.AppendChar(clearPass[i]);
+            }
+            return pass;
         }
 
         private void startTimer(int sec)
