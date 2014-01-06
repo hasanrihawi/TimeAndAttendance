@@ -250,11 +250,15 @@ namespace EmployeeService
             {
                 DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
-                    .Where(c => c.Transaction_Date >= DateTime.Now.AddDays(-1)).ToList();
+                    .Where(c => c.Transaction_Date >= currenteDate).ToList();
                 temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
-                Attendance_Transaction at = temp.Last();
-                IAttendance_Transaction newAtt = new IAttendance_Transaction(at.Id, at.Transaction_Date, at.Transaction_Type, at.Is_Fixed, at.EmployeeId);
-                return newAtt;
+                Attendance_Transaction at = temp.LastOrDefault();
+                if (at != null)
+                {
+                    IAttendance_Transaction newAtt = new IAttendance_Transaction(at.Id, at.Transaction_Date, at.Transaction_Type, at.Is_Fixed, at.EmployeeId);
+                    return newAtt;
+                }
+                return null;
             }
         }
     }

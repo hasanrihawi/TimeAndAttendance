@@ -655,6 +655,12 @@ namespace Employees.ServiceReference1 {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/doSpecifiedAction", ReplyAction="http://tempuri.org/IService1/doSpecifiedActionResponse")]
         System.Threading.Tasks.Task doSpecifiedActionAsync(int empID, System.DateTime date, Employees.ServiceReference1.Transaction_Type type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLastAction", ReplyAction="http://tempuri.org/IService1/getLastActionResponse")]
+        Employees.ServiceReference1.IAttendance_Transaction getLastAction(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLastAction", ReplyAction="http://tempuri.org/IService1/getLastActionResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction> getLastActionAsync(int empID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -834,6 +840,14 @@ namespace Employees.ServiceReference1 {
         
         public System.Threading.Tasks.Task doSpecifiedActionAsync(int empID, System.DateTime date, Employees.ServiceReference1.Transaction_Type type) {
             return base.Channel.doSpecifiedActionAsync(empID, date, type);
+        }
+        
+        public Employees.ServiceReference1.IAttendance_Transaction getLastAction(int empID) {
+            return base.Channel.getLastAction(empID);
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction> getLastActionAsync(int empID) {
+            return base.Channel.getLastActionAsync(empID);
         }
     }
 }

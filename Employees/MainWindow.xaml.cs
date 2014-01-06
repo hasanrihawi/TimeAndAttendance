@@ -198,9 +198,11 @@ namespace Employees
             int chechedOut = 0;
             int countStepIn = 0;
             int countStepOut = 0;
+            IAttendance_Transaction lastAction = null;
             try
             {
                 Service1Client empService = new Service1Client();
+                lastAction = empService.getLastAction(FingerprintCapturer.CurrEmployee.Id);
                 chechedIn = empService.getCheckedIN(FingerprintCapturer.CurrEmployee.Id);
                 chechedOut = empService.getCheckedOUT(FingerprintCapturer.CurrEmployee.Id);
                 countStepIn = empService.getStepedINCount(FingerprintCapturer.CurrEmployee.Id);
@@ -238,76 +240,34 @@ namespace Employees
                     adminMI.IsEnabled = false;
                     btnEmps.IsEnabled = true;
                 }
-                #region logic for check in && check out
-                if (chechedIn == chechedOut)
+                if (lastAction ==null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
                 {
-                    btnCheckOut.Visibility = Visibility.Hidden;
                     btnCheckIn.Visibility = Visibility.Visible;
-                    //btnCheckOut.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    btnCheckIn.Visibility = Visibility.Hidden;
-                    if (chechedIn > chechedOut)
-                    {
-                        btnCheckIn.Visibility = Visibility.Hidden;
-                        btnCheckOut.Visibility = Visibility.Visible;
-                    }
-                    else
-                    {
-                        btnCheckIn.Visibility = Visibility.Visible;
-                        btnCheckOut.Visibility = Visibility.Hidden;
-                    }
-                }
-                //if (chechedIn == 0)
-                //{
-                //    btnCheckIn.Visibility = Visibility.Visible;
-                //    btnCheckOut.Visibility = Visibility.Hidden;
-                //}
-                //else
-                //{
-                //    btnCheckIn.Visibility = Visibility.Hidden;
-                //    btnCheckOut.Visibility = Visibility.Visible;
-                //}
-                //if (chechedIn != 0)
-                //{
-                //    btnCheckIn.Visibility = Visibility.Hidden;
-                //}
-                //if (chechedOut != 0)
-                //{
-                //    btnCheckOut.Visibility = Visibility.Hidden;
-                //}
-                #endregion
-                #region logic for step in && step out
-                if (chechedIn != 0 && chechedOut < chechedIn)
-                {
-                    if (countStepIn == countStepOut)
-                    {
-                        btnStepIn.Visibility = Visibility.Hidden;
-                        btnStepOut.Visibility = Visibility.Visible;
-                        btnCheckOut.Visibility = Visibility.Visible;
-                    }
-                    else
-                    {
-                        btnCheckOut.Visibility = Visibility.Hidden;
-                        if (countStepOut > countStepIn)
-                        {
-                            btnStepOut.Visibility = Visibility.Hidden;
-                            btnStepIn.Visibility = Visibility.Visible;
-                        }
-                        else
-                        {
-                            btnStepOut.Visibility = Visibility.Visible;
-                            btnStepIn.Visibility = Visibility.Hidden;
-                        }
-                    }
-                }
-                else
-                {
+                    btnCheckOut.Visibility = Visibility.Hidden;
                     btnStepOut.Visibility = Visibility.Hidden;
                     btnStepIn.Visibility = Visibility.Hidden;
                 }
-                #endregion
+                else if (lastAction.Transaction_Type == Transaction_Type.Check_In)
+                {
+                    btnCheckIn.Visibility = Visibility.Hidden;
+                    btnCheckOut.Visibility = Visibility.Visible;
+                    btnStepOut.Visibility = Visibility.Visible;
+                    btnStepIn.Visibility = Visibility.Hidden;
+                }
+                else if (lastAction.Transaction_Type == Transaction_Type.Step_Out)
+                {
+                    btnCheckIn.Visibility = Visibility.Hidden;
+                    btnCheckOut.Visibility = Visibility.Hidden;
+                    btnStepOut.Visibility = Visibility.Hidden;
+                    btnStepIn.Visibility = Visibility.Visible;
+                }
+                else if (lastAction.Transaction_Type == Transaction_Type.Step_In)
+                {
+                    btnCheckIn.Visibility = Visibility.Hidden;
+                    btnCheckOut.Visibility = Visibility.Visible;
+                    btnStepOut.Visibility = Visibility.Visible;
+                    btnStepIn.Visibility = Visibility.Hidden;
+                }
                 spActions.Visibility = Visibility.Visible;
                 infoSP.Visibility = Visibility.Visible;
             }));
