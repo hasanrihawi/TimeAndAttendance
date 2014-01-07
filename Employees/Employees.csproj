@@ -130,6 +130,9 @@
     <Compile Include="fixAnAction.xaml.cs">
       <DependentUpon>fixAnAction.xaml</DependentUpon>
     </Compile>
+    <Compile Include="mainHeader.xaml.cs">
+      <DependentUpon>mainHeader.xaml</DependentUpon>
+    </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Compile>
@@ -227,6 +230,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="fixAnAction.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="mainHeader.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

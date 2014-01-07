@@ -4,16 +4,8 @@
         xmlns:d="clr-namespace:Employees"
         Title="fixAction" Height="460" Width="876" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" WindowState="Maximized" FontSize="18" WindowStyle="None">
     <DockPanel Margin="30">
-        <StackPanel DockPanel.Dock="Top" Margin="10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="200"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="200"/>
-                </Grid.ColumnDefinitions>
-                <Image Grid.Column="1" Source="/images/company-logo.png" Margin="10" Stretch="None" HorizontalAlignment="Center"></Image>
-                <d:watch Grid.Column="2" Width="180" DockPanel.Dock="Right"></d:watch>
-            </Grid>
+        <StackPanel DockPanel.Dock="Top" Margin="0">
+            <d:mainHeader></d:mainHeader>
         </StackPanel>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Padding="10" TextWrapping="WrapWithOverflow">These show your actions by last two days you can fix any action you want and it will be marked as fixed :</TextBlock>

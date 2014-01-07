@@ -261,5 +261,28 @@ namespace EmployeeService
                 return null;
             }
         }
+
+
+        public void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin)
+        {
+            using (var ctx = new Model1Container())
+            {
+                var emp = ctx.Employees.Find(empID);
+                if (emp != null)
+                {
+                    emp.First_Name = First_Name;
+                    emp.Last_Name = Last_Name;
+                    emp.Email = Email;
+                    emp.Start_Date = Start_Date;
+                    emp.Is_Active = Is_Active;
+                    emp.Deactivate_Date = Deactivate_Date;
+                    emp.Image = Image;
+                    emp.Employee_Type = Employee_Type;
+                    emp.Salary = Salary;
+                    emp.Is_Admin = Is_Admin;
+                }
+                ctx.SaveChanges();
+            }
+        }
     }
 }

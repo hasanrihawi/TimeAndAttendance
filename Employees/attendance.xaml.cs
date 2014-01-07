@@ -29,7 +29,6 @@ namespace Employees
         {
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
             empTypeCB.SelectedItem = Employee_Type.All;
-
             ScheduleTypeCB.ItemsSource = Enum.GetValues(typeof(Schedule_Type));
             ScheduleTypeCB.SelectedItem = Schedule_Type.Attendance;
             //Employee_Type status;

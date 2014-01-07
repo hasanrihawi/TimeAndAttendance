@@ -26,16 +26,7 @@
                 </Menu>
             </StackPanel>
             <StackPanel DockPanel.Dock="Top" Margin="0">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="250"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="250"/>
-                    </Grid.ColumnDefinitions>
-                    <Image Grid.Column="1" Source="/images/company-logo.png" Margin="0" Stretch="None" HorizontalAlignment="Center"></Image>
-                    <d:watch Grid.Column="2" Width="180" DockPanel.Dock="Right" HorizontalAlignment="Center" Margin="0,0,20,30"></d:watch>
-                    <TextBlock Name="txtDate" Grid.Column="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="10"></TextBlock>
-                </Grid>
+                <d:mainHeader></d:mainHeader>
             </StackPanel>
             <StackPanel Name="spScanFingre" DockPanel.Dock="Top" Margin="20">
                 <GroupBox>

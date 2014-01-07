@@ -175,7 +175,6 @@ namespace Employees
 
         private void Vertify()
         {
-
             #region calculateWorkHours
             calculateWorkHours();
             Application.Current.Dispatcher.BeginInvoke(new Action(() =>
@@ -193,30 +192,19 @@ namespace Employees
                 }
             }));
             #endregion
-
-            //Attendance_Transaction stepIn;
-            //Attendance_Transaction stepOut;
-            int chechedIn = 0;
-            int chechedOut = 0;
-            int countStepIn = 0;
-            int countStepOut = 0;
             IAttendance_Transaction lastAction = null;
+            #region get last action
             try
             {
                 Service1Client empService = new Service1Client();
                 lastAction = empService.getLastAction(FingerprintCapturer.CurrEmployee.Id);
-                chechedIn = empService.getCheckedIN(FingerprintCapturer.CurrEmployee.Id);
-                chechedOut = empService.getCheckedOUT(FingerprintCapturer.CurrEmployee.Id);
-                countStepIn = empService.getStepedINCount(FingerprintCapturer.CurrEmployee.Id);
-                countStepOut = empService.getStepedOUTCount(FingerprintCapturer.CurrEmployee.Id);
                 empService.Close();
             }
             catch (Exception)
             {
                 MessageBox.Show("There is a problem in connection to the server...");
             }
-
-
+            #endregion
             Application.Current.Dispatcher.BeginInvoke(new Action(() =>
             {
                 mainLabel.Text = string.Format("{0} {1}", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
@@ -242,6 +230,7 @@ namespace Employees
                     adminMI.IsEnabled = false;
                     btnEmps.IsEnabled = true;
                 }
+                #region logic for check in && check out && step in && step out
                 if (lastAction ==null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
                 {
                     btnCheckIn.Visibility = Visibility.Visible;
@@ -270,6 +259,7 @@ namespace Employees
                     btnStepOut.Visibility = Visibility.Visible;
                     btnStepIn.Visibility = Visibility.Hidden;
                 }
+                #endregion
                 spActions.Visibility = Visibility.Visible;
                 infoSP.Visibility = Visibility.Visible;
             }));
@@ -298,7 +288,6 @@ namespace Employees
 
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            txtDate.Text = DateTime.Now.ToLongDateString();
             Capturer = new DPFP.Capture.Capture();				// Create a capture operation.
             //adminMI.IsEnabled = false;
             if (null != Capturer)
@@ -440,7 +429,7 @@ namespace Employees
         {
         }
 
-        private void sendEmail(Transaction_Type type)
+        private async void sendEmail(Transaction_Type type)
         {
             System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
             string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(),type.ToString(), DateTime.Now);
@@ -450,7 +439,7 @@ namespace Employees
             client.EnableSsl = true;
             mail.IsBodyHtml = true;
             client.Credentials = SMTPUserInfo;
-            client.Send(mail);
+            await client.SendMailAsync(mail);
         }
 
         //public DataTable ConvertToDataTable<T>(IList<T> data)

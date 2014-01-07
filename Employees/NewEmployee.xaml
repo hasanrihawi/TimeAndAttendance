@@ -5,16 +5,8 @@
         Title="NewEmployee"
         Height="800" Width="1000" WindowStartupLocation="CenterScreen" WindowStyle="None" Loaded="Window_Loaded" FontSize="18" WindowState="Maximized">
     <DockPanel LastChildFill="True">
-        <StackPanel DockPanel.Dock="Top" Margin="10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="200"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="200"/>
-                </Grid.ColumnDefinitions>
-                <Image Grid.Column="1" Source="/images/company-logo.png" Margin="10" Stretch="None" HorizontalAlignment="Center"></Image>
-                <d:watch Grid.Column="2" Width="180" DockPanel.Dock="Right"></d:watch>
-            </Grid>
+        <StackPanel DockPanel.Dock="Top" Margin="0">
+            <d:mainHeader></d:mainHeader>
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom">
             <WrapPanel Margin="20" HorizontalAlignment="Right">

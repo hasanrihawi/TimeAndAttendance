@@ -170,14 +170,13 @@ namespace Employees
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "JPEG Files (*.jpeg)|*.jpeg|PNG Files (*.png)|*.png|JPG Files (*.jpg)|*.jpg|GIF Files (*.gif)|*.gif";
+            dialog.Filter = "Images (*.jpg, *.jpeg, *.png, *.gif)|*.jpg;*.jpeg;*.png;*.gif";
             dialog.Title = "Please select an image file to encrypt.";
             if (dialog.ShowDialog().Value == true)
             {
                 imagefileName = dialog.FileName;
                 empImage.Source = new BitmapImage(new Uri(imagefileName));
             }
-
         }
     } 
 }

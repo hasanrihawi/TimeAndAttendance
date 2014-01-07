@@ -188,72 +188,44 @@ namespace Employees
 
         private void vertify()
         {
-            int chechedIn = 0;
-            int chechedOut = 0;
-            int countStepIn = 0;
-            int countStepOut = 0;
+            IAttendance_Transaction lastAction = null;
             try
             {
                 Service1Client empService = new Service1Client();
-                chechedIn = empService.getCheckedIN(FingerprintCapturer.CurrEmployee.Id);
-                chechedOut = empService.getCheckedOUT(FingerprintCapturer.CurrEmployee.Id);
-                countStepIn = empService.getStepedINCount(FingerprintCapturer.CurrEmployee.Id);
-                countStepOut = empService.getStepedOUTCount(FingerprintCapturer.CurrEmployee.Id);
+                lastAction = empService.getLastAction(FingerprintCapturer.CurrEmployee.Id);
                 empService.Close();
             }
             catch (Exception)
             {
                 MessageBox.Show("There is a problem in connection to the server...");
             }
-            #region logic for check in && check out
-            if (chechedIn == chechedOut)
+            #region logic for check in && check out && step in && step out
+            if (lastAction == null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
             {
-                btnCheckOut.Visibility = Visibility.Hidden;
                 btnCheckIn.Visibility = Visibility.Visible;
-                //btnCheckOut.Visibility = Visibility.Visible;
+                btnCheckOut.Visibility = Visibility.Hidden;
+                btnStepOut.Visibility = Visibility.Hidden;
+                btnStepIn.Visibility = Visibility.Hidden;
             }
-            else
+            else if (lastAction.Transaction_Type == Transaction_Type.Check_In)
             {
                 btnCheckIn.Visibility = Visibility.Hidden;
-                if (chechedIn > chechedOut)
-                {
-                    btnCheckIn.Visibility = Visibility.Hidden;
-                    btnCheckOut.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    btnCheckIn.Visibility = Visibility.Visible;
-                    btnCheckOut.Visibility = Visibility.Hidden;
-                }
+                btnCheckOut.Visibility = Visibility.Visible;
+                btnStepOut.Visibility = Visibility.Visible;
+                btnStepIn.Visibility = Visibility.Hidden;
             }
-            #endregion
-            #region logic for step in && step out
-            if (chechedIn != 0 && chechedOut < chechedIn)
+            else if (lastAction.Transaction_Type == Transaction_Type.Step_Out)
             {
-                if (countStepIn == countStepOut)
-                {
-                    btnStepIn.Visibility = Visibility.Hidden;
-                    btnStepOut.Visibility = Visibility.Visible;
-                    btnCheckOut.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    btnCheckOut.Visibility = Visibility.Hidden;
-                    if (countStepOut > countStepIn)
-                    {
-                        btnStepOut.Visibility = Visibility.Hidden;
-                        btnStepIn.Visibility = Visibility.Visible;
-                    }
-                    else
-                    {
-                        btnStepOut.Visibility = Visibility.Visible;
-                        btnStepIn.Visibility = Visibility.Hidden;
-                    }
-                }
-            }
-            else
-            {
+                btnCheckIn.Visibility = Visibility.Hidden;
+                btnCheckOut.Visibility = Visibility.Hidden;
                 btnStepOut.Visibility = Visibility.Hidden;
+                btnStepIn.Visibility = Visibility.Visible;
+            }
+            else if (lastAction.Transaction_Type == Transaction_Type.Step_In)
+            {
+                btnCheckIn.Visibility = Visibility.Hidden;
+                btnCheckOut.Visibility = Visibility.Visible;
+                btnStepOut.Visibility = Visibility.Visible;
                 btnStepIn.Visibility = Visibility.Hidden;
             }
             #endregion

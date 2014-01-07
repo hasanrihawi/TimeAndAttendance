@@ -4,16 +4,8 @@
         xmlns:d="clr-namespace:Employees"
         Title="fixAnAction" Height="620.1" Width="1138.667" WindowState="Maximized" Loaded="Window_Loaded" WindowStyle="None" FontSize="18">
     <DockPanel>
-        <StackPanel DockPanel.Dock="Top" Margin="10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="200"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="200"/>
-                </Grid.ColumnDefinitions>
-                <Image Grid.Column="1" Source="/images/company-logo.png" Margin="10" Stretch="None" HorizontalAlignment="Center"></Image>
-                <d:watch Grid.Column="2" Width="180" DockPanel.Dock="Right"></d:watch>
-            </Grid>
+        <StackPanel DockPanel.Dock="Top" Margin="0">
+            <d:mainHeader></d:mainHeader>
         </StackPanel>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Margin="20" TextWrapping="Wrap">Here you can fix the last action if you have forgot to do it in the correct time so choose the correct time and day for the last action and click on it</TextBlock>

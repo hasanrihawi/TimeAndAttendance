@@ -1,4 +1,5 @@
 ﻿using Employees.ServiceReference1;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -22,10 +23,20 @@ namespace Employees
     public partial class employeeDetails : Window
     {
         IEmployee emp;
+        public string imagefileName = string.Empty;
         public employeeDetails(IEmployee ss)
         {
             InitializeComponent();
             emp = ss;
+        }
+
+        public byte[] getByteArrayFromImage(BitmapImage imageC)
+        {
+            MemoryStream memStream = new MemoryStream();
+            JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(imageC));
+            encoder.Save(memStream);
+            return memStream.GetBuffer();
         }
 
         public BitmapImage getImageFromBytearray(byte[] imageData)
@@ -68,6 +79,23 @@ namespace Employees
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
+        }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog dialog = new OpenFileDialog();
+            dialog.Filter = "Images (*.jpg, *.jpeg, *.png, *.gif)|*.jpg;*.jpeg;*.png;*.gif";
+            dialog.Title = "Please select an image file to encrypt.";
+            if (dialog.ShowDialog().Value == true)
+            {
+                imagefileName = dialog.FileName;
+                profileImage.Source = new BitmapImage(new Uri(imagefileName));
+            }
+        }
+
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            
         }
     }
 }
