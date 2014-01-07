@@ -1,6 +1,8 @@
 ﻿using Employees.ServiceReference1;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -296,6 +298,7 @@ namespace Employees
 
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            txtDate.Text = DateTime.Now.ToLongDateString();
             Capturer = new DPFP.Capture.Capture();				// Create a capture operation.
             //adminMI.IsEnabled = false;
             if (null != Capturer)
@@ -341,17 +344,7 @@ namespace Employees
             Vertify();
             empService.Close();
             startTimer(5);
-
-
-            System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
-            string message = string.Format("You have checked in at {0}",DateTime.Now);
-            MailMessage mail = new MailMessage("REDACTED","REDACTED@example.com","Check in",message);
-            //NetworkCredential auth = new NetworkCredential("REDACTED",secur
-            SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
-            client.EnableSsl = true;
-            mail.IsBodyHtml = true;
-            client.Credentials = SMTPUserInfo;
-            client.Send(mail);
+            sendEmail(Transaction_Type.Check_In);
         }
 
         public static SecureString GetPassword(string clearPass = "REDACTED")
@@ -378,6 +371,7 @@ namespace Employees
             Vertify();
             empService.Close();
             startTimer(5);
+            sendEmail(Transaction_Type.Check_Out);
         }
 
         private void btnStepOut_Click(object sender, RoutedEventArgs e)
@@ -387,6 +381,7 @@ namespace Employees
             Vertify();
             empService.Close();
             startTimer(5);
+            sendEmail(Transaction_Type.Step_Out);
         }
 
         private void btnStepIn_Click(object sender, RoutedEventArgs e)
@@ -396,6 +391,7 @@ namespace Employees
             Vertify();
             empService.Close();
             startTimer(5);
+            sendEmail(Transaction_Type.Step_In);
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)
@@ -439,5 +435,40 @@ namespace Employees
             Vertify();
             startTimer(20);
         }
+
+        private void btnExtend_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void sendEmail(Transaction_Type type)
+        {
+            System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
+            string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(),type.ToString(), DateTime.Now);
+            MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, type.ToString(), message);
+            //NetworkCredential auth = new NetworkCredential("REDACTED",secur
+            SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
+            client.EnableSsl = true;
+            mail.IsBodyHtml = true;
+            client.Credentials = SMTPUserInfo;
+            client.Send(mail);
+        }
+
+        //public DataTable ConvertToDataTable<T>(IList<T> data)
+        //{
+        //    PropertyDescriptorCollection properties =
+        //       TypeDescriptor.GetProperties(typeof(T));
+        //    DataTable table = new DataTable();
+        //    foreach (PropertyDescriptor prop in properties)
+        //        table.Columns.Add(prop.Name, Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType);
+        //    foreach (T item in data)
+        //    {
+        //        DataRow row = table.NewRow();
+        //        foreach (PropertyDescriptor prop in properties)
+        //            row[prop.Name] = prop.GetValue(item) ?? DBNull.Value;
+        //        table.Rows.Add(row);
+        //    }
+        //    return table;
+
+        //}
     }
 }

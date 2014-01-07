@@ -39,6 +39,10 @@ namespace Employees
                 Service1Client empService = new Service1Client();
                 emplist.ItemsSource = await empService.getEmployeesAsync();
                 empService.Close();
+                foreach (var item in emplist.Items)
+                {
+                    emplist.ScrollIntoView(item);
+                }
             }
             catch (Exception)
             {
@@ -57,18 +61,30 @@ namespace Employees
                     Service1Client empService = new Service1Client();
                     emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
                     empService.Close();
+                    foreach (var item in emplist.Items)
+                    {
+                        emplist.ScrollIntoView(item);
+                    }
                 }
                 else if (status == Employee_Type.Technical_Support)
                 {
                     Service1Client empService = new Service1Client();
                     emplist.ItemsSource = await empService.getTechnical_SupportEmployeesAsync();
                     empService.Close();
+                    foreach (var item in emplist.Items)
+                    {
+                        emplist.ScrollIntoView(item);
+                    }
                 }
                 else
                 {
                     Service1Client empService = new Service1Client();
                     emplist.ItemsSource = await empService.getEmployeesAsync();
                     empService.Close();
+                    foreach (var item in emplist.Items)
+                    {
+                        emplist.ScrollIntoView(item);
+                    }
                 }
             }
             catch (Exception)
@@ -97,10 +113,9 @@ namespace Employees
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             int count = emplist.Items.Count;
-            for (int i = 0; i < count; i++)
+            foreach (var item in emplist.Items)
             {
-
-                ListBoxItem myListBoxItem = (ListBoxItem)(emplist.ItemContainerGenerator.ContainerFromIndex(i));
+                ListBoxItem myListBoxItem = (ListBoxItem)(emplist.ItemContainerGenerator.ContainerFromItem(item));
                 ContentPresenter myContentPresenter = FindVisualChild<ContentPresenter>(myListBoxItem);
                 DataTemplate myDataTemplate = myContentPresenter.ContentTemplate;
                 CheckBox target = (CheckBox)myDataTemplate.FindName("ckbEmp", myContentPresenter);
@@ -111,19 +126,14 @@ namespace Employees
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
             int count = emplist.Items.Count;
-            for (int i = 0; i < count; i++)
+            foreach (var item in emplist.Items)
             {
-                ListBoxItem myListBoxItem = (ListBoxItem)(emplist.ItemContainerGenerator.ContainerFromIndex(i));
+                ListBoxItem myListBoxItem = (ListBoxItem)(emplist.ItemContainerGenerator.ContainerFromItem(item));
                 ContentPresenter myContentPresenter = FindVisualChild<ContentPresenter>(myListBoxItem);
                 DataTemplate myDataTemplate = myContentPresenter.ContentTemplate;
                 CheckBox target = (CheckBox)myDataTemplate.FindName("ckbEmp", myContentPresenter);
                 target.IsChecked = false;
             }
-        }
-
-        private void emplist_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            //IEmployee ss = (IEmployee)emplist.SelectedItem;
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
