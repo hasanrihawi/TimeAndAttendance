@@ -78,7 +78,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_In)
                     .Where(c => c.Transaction_Date >= currenteDate).Count();
@@ -89,7 +89,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_Out)
                     .Where(c => c.Transaction_Date >= currenteDate).Count();
@@ -100,7 +100,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_In)
                     .Where(c => c.Transaction_Date >= currenteDate).Count();
@@ -111,7 +111,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_Out)
                     .Where(c => c.Transaction_Date >= currenteDate).Count();
@@ -248,7 +248,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                DateTime currenteDate = DateTime.UtcNow.Date.AddDays(-2);
+                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
                     .Where(c => c.Transaction_Date >= currenteDate).ToList();
                 temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
@@ -282,6 +282,19 @@ namespace EmployeeService
                     emp.Is_Admin = Is_Admin;
                 }
                 ctx.SaveChanges();
+            }
+        }
+
+
+        public bool getExtendOrNot(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                DateTime currenteDate = DateTime.Now;
+                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID).Where(c => c.Transaction_Type == Transaction_Type.Extend)
+                    .Where(c => c.Transaction_Date.Day == currenteDate.Day)
+                    .Where(c => c.Transaction_Date.Month == currenteDate.Month)
+                    .Where(c => c.Transaction_Date.Year == currenteDate.Year).Count() > 0;
             }
         }
     }

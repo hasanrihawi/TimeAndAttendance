@@ -39,7 +39,7 @@ namespace Employees
                 hour = 0;
             }
             DateTime day = DateTime.Now;
-            if (cbDay.SelectedValue.ToString() == "Yesterday")
+            if (cbDay.SelectedIndex == 1)
             {
                 day = day.AddDays(-1);
             }

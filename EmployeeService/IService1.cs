@@ -37,6 +37,8 @@ namespace EmployeeService
         [OperationContract]
         int getStepedOUTCount(int CurrEmployeeId);
         [OperationContract]
+        bool getExtendOrNot(int empID);
+        [OperationContract]
         void checkIn(int empID);
         [OperationContract]
         void checkOut(int empID);
