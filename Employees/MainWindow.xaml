@@ -14,10 +14,13 @@
                     </MenuItem>
                     <MenuItem Name="adminMI" Header="Admin">
                         <MenuItem Header="New Employee" Click="MenuItem_Click" Command=""></MenuItem>
-                        <MenuItem Header="Attendance Schedule" Click="MenuItem_Click_1" Command=""></MenuItem>
+                        <MenuItem Header="Add Attendance Schedules" Click="MenuItem_Click_1" Command=""></MenuItem>
+                        <MenuItem Header="View Attendance Schedules" Click="MenuItem_Click_6" Command=""></MenuItem>
+                        <MenuItem Header="Monthly Reports"></MenuItem>
                         <MenuItem Header="Employees" Click="MenuItem_Click_2" Command=""></MenuItem>
                     </MenuItem>
                     <MenuItem Name="btnEmps" Header="Employee">
+                        <MenuItem Header="Edit Profile" Click="MenuItem_Click_5"></MenuItem>
                         <MenuItem Header="Fix Action" Click="MenuItem_Click_4"></MenuItem>
                     </MenuItem>
                     <MenuItem Header="Help">

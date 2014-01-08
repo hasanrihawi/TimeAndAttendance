@@ -44,7 +44,9 @@
   </xs:element>
   <xs:element name="getMonthly_Schedule">
     <xs:complexType>
-      <xs:sequence />
+      <xs:sequence>
+        <xs:element minOccurs="0" name="empID" type="xs:int" />
+      </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="getMonthly_ScheduleResponse">
@@ -172,6 +174,20 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="getExtendOrNot">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="empID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getExtendOrNotResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="getExtendOrNotResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="checkIn">
     <xs:complexType>
       <xs:sequence>
@@ -276,6 +292,28 @@
       <xs:sequence>
         <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getLastActionResult" nillable="true" type="q11:IAttendance_Transaction" />
       </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="updateEmployeeInformation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="empID" type="xs:int" />
+        <xs:element minOccurs="0" name="First_Name" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Last_Name" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Start_Date" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="Is_Active" type="xs:boolean" />
+        <xs:element minOccurs="0" name="Deactivate_Date" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="Image" nillable="true" type="xs:base64Binary" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="Employee_Type" type="q12:Employee_Type" />
+        <xs:element minOccurs="0" name="Salary" type="xs:int" />
+        <xs:element minOccurs="0" name="Is_Admin" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="updateEmployeeInformationResponse">
+    <xs:complexType>
+      <xs:sequence />
     </xs:complexType>
   </xs:element>
 </xs:schema>

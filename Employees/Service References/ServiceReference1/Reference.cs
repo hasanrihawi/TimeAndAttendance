@@ -561,10 +561,10 @@ namespace Employees.ServiceReference1 {
         System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAtt_TransByTwoDaysAsync(int empID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getMonthly_Schedule", ReplyAction="http://tempuri.org/IService1/getMonthly_ScheduleResponse")]
-        Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule();
+        Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule(int empID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getMonthly_Schedule", ReplyAction="http://tempuri.org/IService1/getMonthly_ScheduleResponse")]
-        System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync();
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync(int empID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/Enroll", ReplyAction="http://tempuri.org/IService1/EnrollResponse")]
         bool Enroll(byte[] Template, string firstName, string lastName, string email, System.DateTime startDate, bool isActive, System.DateTime deactiveDate, Employees.ServiceReference1.Employee_Type empType, int salary, bool isAmin, byte[] image);
@@ -614,6 +614,12 @@ namespace Employees.ServiceReference1 {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getStepedOUTCount", ReplyAction="http://tempuri.org/IService1/getStepedOUTCountResponse")]
         System.Threading.Tasks.Task<int> getStepedOUTCountAsync(int CurrEmployeeId);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getExtendOrNot", ReplyAction="http://tempuri.org/IService1/getExtendOrNotResponse")]
+        bool getExtendOrNot(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getExtendOrNot", ReplyAction="http://tempuri.org/IService1/getExtendOrNotResponse")]
+        System.Threading.Tasks.Task<bool> getExtendOrNotAsync(int empID);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/checkIn", ReplyAction="http://tempuri.org/IService1/checkInResponse")]
         void checkIn(int empID);
         
@@ -661,6 +667,12 @@ namespace Employees.ServiceReference1 {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLastAction", ReplyAction="http://tempuri.org/IService1/getLastActionResponse")]
         System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction> getLastActionAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/updateEmployeeInformation", ReplyAction="http://tempuri.org/IService1/updateEmployeeInformationResponse")]
+        void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/updateEmployeeInformation", ReplyAction="http://tempuri.org/IService1/updateEmployeeInformationResponse")]
+        System.Threading.Tasks.Task updateEmployeeInformationAsync(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -714,12 +726,12 @@ namespace Employees.ServiceReference1 {
             return base.Channel.getAtt_TransByTwoDaysAsync(empID);
         }
         
-        public Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule() {
-            return base.Channel.getMonthly_Schedule();
+        public Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule(int empID) {
+            return base.Channel.getMonthly_Schedule(empID);
         }
         
-        public System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync() {
-            return base.Channel.getMonthly_ScheduleAsync();
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync(int empID) {
+            return base.Channel.getMonthly_ScheduleAsync(empID);
         }
         
         public bool Enroll(byte[] Template, string firstName, string lastName, string email, System.DateTime startDate, bool isActive, System.DateTime deactiveDate, Employees.ServiceReference1.Employee_Type empType, int salary, bool isAmin, byte[] image) {
@@ -786,6 +798,14 @@ namespace Employees.ServiceReference1 {
             return base.Channel.getStepedOUTCountAsync(CurrEmployeeId);
         }
         
+        public bool getExtendOrNot(int empID) {
+            return base.Channel.getExtendOrNot(empID);
+        }
+        
+        public System.Threading.Tasks.Task<bool> getExtendOrNotAsync(int empID) {
+            return base.Channel.getExtendOrNotAsync(empID);
+        }
+        
         public void checkIn(int empID) {
             base.Channel.checkIn(empID);
         }
@@ -848,6 +868,14 @@ namespace Employees.ServiceReference1 {
         
         public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction> getLastActionAsync(int empID) {
             return base.Channel.getLastActionAsync(empID);
+        }
+        
+        public void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin) {
+            base.Channel.updateEmployeeInformation(empID, First_Name, Last_Name, Email, Start_Date, Is_Active, Deactivate_Date, Image, Employee_Type, Salary, Is_Admin);
+        }
+        
+        public System.Threading.Tasks.Task updateEmployeeInformationAsync(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin) {
+            return base.Channel.updateEmployeeInformationAsync(empID, First_Name, Last_Name, Email, Start_Date, Is_Active, Deactivate_Date, Image, Employee_Type, Salary, Is_Admin);
         }
     }
 }

@@ -223,7 +223,16 @@ namespace Employees
                     btnEmps.IsEnabled = true;
                 }
                 #endregion
-                #region logic for check in && check out && step in && step out
+                #region logic for check in && check out && step in && step out && extend
+                empService = new Service1Client();
+                if (empService.getExtendOrNot(FingerprintCapturer.CurrEmployee.Id))
+                {
+                    btnExtend.Visibility = Visibility.Hidden;
+                }
+                else
+                {
+                    btnExtend.Visibility = Visibility.Visible;
+                }
                 if (lastAction ==null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
                 {
                     btnCheckIn.Visibility = Visibility.Visible;
@@ -323,7 +332,7 @@ namespace Employees
             empService.checkIn(FingerprintCapturer.CurrEmployee.Id);
             Vertify();
             empService.Close();
-            startTimer(5);
+            startTimer(1);
             sendEmail(Transaction_Type.Check_In);
         }
 
@@ -350,7 +359,7 @@ namespace Employees
             empService.checkOut(FingerprintCapturer.CurrEmployee.Id);
             Vertify();
             empService.Close();
-            startTimer(5);
+            startTimer(1);
             sendEmail(Transaction_Type.Check_Out);
         }
 
@@ -360,7 +369,7 @@ namespace Employees
             empService.stepOut(FingerprintCapturer.CurrEmployee.Id);
             Vertify();
             empService.Close();
-            startTimer(5);
+            startTimer(1);
             sendEmail(Transaction_Type.Step_Out);
         }
 
@@ -370,7 +379,7 @@ namespace Employees
             empService.stepIn(FingerprintCapturer.CurrEmployee.Id);
             Vertify();
             empService.Close();
-            startTimer(5);
+            startTimer(1);
             sendEmail(Transaction_Type.Step_In);
         }
 
@@ -400,6 +409,7 @@ namespace Employees
             EmployeesActions emps = new EmployeesActions();
             emps.ShowDialog();
             startTimer(20);
+            Vertify();
         }
 
         private void MenuItem_Click_3(object sender, RoutedEventArgs e)
@@ -420,6 +430,10 @@ namespace Employees
         {
             Service1Client empService = new Service1Client();
             empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, DateTime.Now, Transaction_Type.Extend);
+            Vertify();
+            empService.Close();
+            startTimer(1);
+            sendEmail(Transaction_Type.Extend);
         }
 
         private async void sendEmail(Transaction_Type type)
@@ -433,6 +447,19 @@ namespace Employees
             mail.IsBodyHtml = true;
             client.Credentials = SMTPUserInfo;
             await client.SendMailAsync(mail);
+        }
+
+        private void MenuItem_Click_5(object sender, RoutedEventArgs e)
+        {
+            employeeDetails emd = new employeeDetails(FingerprintCapturer.CurrEmployee);
+            emd.ShowDialog();
+            Vertify();
+        }
+
+        private void MenuItem_Click_6(object sender, RoutedEventArgs e)
+        {
+            employeeSchedule empsschedule = new employeeSchedule();
+            empsschedule.ShowDialog();
         }
     }
 }

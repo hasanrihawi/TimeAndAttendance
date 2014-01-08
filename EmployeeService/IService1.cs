@@ -19,7 +19,7 @@ namespace EmployeeService
         [OperationContract]
         List<IAttendance_Transaction> getAtt_TransByTwoDays(int empID);
         [OperationContract]
-        List<IMonthly_Schedule> getMonthly_Schedule();
+        List<IMonthly_Schedule> getMonthly_Schedule(int empID);
         [OperationContract]
         bool Enroll(byte[] Template, string firstName, string lastName, string email, DateTime startDate, Boolean isActive, DateTime deactiveDate, Employee_Type empType, int salary, Boolean isAmin, byte[] image);
         [OperationContract]

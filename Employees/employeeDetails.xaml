@@ -46,10 +46,10 @@
                         <DatePicker Name="startDateDP" Grid.Column="1" Grid.Row="4" Margin="5" Padding="5"/>
                         <TextBlock Margin="5,5,5,0" Grid.Column="0" Grid.Row="5" Padding="5" Height="34" VerticalAlignment="Top">Is Active:</TextBlock>
                         <CheckBox Name="isActivechb" Margin="5,15" Grid.Column="1" Grid.Row="5" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>
-                        <TextBlock Margin="5" Grid.Column="0" Grid.Row="6" Padding="5">Deactivate Date:</TextBlock>
-                        <DatePicker Name="deactiveDateDP" Grid.Column="1" Grid.Row="6" Margin="5" Padding="5"/>
-                        <TextBlock Margin="5" Grid.Column="0" Grid.Row="7" Padding="5">Salary:</TextBlock>
-                        <TextBox Name="salarytb" Width="211" Grid.Column="1" Grid.Row="7" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></TextBox>
+                        <!--<TextBlock Margin="5" Grid.Column="0" Grid.Row="6" Padding="5">Deactivate Date:</TextBlock>
+                        <DatePicker Name="deactiveDateDP" Grid.Column="1" Grid.Row="6" Margin="5" Padding="5"/>-->
+                        <!--<TextBlock Margin="5" Grid.Column="0" Grid.Row="7" Padding="5">Salary:</TextBlock>
+                        <TextBox Name="salarytb" Width="211" Grid.Column="1" Grid.Row="7" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></TextBox>-->
                         <TextBlock Margin="5" Grid.Column="0" Grid.Row="8" Padding="5">Is Admin:</TextBlock>
                         <CheckBox Name="isAdminchb" Margin="5,15" Grid.Column="1" Grid.Row="8" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>
                     </Grid>

@@ -70,10 +70,30 @@ namespace Employees
             empTypecb.SelectedItem = (Employee_Type)emp.Employee_Type;
             startDateDP.SelectedDate = emp.Start_Date;
             isActivechb.IsChecked = emp.Is_Active;
-            deactiveDateDP.SelectedDate = emp.Deactivate_Date;
-            salarytb.Text = emp.Salary.ToString();
             isAdminchb.IsChecked = emp.Is_Admin;
             profileImage.Source = getImageFromBytearray(emp.Image);
+            if (FingerprintCapturer.CurrEmployee.Is_Admin == true)
+            {
+                firstNametb.IsEnabled = true;
+                lastNametb.IsEnabled = true;
+                emailtb.IsEnabled = true;
+                empTypecb.IsEnabled = true;
+                empTypecb.IsEnabled = true;
+                startDateDP.IsEnabled = true;
+                isActivechb.IsEnabled = true;
+                isAdminchb.IsEnabled = true;
+            }
+            else
+            {
+                firstNametb.IsEnabled = false;
+                lastNametb.IsEnabled = false;
+                emailtb.IsEnabled = false;
+                empTypecb.IsEnabled = false;
+                empTypecb.IsEnabled = false;
+                startDateDP.IsEnabled = false;
+                isActivechb.IsEnabled = false;
+                isAdminchb.IsEnabled = false;
+            }
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -95,7 +115,17 @@ namespace Employees
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
-            
+            byte[] prfileImage = null;
+            if (imagefileName != string.Empty)
+            {
+                BitmapImage bmimg = new BitmapImage(new Uri(imagefileName));
+                prfileImage = getByteArrayFromImage(bmimg);
+            }
+            Service1Client empService = new Service1Client();
+            empService.updateEmployeeInformation(emp.Id, firstNametb.Text, lastNametb.Text, emailtb.Text, startDateDP.SelectedDate.Value, isActivechb.IsChecked.Value, emp.Deactivate_Date, prfileImage, (Employee_Type)empTypecb.SelectedItem, emp.Salary, isAdminchb.IsChecked.Value);
+            string message = string.Format("{0} {1} has updated.",emp.First_Name,emp.Last_Name);
+            MessageBox.Show(message);
+            this.Close();
         }
     }
 }

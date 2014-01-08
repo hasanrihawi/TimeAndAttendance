@@ -26,6 +26,11 @@ namespace Employees
         }
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            await getEmployeesAsync();
+        }
+
+        private async Task getEmployeesAsync()
+        {
             try
             {
                 Service1Client empService = new Service1Client();
@@ -34,7 +39,7 @@ namespace Employees
             }
             catch (Exception)
             {
-               MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
+                MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
             }
         }
 
@@ -45,11 +50,12 @@ namespace Employees
             fa.ShowDialog();
         }
 
-        private void MenuItem_Click_1(object sender, RoutedEventArgs e)
+        private async void MenuItem_Click_1(object sender, RoutedEventArgs e)
         {
             IEmployee ss = (IEmployee)employeeLB.SelectedItem;
             employeeDetails emd = new employeeDetails(ss);
             emd.ShowDialog();
+            await getEmployeesAsync();
         }
     }
 }

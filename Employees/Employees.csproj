@@ -123,6 +123,9 @@
     <Compile Include="EmployeesActions.xaml.cs">
       <DependentUpon>EmployeesActions.xaml</DependentUpon>
     </Compile>
+    <Compile Include="employeeSchedule.xaml.cs">
+      <DependentUpon>employeeSchedule.xaml</DependentUpon>
+    </Compile>
     <Compile Include="FingerprintCapturer.cs" />
     <Compile Include="fixAction.xaml.cs">
       <DependentUpon>fixAction.xaml</DependentUpon>
@@ -222,6 +225,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="EmployeesActions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="employeeSchedule.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

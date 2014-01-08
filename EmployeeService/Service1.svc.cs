@@ -61,11 +61,22 @@ namespace EmployeeService
             }
         }
 
-        public List<IMonthly_Schedule> getMonthly_Schedule()
+        public List<IMonthly_Schedule> getMonthly_Schedule(int empID)
         {
             using (var ctx = new Model1Container())
             {
-                return new List<IMonthly_Schedule>();
+                List<IMonthly_Schedule> sstoreturn = new List<IMonthly_Schedule>();
+                
+                foreach (var item in ctx.Monthly_Schedule.ToList())
+                {
+                    if (item.EmployeeId == empID && item.Start_Date.Year == DateTime.Now.Year && item.Start_Date.Month == DateTime.Now.Month)
+                    {
+                        IMonthly_Schedule tt = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time,0,0), new TimeSpan(item.Attend_End_Time,0,0), item.Schedule_Type, item.EmployeeId);
+                        sstoreturn.Add(tt);
+                    }
+                }
+                sstoreturn.Sort((a, b) => a.Start_Date.CompareTo(b.Start_Date));
+                return sstoreturn;
             }
         }
 
@@ -250,6 +261,7 @@ namespace EmployeeService
             {
                 DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
+                    .Where(c => c.Transaction_Type != Transaction_Type.Extend)
                     .Where(c => c.Transaction_Date >= currenteDate).ToList();
                 temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 Attendance_Transaction at = temp.LastOrDefault();
@@ -270,13 +282,26 @@ namespace EmployeeService
                 var emp = ctx.Employees.Find(empID);
                 if (emp != null)
                 {
-                    emp.First_Name = First_Name;
-                    emp.Last_Name = Last_Name;
-                    emp.Email = Email;
+                    if (First_Name != null)
+                    {
+                        emp.First_Name = First_Name;
+                    }
+                    if (Last_Name != null)
+                    {
+                        emp.Last_Name = Last_Name;
+                    }
+                    if (Email != null)
+                    {
+                        emp.Email = Email;
+                    }
+
                     emp.Start_Date = Start_Date;
                     emp.Is_Active = Is_Active;
                     emp.Deactivate_Date = Deactivate_Date;
-                    emp.Image = Image;
+                    if (Image !=null)
+                    {
+                        emp.Image = Image;
+                    }
                     emp.Employee_Type = Employee_Type;
                     emp.Salary = Salary;
                     emp.Is_Admin = Is_Admin;
