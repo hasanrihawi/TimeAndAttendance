@@ -75,7 +75,7 @@ namespace Employees
                                 Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                                 {
                                     neededtxt.Text = string.Format("Ready");
-                                    addEmpBtn.IsEnabled = true;
+                                    btnaddAttend.IsEnabled = true;
                                 }));
                                 //OnTemplate(Enroller.Template);
                                 //SetPrompt("Click Close, and then click Fingerprint Verification.");

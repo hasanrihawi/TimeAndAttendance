@@ -9,6 +9,17 @@
             <StackPanel DockPanel.Dock="Top" Margin="0">
                 <d:mainHeader></d:mainHeader>
             </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                    <Button Margin="10" Padding="5" Click="Button_Click" Background="White" IsCancel="true">
+                        <WrapPanel Margin="5">
+                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                            <Image Source="/images/cancel-md.png" Width="30"></Image>
+                        </WrapPanel>
+                    </Button>
+
+                </WrapPanel>
+            </StackPanel>
             <StackPanel Name="sbEmp" DockPanel.Dock="Top">
                 <ListBox Name="employeeLB" HorizontalAlignment="Stretch"
                      Width="{Binding ActualWidth, ElementName=sbEmp}"

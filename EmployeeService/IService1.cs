@@ -56,6 +56,8 @@ namespace EmployeeService
         IAttendance_Transaction getLastAction(int empID);
         [OperationContract]
         void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin);
+        [OperationContract]
+        void deleteLastAction(int empID);
 
         // TODO: Add your service operations here
     }

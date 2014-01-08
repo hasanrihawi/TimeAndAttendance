@@ -64,7 +64,7 @@ namespace Employees
         {
             Application.Current.Dispatcher.BeginInvoke(new Action(() =>
             {
-                startTimer(20);
+                startTimer(60);
                 BitmapSource ss = FingerprintCapturer.Process();
                 if (FingerprintCapturer.Vertified)
                 {
@@ -323,7 +323,7 @@ namespace Employees
             dispatcherTimer.Stop();
             NewEmployee ne = new NewEmployee();
             ne.ShowDialog();
-            startTimer(20);
+            startTimer(60);
         }
 
         private void btnCheckIn_Click(object sender, RoutedEventArgs e)
@@ -400,7 +400,7 @@ namespace Employees
             dispatcherTimer.Stop();
             attendance at = new attendance();
             at.ShowDialog();
-            startTimer(20);
+            startTimer(60);
         }
 
         private void MenuItem_Click_2(object sender, RoutedEventArgs e)
@@ -408,7 +408,7 @@ namespace Employees
             dispatcherTimer.Stop();
             EmployeesActions emps = new EmployeesActions();
             emps.ShowDialog();
-            startTimer(20);
+            startTimer(60);
             Vertify();
         }
 
@@ -423,7 +423,7 @@ namespace Employees
             fixAnAction fa = new fixAnAction();
             fa.ShowDialog();
             Vertify();
-            startTimer(20);
+            startTimer(60);
         }
 
         private void btnExtend_Click(object sender, RoutedEventArgs e)
@@ -460,6 +460,17 @@ namespace Employees
         {
             employeeSchedule empsschedule = new employeeSchedule();
             empsschedule.ShowDialog();
+        }
+
+        private void MenuItem_Click_7(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("The Last action that you did will be deleted, Are you sure ?","Undo Last Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            {
+                Service1Client empservice = new Service1Client();
+                empservice.deleteLastAction(FingerprintCapturer.CurrEmployee.Id);
+                empservice.Close();
+                Vertify();
+            }
         }
     }
 }

@@ -673,6 +673,12 @@ namespace Employees.ServiceReference1 {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/updateEmployeeInformation", ReplyAction="http://tempuri.org/IService1/updateEmployeeInformationResponse")]
         System.Threading.Tasks.Task updateEmployeeInformationAsync(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteLastAction", ReplyAction="http://tempuri.org/IService1/deleteLastActionResponse")]
+        void deleteLastAction(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteLastAction", ReplyAction="http://tempuri.org/IService1/deleteLastActionResponse")]
+        System.Threading.Tasks.Task deleteLastActionAsync(int empID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -876,6 +882,14 @@ namespace Employees.ServiceReference1 {
         
         public System.Threading.Tasks.Task updateEmployeeInformationAsync(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin) {
             return base.Channel.updateEmployeeInformationAsync(empID, First_Name, Last_Name, Email, Start_Date, Is_Active, Deactivate_Date, Image, Employee_Type, Salary, Is_Admin);
+        }
+        
+        public void deleteLastAction(int empID) {
+            base.Channel.deleteLastAction(empID);
+        }
+        
+        public System.Threading.Tasks.Task deleteLastActionAsync(int empID) {
+            return base.Channel.deleteLastActionAsync(empID);
         }
     }
 }

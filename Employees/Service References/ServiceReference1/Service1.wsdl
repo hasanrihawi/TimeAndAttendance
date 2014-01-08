@@ -139,6 +139,12 @@
   <wsdl:message name="IService1_updateEmployeeInformation_OutputMessage">
     <wsdl:part name="parameters" element="tns:updateEmployeeInformationResponse" />
   </wsdl:message>
+  <wsdl:message name="IService1_deleteLastAction_InputMessage">
+    <wsdl:part name="parameters" element="tns:deleteLastAction" />
+  </wsdl:message>
+  <wsdl:message name="IService1_deleteLastAction_OutputMessage">
+    <wsdl:part name="parameters" element="tns:deleteLastActionResponse" />
+  </wsdl:message>
   <wsdl:portType name="IService1">
     <wsdl:operation name="getEmployees">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getEmployees" message="tns:IService1_getEmployees_InputMessage" />
@@ -227,6 +233,10 @@
     <wsdl:operation name="updateEmployeeInformation">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/updateEmployeeInformation" message="tns:IService1_updateEmployeeInformation_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/updateEmployeeInformationResponse" message="tns:IService1_updateEmployeeInformation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="deleteLastAction">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/deleteLastAction" message="tns:IService1_deleteLastAction_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/deleteLastActionResponse" message="tns:IService1_deleteLastAction_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IService1" type="tns:IService1">
@@ -422,6 +432,15 @@
     </wsdl:operation>
     <wsdl:operation name="updateEmployeeInformation">
       <soap:operation soapAction="http://tempuri.org/IService1/updateEmployeeInformation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteLastAction">
+      <soap:operation soapAction="http://tempuri.org/IService1/deleteLastAction" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

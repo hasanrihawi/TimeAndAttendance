@@ -20,8 +20,9 @@
                         <MenuItem Header="Employees" Click="MenuItem_Click_2" Command=""></MenuItem>
                     </MenuItem>
                     <MenuItem Name="btnEmps" Header="Employee">
-                        <MenuItem Header="Edit Profile" Click="MenuItem_Click_5"></MenuItem>
-                        <MenuItem Header="Fix Action" Click="MenuItem_Click_4"></MenuItem>
+                        <MenuItem Header="Edit Profile Picture" Click="MenuItem_Click_5"></MenuItem>
+                        <MenuItem Header="UnDo last Action" Click="MenuItem_Click_7"></MenuItem>
+                        <MenuItem Header="Do specified time Action" Click="MenuItem_Click_4"></MenuItem>
                     </MenuItem>
                     <MenuItem Header="Help">
                         <MenuItem Header="About"></MenuItem>

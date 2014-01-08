@@ -9,12 +9,21 @@
             <d:mainHeader></d:mainHeader>
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom">
-            <WrapPanel Margin="20" HorizontalAlignment="Right">
-                <Button Content="Cancel" Margin="10" Click="Button_Click" IsCancel="true" Padding="5"></Button>
-                <Button Name="addEmpBtn" IsEnabled="False" Content="Save Employee" Margin="10" Click="addEmpBtn_Click" IsDefault="True" Padding="5"></Button>
+            <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                <Button Name="btnExite" Margin="10" Padding="5" Click="Button_Click" IsCancel="true" Background="White" >
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                        <Image Source="/images/cancel-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
+                <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" Click="addEmpBtn_Click" >
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Save Changes</TextBlock>
+                        <Image Source="/images/apply-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
             </WrapPanel>
         </StackPanel>
-
         <StackPanel DockPanel.Dock="Left" Margin="10">
             <GroupBox Header="Employee FingurePrint " Padding="10">
                 <StackPanel Margin="10">

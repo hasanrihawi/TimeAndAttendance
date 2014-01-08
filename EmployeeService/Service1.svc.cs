@@ -39,6 +39,7 @@ namespace EmployeeService
                         sstoreturn.Add(tt);
                     }
                 }
+                sstoreturn.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 return sstoreturn;
             }
         }
@@ -57,6 +58,7 @@ namespace EmployeeService
                         sstoreturn.Add(tt);
                     }
                 }
+                sstoreturn.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 return sstoreturn;
             }
         }
@@ -139,8 +141,6 @@ namespace EmployeeService
             }
             return true;
         }
-
-
 
         public void checkIn(int empID)
         {
@@ -226,9 +226,6 @@ namespace EmployeeService
             }
         }
 
-
-
-
         public void fixAttendanceTrans(int attendanceID, DateTime newDate)
         {
             using (var ctx = new Model1Container())
@@ -243,7 +240,6 @@ namespace EmployeeService
             }
         }
 
-
         public void doSpecifiedAction(int empID, DateTime date, Transaction_Type type)
         {
             using (var ctx = new Model1Container())
@@ -253,7 +249,6 @@ namespace EmployeeService
                 ctx.SaveChanges();
             }
         }
-
 
         public IAttendance_Transaction getLastAction(int empID)
         {
@@ -273,7 +268,6 @@ namespace EmployeeService
                 return null;
             }
         }
-
 
         public void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin)
         {
@@ -310,7 +304,6 @@ namespace EmployeeService
             }
         }
 
-
         public bool getExtendOrNot(int empID)
         {
             using (var ctx = new Model1Container())
@@ -320,6 +313,20 @@ namespace EmployeeService
                     .Where(c => c.Transaction_Date.Day == currenteDate.Day)
                     .Where(c => c.Transaction_Date.Month == currenteDate.Month)
                     .Where(c => c.Transaction_Date.Year == currenteDate.Year).Count() > 0;
+            }
+        }
+
+        public void deleteLastAction(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                DateTime currenteDate = DateTime.Now.Date.AddDays(-1);
+                List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
+                    .Where(c => c.Transaction_Date >= currenteDate).ToList();
+                temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                Attendance_Transaction at = temp.LastOrDefault();
+                ctx.Attendance_Transaction.Remove(at);
+                ctx.SaveChanges();
             }
         }
     }

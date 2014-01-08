@@ -7,8 +7,18 @@
         <StackPanel DockPanel.Dock="Top" Margin="0">
             <d:mainHeader></d:mainHeader>
         </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                <Button Margin="10" Padding="5" Click="Button_Click" Background="White" IsCancel="true">
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                        <Image Source="/images/cancel-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
+            </WrapPanel>
+        </StackPanel>
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Margin="20" TextWrapping="Wrap">Here you can fix the last action if you have forgot to do it in the correct time so choose the correct time and day for the last action and click on it</TextBlock>
+            <TextBlock Margin="20" TextWrapping="Wrap">Here you can do your action in specific time and day, if you have forgot to do it in the correct time so choose the correct time and day for your action and click on it</TextBlock>
         </StackPanel>
         <StackPanel DockPanel.Dock="Left" Margin="20">
             <GroupBox Header="Choose the time and day for your action">
