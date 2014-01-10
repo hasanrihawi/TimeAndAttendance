@@ -45,23 +45,6 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="getAttendTransByIDDateWithDayLater">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="year" type="xs:int" />
-        <xs:element minOccurs="0" name="month" type="xs:int" />
-        <xs:element minOccurs="0" name="day" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getAttendTransByIDDateWithDayLaterResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getAttendTransByIDDateWithDayLaterResult" nillable="true" type="q4:ArrayOfIAttendance_Transaction" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
   <xs:element name="getDaySechedByIDDate">
     <xs:complexType>
       <xs:sequence>
@@ -75,7 +58,7 @@
   <xs:element name="getDaySechedByIDDateResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getDaySechedByIDDateResult" nillable="true" type="q5:ArrayOfIMonthly_Schedule" />
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getDaySechedByIDDateResult" nillable="true" type="q4:ArrayOfIMonthly_Schedule" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -89,7 +72,7 @@
   <xs:element name="getAtt_TransByTwoDaysResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getAtt_TransByTwoDaysResult" nillable="true" type="q6:ArrayOfIAttendance_Transaction" />
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getAtt_TransByTwoDaysResult" nillable="true" type="q5:ArrayOfIAttendance_Transaction" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -103,7 +86,7 @@
   <xs:element name="getMonthly_ScheduleResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getMonthly_ScheduleResult" nillable="true" type="q7:ArrayOfIMonthly_Schedule" />
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getMonthly_ScheduleResult" nillable="true" type="q6:ArrayOfIMonthly_Schedule" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -117,7 +100,7 @@
         <xs:element minOccurs="0" name="startDate" type="xs:dateTime" />
         <xs:element minOccurs="0" name="isActive" type="xs:boolean" />
         <xs:element minOccurs="0" name="deactiveDate" type="xs:dateTime" />
-        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="empType" type="q8:Employee_Type" />
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="empType" type="q7:Employee_Type" />
         <xs:element minOccurs="0" name="salary" type="xs:int" />
         <xs:element minOccurs="0" name="isAmin" type="xs:boolean" />
         <xs:element minOccurs="0" name="image" nillable="true" type="xs:base64Binary" />
@@ -141,7 +124,7 @@
   <xs:element name="getEmployeeResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getEmployeeResult" nillable="true" type="q9:IEmployee" />
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getEmployeeResult" nillable="true" type="q8:IEmployee" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -153,7 +136,7 @@
   <xs:element name="getDeveloperEmployeesResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getDeveloperEmployeesResult" nillable="true" type="q10:ArrayOfIEmployee" />
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getDeveloperEmployeesResult" nillable="true" type="q9:ArrayOfIEmployee" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -165,7 +148,7 @@
   <xs:element name="getTechnical_SupportEmployeesResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getTechnical_SupportEmployeesResult" nillable="true" type="q11:ArrayOfIEmployee" />
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getTechnical_SupportEmployeesResult" nillable="true" type="q10:ArrayOfIEmployee" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -295,7 +278,7 @@
         <xs:element minOccurs="0" name="endDate" type="xs:dateTime" />
         <xs:element minOccurs="0" name="startHour" type="xs:int" />
         <xs:element minOccurs="0" name="endHour" type="xs:int" />
-        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q12:Schedule_Type" />
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q11:Schedule_Type" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -322,7 +305,7 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="empID" type="xs:int" />
         <xs:element minOccurs="0" name="date" type="xs:dateTime" />
-        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q13:Transaction_Type" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q12:Transaction_Type" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -341,7 +324,7 @@
   <xs:element name="getLastActionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getLastActionResult" nillable="true" type="q14:IAttendance_Transaction" />
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getLastActionResult" nillable="true" type="q13:IAttendance_Transaction" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -356,7 +339,7 @@
         <xs:element minOccurs="0" name="Is_Active" type="xs:boolean" />
         <xs:element minOccurs="0" name="Deactivate_Date" type="xs:dateTime" />
         <xs:element minOccurs="0" name="Image" nillable="true" type="xs:base64Binary" />
-        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="Employee_Type" type="q15:Employee_Type" />
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="Employee_Type" type="q14:Employee_Type" />
         <xs:element minOccurs="0" name="Salary" type="xs:int" />
         <xs:element minOccurs="0" name="Is_Admin" type="xs:boolean" />
       </xs:sequence>

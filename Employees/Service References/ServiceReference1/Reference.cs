@@ -560,12 +560,6 @@ namespace Employees.ServiceReference1 {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAttendTransByIDDate", ReplyAction="http://tempuri.org/IService1/getAttendTransByIDDateResponse")]
         System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAttendTransByIDDateAsync(int empID, int year, int month, int day);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAttendTransByIDDateWithDayLater", ReplyAction="http://tempuri.org/IService1/getAttendTransByIDDateWithDayLaterResponse")]
-        Employees.ServiceReference1.IAttendance_Transaction[] getAttendTransByIDDateWithDayLater(int empID, int year, int month, int day);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAttendTransByIDDateWithDayLater", ReplyAction="http://tempuri.org/IService1/getAttendTransByIDDateWithDayLaterResponse")]
-        System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAttendTransByIDDateWithDayLaterAsync(int empID, int year, int month, int day);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getDaySechedByIDDate", ReplyAction="http://tempuri.org/IService1/getDaySechedByIDDateResponse")]
         Employees.ServiceReference1.IMonthly_Schedule[] getDaySechedByIDDate(int empID, int year, int month, int day);
         
@@ -748,14 +742,6 @@ namespace Employees.ServiceReference1 {
         
         public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAttendTransByIDDateAsync(int empID, int year, int month, int day) {
             return base.Channel.getAttendTransByIDDateAsync(empID, year, month, day);
-        }
-        
-        public Employees.ServiceReference1.IAttendance_Transaction[] getAttendTransByIDDateWithDayLater(int empID, int year, int month, int day) {
-            return base.Channel.getAttendTransByIDDateWithDayLater(empID, year, month, day);
-        }
-        
-        public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAttendTransByIDDateWithDayLaterAsync(int empID, int year, int month, int day) {
-            return base.Channel.getAttendTransByIDDateWithDayLaterAsync(empID, year, month, day);
         }
         
         public Employees.ServiceReference1.IMonthly_Schedule[] getDaySechedByIDDate(int empID, int year, int month, int day) {

@@ -25,12 +25,6 @@
   <wsdl:message name="IService1_getAttendTransByIDDate_OutputMessage">
     <wsdl:part name="parameters" element="tns:getAttendTransByIDDateResponse" />
   </wsdl:message>
-  <wsdl:message name="IService1_getAttendTransByIDDateWithDayLater_InputMessage">
-    <wsdl:part name="parameters" element="tns:getAttendTransByIDDateWithDayLater" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getAttendTransByIDDateWithDayLater_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getAttendTransByIDDateWithDayLaterResponse" />
-  </wsdl:message>
   <wsdl:message name="IService1_getDaySechedByIDDate_InputMessage">
     <wsdl:part name="parameters" element="tns:getDaySechedByIDDate" />
   </wsdl:message>
@@ -176,10 +170,6 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getAttendTransByIDDate" message="tns:IService1_getAttendTransByIDDate_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/getAttendTransByIDDateResponse" message="tns:IService1_getAttendTransByIDDate_OutputMessage" />
     </wsdl:operation>
-    <wsdl:operation name="getAttendTransByIDDateWithDayLater">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getAttendTransByIDDateWithDayLater" message="tns:IService1_getAttendTransByIDDateWithDayLater_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getAttendTransByIDDateWithDayLaterResponse" message="tns:IService1_getAttendTransByIDDateWithDayLater_OutputMessage" />
-    </wsdl:operation>
     <wsdl:operation name="getDaySechedByIDDate">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getDaySechedByIDDate" message="tns:IService1_getDaySechedByIDDate_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/getDaySechedByIDDateResponse" message="tns:IService1_getDaySechedByIDDate_OutputMessage" />
@@ -291,15 +281,6 @@
     </wsdl:operation>
     <wsdl:operation name="getAttendTransByIDDate">
       <soap:operation soapAction="http://tempuri.org/IService1/getAttendTransByIDDate" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getAttendTransByIDDateWithDayLater">
-      <soap:operation soapAction="http://tempuri.org/IService1/getAttendTransByIDDateWithDayLater" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

@@ -369,28 +369,5 @@ namespace EmployeeService
                 return sstoreturn;
             }
         }
-
-
-        public List<IAttendance_Transaction> getAttendTransByIDDateWithDayLater(int empID, int year, int month, int day)
-        {
-            using (var ctx = new Model1Container())
-            {
-                List<IAttendance_Transaction> sstoreturn = new List<IAttendance_Transaction>();
-                DateTime nextDate = new DateTime(year, month, day);
-                nextDate.AddDays(1);
-                int nextDay = nextDate.Day;
-                foreach (var item in ctx.Attendance_Transaction.ToList())
-                {
-                    if (item.EmployeeId == empID && item.Transaction_Date.Day == day && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year ||
-                        item.EmployeeId == empID && item.Transaction_Date.Day == nextDay && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year)
-                    {
-                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
-                        sstoreturn.Add(tt);
-                    }
-                }
-                sstoreturn.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
-                return sstoreturn;
-            }
-        }
     }
 }
