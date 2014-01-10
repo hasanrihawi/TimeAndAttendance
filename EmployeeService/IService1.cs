@@ -17,6 +17,12 @@ namespace EmployeeService
         [OperationContract]
         List<IAttendance_Transaction> getAttendance_TransactionByNameDate(int empID, DateTime date);
         [OperationContract]
+        List<IAttendance_Transaction> getAttendTransByIDDate(int empID, int year, int month, int day);
+        [OperationContract]
+        List<IAttendance_Transaction> getAttendTransByIDDateWithDayLater(int empID, int year, int month, int day);
+        [OperationContract]
+        List<IMonthly_Schedule> getDaySechedByIDDate(int empID, int year, int month, int day);
+        [OperationContract]
         List<IAttendance_Transaction> getAtt_TransByTwoDays(int empID);
         [OperationContract]
         List<IMonthly_Schedule> getMonthly_Schedule(int empID);

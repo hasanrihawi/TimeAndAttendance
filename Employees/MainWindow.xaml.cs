@@ -72,7 +72,7 @@ namespace Employees
                 }
                 else if (FingerprintCapturer.ConnectionError == true)
                 {
-                    MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
+                    MessageBox.Show("There is a problem with connection to the server please check it and try again.");
                 }
                 else
                 {
@@ -304,7 +304,7 @@ namespace Employees
             }
             catch (Exception)
             {
-                MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
+                MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
         }
 
@@ -332,7 +332,8 @@ namespace Employees
             empService.checkIn(FingerprintCapturer.CurrEmployee.Id);
             Vertify();
             empService.Close();
-            startTimer(1);
+            //startTimer(1);
+            btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             sendEmail(Transaction_Type.Check_In);
         }
 
@@ -359,7 +360,8 @@ namespace Employees
             empService.checkOut(FingerprintCapturer.CurrEmployee.Id);
             Vertify();
             empService.Close();
-            startTimer(1);
+            //startTimer(1);
+            btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             sendEmail(Transaction_Type.Check_Out);
         }
 
@@ -369,7 +371,8 @@ namespace Employees
             empService.stepOut(FingerprintCapturer.CurrEmployee.Id);
             Vertify();
             empService.Close();
-            startTimer(1);
+            //startTimer(1);
+            btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             sendEmail(Transaction_Type.Step_Out);
         }
 
@@ -379,7 +382,8 @@ namespace Employees
             empService.stepIn(FingerprintCapturer.CurrEmployee.Id);
             Vertify();
             empService.Close();
-            startTimer(1);
+            //startTimer(1);
+            btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             sendEmail(Transaction_Type.Step_In);
         }
 
@@ -436,11 +440,58 @@ namespace Employees
             sendEmail(Transaction_Type.Extend);
         }
 
+        private StringBuilder htmlMessageBody()
+        {
+            StringBuilder strB = new StringBuilder();
+            //create html & table
+            strB.AppendLine("<html><body><center><" +
+                            "table border='0' align='center' cellpadding='5' cellspacing='0' style='border-collapse:collapse;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
+            strB.AppendLine("<tbody>");
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + DateTime.Now.ToLongDateString() + "</td>");
+            strB.AppendLine("</tr>");
+
+            //cteate table header
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Work Period" + "</td>");
+            strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + workedHours.ToString(@"hh\:mm") + "</td>");
+            strB.AppendLine("</tr>");
+
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Break Period" + "</td>");
+            strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + breakHours.ToString(@"hh\:mm") + "</td>");
+            strB.AppendLine("</tr>");
+
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + "Detials" + "</td>");
+            strB.AppendLine("</tr>");
+            #region get Today transactions
+            Service1Client empService = new Service1Client();
+            List<IAttendance_Transaction> actions = empService.getAttendance_TransactionByNameDate(FingerprintCapturer.CurrEmployee.Id, DateTime.Now).ToList();
+            empService.Close();
+            #endregion
+            //create table body
+            strB.AppendLine("<tr>");
+            //var rows = GetDataGridRows(dg);
+            foreach (var item in actions)
+            {
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.Transaction_Type + "</td>");
+                strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.Transaction_Date.ToString("hh:mm tt") + "</td>");
+                strB.AppendLine("</tr>");
+            }
+            strB.AppendLine("</tbody>");
+            ////table footer & end of html file
+            strB.AppendLine("</table></center></body></html>");
+            return strB;
+        }
+
         private async void sendEmail(Transaction_Type type)
         {
+            StringBuilder message = htmlMessageBody();
             System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
-            string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(),type.ToString(), DateTime.Now);
-            MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, type.ToString(), message);
+            //string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(),type.ToString(), DateTime.Now);
+            MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, type.ToString(), message.ToString());
             //NetworkCredential auth = new NetworkCredential("REDACTED",secur
             SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
             client.EnableSsl = true;
@@ -471,6 +522,12 @@ namespace Employees
                 empservice.Close();
                 Vertify();
             }
+        }
+
+        private void MenuItem_Click_8(object sender, RoutedEventArgs e)
+        {
+            empMonthlyReport empReport = new empMonthlyReport();
+            empReport.ShowDialog();
         }
     }
 }

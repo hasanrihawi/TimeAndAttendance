@@ -45,7 +45,7 @@ namespace Employees
             }
             catch (Exception)
             {
-                MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
+                MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
         }
 
@@ -88,7 +88,7 @@ namespace Employees
             }
             catch (Exception)
             {
-                MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
+                MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
         }
 
@@ -195,7 +195,7 @@ namespace Employees
                     }
                     catch (Exception)
                     {
-                        MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
+                        MessageBox.Show("There is a problem with connection to the server please check it and try again.");
                     }
                 }
             }

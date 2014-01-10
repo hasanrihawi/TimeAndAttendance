@@ -254,7 +254,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
+                DateTime currenteDate = DateTime.Now.Date.AddDays(-1);
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
                     .Where(c => c.Transaction_Type != Transaction_Type.Extend)
                     .Where(c => c.Transaction_Date >= currenteDate).ToList();
@@ -323,10 +323,73 @@ namespace EmployeeService
                 DateTime currenteDate = DateTime.Now.Date.AddDays(-1);
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
                     .Where(c => c.Transaction_Date >= currenteDate).ToList();
-                temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                //temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 Attendance_Transaction at = temp.LastOrDefault();
                 ctx.Attendance_Transaction.Remove(at);
                 ctx.SaveChanges();
+            }
+        }
+
+        public List<IAttendance_Transaction> getAttendTransByIDDate(int empID, int year, int month, int day)
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IAttendance_Transaction> sstoreturn = new List<IAttendance_Transaction>();
+                foreach (var item in ctx.Attendance_Transaction.ToList())
+                {
+                    if (item.EmployeeId == empID && item.Transaction_Date.Day == day && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year)
+                    {
+                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
+                        sstoreturn.Add(tt);
+                    }
+                }
+                sstoreturn.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                return sstoreturn;
+            }
+        }
+
+        public List<IMonthly_Schedule> getDaySechedByIDDate(int empID, int year, int month, int day)
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IMonthly_Schedule> sstoreturn = new List<IMonthly_Schedule>();
+                foreach (var item in ctx.Monthly_Schedule.ToList())
+                {
+                    DateTime currDate = new DateTime(year,month,day);
+                    if (item.EmployeeId == empID && item.Start_Date.Day == day && item.Start_Date.Month == month && item.Start_Date.Year == year ||
+                        item.EmployeeId == empID && item.End_Date.Day == day && item.End_Date.Month == month && item.End_Date.Year == year ||
+                        item.EmployeeId == empID && currDate > item.Start_Date && currDate < item.End_Date
+                        )
+                    {
+                        IMonthly_Schedule tt = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time,0,0), new TimeSpan(item.Attend_End_Time,0,0), item.Schedule_Type, item.EmployeeId);
+                        sstoreturn.Add(tt);
+                    }
+                }
+                sstoreturn.Sort((a, b) => a.Start_Date.CompareTo(b.Start_Date));
+                return sstoreturn;
+            }
+        }
+
+
+        public List<IAttendance_Transaction> getAttendTransByIDDateWithDayLater(int empID, int year, int month, int day)
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IAttendance_Transaction> sstoreturn = new List<IAttendance_Transaction>();
+                DateTime nextDate = new DateTime(year, month, day);
+                nextDate.AddDays(1);
+                int nextDay = nextDate.Day;
+                foreach (var item in ctx.Attendance_Transaction.ToList())
+                {
+                    if (item.EmployeeId == empID && item.Transaction_Date.Day == day && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year ||
+                        item.EmployeeId == empID && item.Transaction_Date.Day == nextDay && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year)
+                    {
+                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
+                        sstoreturn.Add(tt);
+                    }
+                }
+                sstoreturn.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                return sstoreturn;
             }
         }
     }

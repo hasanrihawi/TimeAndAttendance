@@ -140,26 +140,26 @@ namespace Employees
 
         private void addEmpBtn_Click(object sender, RoutedEventArgs e)
         {
-            byte[] temp = Enroller.Template.Bytes;
-            byte[] prfileImage = null;
-            if (imagefileName != string.Empty)
-            {
-                BitmapImage bmimg = new BitmapImage(new Uri(imagefileName));
-                prfileImage = getByteArrayFromImage(bmimg);
-            }
             try
             {
+                byte[] temp = Enroller.Template.Bytes;
+                byte[] prfileImage = null;
+                if (imagefileName != string.Empty)
+                {
+                    BitmapImage bmimg = new BitmapImage(new Uri(imagefileName));
+                    prfileImage = getByteArrayFromImage(bmimg);
+                }
                 Service1Client empService = new Service1Client();
                 empService.Enroll(temp, firstNametb.Text, lastNametb.Text, emailtb.Text, DateTime.Now, true, DateTime.Now.AddYears(100), (Employee_Type)empTypecb.SelectedItem, Convert.ToInt32(0), false, prfileImage);
                 empService.Close();
                 MessageBox.Show("Saved");
+                this.Close();
             }
             catch (Exception)
             {
-                MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
+                MessageBox.Show("There was a problem please try again.");
             }
             //FingerprintCapturer.Enroll(temp, firstNametb.Text, lastNametb.Text, emailtb.Text, DateTime.Now, true, DateTime.Now.AddYears(100), (Employee_Type)empTypecb.SelectedItem, Convert.ToInt32(0), false, prfileImage);
-            this.Close();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)

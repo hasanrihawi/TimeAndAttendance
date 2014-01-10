@@ -126,6 +126,9 @@
     <Compile Include="employeeSchedule.xaml.cs">
       <DependentUpon>employeeSchedule.xaml</DependentUpon>
     </Compile>
+    <Compile Include="empMonthlyReport.xaml.cs">
+      <DependentUpon>empMonthlyReport.xaml</DependentUpon>
+    </Compile>
     <Compile Include="FingerprintCapturer.cs" />
     <Compile Include="fixAction.xaml.cs">
       <DependentUpon>fixAction.xaml</DependentUpon>
@@ -229,6 +232,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="employeeSchedule.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="empMonthlyReport.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -381,7 +388,17 @@
     <Resource Include="images\finger_reader.gif" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="images\apply-md.png" />
+    <Resource Include="images\cancel-md.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\addAttend.png" />
+  </ItemGroup>
+  <ItemGroup>
     <WCFMetadataStorage Include="Service References\ServiceReference1\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceReference1\Service1.disco" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\ServiceReference1\configuration91.svcinfo" />
@@ -394,13 +411,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="images\apply-md.png" />
-    <Resource Include="images\cancel-md.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="images\addAttend.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
