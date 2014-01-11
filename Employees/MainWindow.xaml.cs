@@ -239,6 +239,7 @@ namespace Employees
                     btnCheckOut.Visibility = Visibility.Hidden;
                     btnStepOut.Visibility = Visibility.Hidden;
                     btnStepIn.Visibility = Visibility.Hidden;
+                    btnExtend.Visibility = Visibility.Hidden;
                 }
                 else if (lastAction.Transaction_Type == Transaction_Type.Check_In)
                 {
@@ -246,6 +247,7 @@ namespace Employees
                     btnCheckOut.Visibility = Visibility.Visible;
                     btnStepOut.Visibility = Visibility.Visible;
                     btnStepIn.Visibility = Visibility.Hidden;
+                    btnExtend.Visibility = Visibility.Visible;
                 }
                 else if (lastAction.Transaction_Type == Transaction_Type.Step_Out)
                 {
@@ -253,6 +255,7 @@ namespace Employees
                     btnCheckOut.Visibility = Visibility.Hidden;
                     btnStepOut.Visibility = Visibility.Hidden;
                     btnStepIn.Visibility = Visibility.Visible;
+                    btnExtend.Visibility = Visibility.Visible;
                 }
                 else if (lastAction.Transaction_Type == Transaction_Type.Step_In)
                 {
@@ -260,6 +263,7 @@ namespace Employees
                     btnCheckOut.Visibility = Visibility.Visible;
                     btnStepOut.Visibility = Visibility.Visible;
                     btnStepIn.Visibility = Visibility.Hidden;
+                    btnExtend.Visibility = Visibility.Visible;
                 }
                 #endregion
             }));

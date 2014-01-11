@@ -150,6 +150,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="transactionDetailsByDay.xaml.cs">
+      <DependentUpon>transactionDetailsByDay.xaml</DependentUpon>
+    </Compile>
     <Compile Include="VisualTreeEnumeration.cs" />
     <Compile Include="watch.xaml.cs">
       <DependentUpon>watch.xaml</DependentUpon>
@@ -256,6 +259,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="NewEmployee.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="transactionDetailsByDay.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

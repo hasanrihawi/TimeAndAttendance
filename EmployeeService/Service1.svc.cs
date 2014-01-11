@@ -337,7 +337,7 @@ namespace EmployeeService
                 List<IAttendance_Transaction> sstoreturn = new List<IAttendance_Transaction>();
                 foreach (var item in ctx.Attendance_Transaction.ToList())
                 {
-                    if (item.EmployeeId == empID && item.Transaction_Date.Day == day && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year)
+                    if (item.EmployeeId == empID && item.Transaction_Date.Day == day && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year && item.Transaction_Type !=Transaction_Type.Extend)
                     {
                         IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
                         sstoreturn.Add(tt);
