@@ -41,7 +41,7 @@ namespace EmployeeService
         [OperationContract]
         int getStepedOUTCount(int CurrEmployeeId);
         [OperationContract]
-        bool getExtendOrNot(int empID);
+        bool getExtendOrNot(int empID, DateTime currenteDate);
         [OperationContract]
         void checkIn(int empID);
         [OperationContract]
@@ -62,6 +62,8 @@ namespace EmployeeService
         void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin);
         [OperationContract]
         void deleteLastAction(int empID);
+        [OperationContract]
+        void deleteSpecifiedAction(int actionID);
 
         // TODO: Add your service operations here
     }

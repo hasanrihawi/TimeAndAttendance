@@ -212,6 +212,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="empID" type="xs:int" />
+        <xs:element minOccurs="0" name="currenteDate" type="xs:dateTime" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -358,6 +359,18 @@
     </xs:complexType>
   </xs:element>
   <xs:element name="deleteLastActionResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="deleteSpecifiedAction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="actionID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="deleteSpecifiedActionResponse">
     <xs:complexType>
       <xs:sequence />
     </xs:complexType>

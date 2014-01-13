@@ -96,7 +96,111 @@ namespace Employees
 
         private void Vertify()
         {
-            #region calculateWorkHours
+            ClaculateWorkHours();
+
+
+            #region get last action
+
+            IAttendance_Transaction lastAction = null;
+            try
+            {
+                Service1Client empService = new Service1Client();
+                lastAction = empService.getLastAction(FingerprintCapturer.CurrEmployee.Id);
+                empService.Close();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("There is a problem in connection to the server...");
+            }
+            #endregion
+            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                #region UI actions and setting work and break hours
+                DockPanel.SetDock(spScanFingre, Dock.Left);
+                spActions.Visibility = Visibility.Visible;
+                infoSP.Visibility = Visibility.Visible;
+                mainLabel.Text = string.Format("{0} {1}", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
+                txtWorkH.Text = string.Format("{0} Hours {1} Minutes {2} Seconds", workedHours.Hours, workedHours.Minutes, workedHours.Seconds);
+                txtBreakH.Text = string.Format("{0} Hours {1} Minutes {2} Seconds", breakHours.Hours, breakHours.Minutes, breakHours.Seconds);
+                #endregion
+                #region get Today transactions
+                Service1Client empService = new Service1Client();
+                ststusDG.ItemsSource = empService.getAttendance_TransactionByNameDate(FingerprintCapturer.CurrEmployee.Id, DateTime.Now);
+                empService.Close();
+                #endregion
+                #region set the user image
+                if (FingerprintCapturer.CurrEmployee.Image != null)
+                {
+                    ImageBehavior.SetAnimatedSource(fingurePrint, getImageFromBytearray(FingerprintCapturer.CurrEmployee.Image));
+                }
+                else
+                {
+                    var uri = new Uri("pack://application:,,,/images/unknown-person.jpg");
+                    var bitmap = new BitmapImage(uri);
+                    ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
+                }
+                #endregion
+                #region set the admin button visibility
+                if (FingerprintCapturer.CurrEmployee.Is_Admin == true)
+                {
+                    adminMI.IsEnabled = true;
+                    btnEmps.IsEnabled = true;
+                }
+                else
+                {
+
+                    adminMI.IsEnabled = false;
+                    btnEmps.IsEnabled = true;
+                }
+                #endregion
+                #region logic for check in && check out && step in && step out && extend
+                empService = new Service1Client();
+                if (empService.getExtendOrNot(FingerprintCapturer.CurrEmployee.Id, DateTime.Now))
+                {
+                    btnExtend.Visibility = Visibility.Hidden;
+                }
+                else
+                {
+                    btnExtend.Visibility = Visibility.Visible;
+                }
+                if (lastAction == null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
+                {
+                    btnCheckIn.Visibility = Visibility.Visible;
+                    btnCheckOut.Visibility = Visibility.Hidden;
+                    btnStepOut.Visibility = Visibility.Hidden;
+                    btnStepIn.Visibility = Visibility.Hidden;
+                    btnExtend.Visibility = Visibility.Hidden;
+                }
+                else if (lastAction.Transaction_Type == Transaction_Type.Check_In)
+                {
+                    btnCheckIn.Visibility = Visibility.Hidden;
+                    btnCheckOut.Visibility = Visibility.Visible;
+                    btnStepOut.Visibility = Visibility.Visible;
+                    btnStepIn.Visibility = Visibility.Hidden;
+                    btnExtend.Visibility = Visibility.Visible;
+                }
+                else if (lastAction.Transaction_Type == Transaction_Type.Step_Out)
+                {
+                    btnCheckIn.Visibility = Visibility.Hidden;
+                    btnCheckOut.Visibility = Visibility.Hidden;
+                    btnStepOut.Visibility = Visibility.Hidden;
+                    btnStepIn.Visibility = Visibility.Visible;
+                    btnExtend.Visibility = Visibility.Visible;
+                }
+                else if (lastAction.Transaction_Type == Transaction_Type.Step_In)
+                {
+                    btnCheckIn.Visibility = Visibility.Hidden;
+                    btnCheckOut.Visibility = Visibility.Visible;
+                    btnStepOut.Visibility = Visibility.Visible;
+                    btnStepIn.Visibility = Visibility.Hidden;
+                    btnExtend.Visibility = Visibility.Visible;
+                }
+                #endregion
+            }));
+        }
+
+        private void ClaculateWorkHours()
+        {
             #region defintions
             workedHours = new TimeSpan();
             breakHours = new TimeSpan();
@@ -169,104 +273,168 @@ namespace Employees
                 }
                 #endregion
             }
-            #endregion
-            #region get last action
-            IAttendance_Transaction lastAction = null;
-            try
+            else
             {
-                empService = new Service1Client();
-                lastAction = empService.getLastAction(FingerprintCapturer.CurrEmployee.Id);
-                empService.Close();
-            }
-            catch (Exception)
-            {
-                MessageBox.Show("There is a problem in connection to the server...");
-            }
-            #endregion
-            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
-            {
-                #region UI actions and setting work and break hours
-                DockPanel.SetDock(spScanFingre, Dock.Left);
-                spActions.Visibility = Visibility.Visible;
-                infoSP.Visibility = Visibility.Visible;
-                mainLabel.Text = string.Format("{0} {1}", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
-                txtWorkH.Text = string.Format("{0} Hours {1} Minutes {2} Seconds", workedHours.Hours, workedHours.Minutes, workedHours.Seconds);
-                txtBreakH.Text = string.Format("{0} Hours {1} Minutes {2} Seconds", breakHours.Hours, breakHours.Minutes, breakHours.Seconds);
-                #endregion
-                #region get Today transactions
-                empService = new Service1Client();
-                ststusDG.ItemsSource = empService.getAttendance_TransactionByNameDate(FingerprintCapturer.CurrEmployee.Id, DateTime.Now);
-                empService.Close();
-                #endregion
-                #region set the user image
-                if (FingerprintCapturer.CurrEmployee.Image != null)
-                {
-                    ImageBehavior.SetAnimatedSource(fingurePrint, getImageFromBytearray(FingerprintCapturer.CurrEmployee.Image));
-                }
-                else
-                {
-                    var uri = new Uri("pack://application:,,,/images/unknown-person.jpg");
-                    var bitmap = new BitmapImage(uri);
-                    ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
-                }
-                #endregion
-                #region set the admin button visibility
-                if (FingerprintCapturer.CurrEmployee.Is_Admin == true)
-                {
-                    adminMI.IsEnabled = true;
-                    btnEmps.IsEnabled = true;
-                }
-                else
-                {
+                #region get the work and break hours for yesturday
+                DateTime date = DateTime.Now.AddDays(-1);
+                int currYear = date.Year;
+                int currMonth = date.Month;
+                int day = date.Day;
+                #region calculate Work and Break Hours
+                #region defintions
+                workedHours = new TimeSpan();
+                breakHours = new TimeSpan();
+                checkedIn = new IAttendance_Transaction();
+                checkedOut = new IAttendance_Transaction();
+                stepIn = new IAttendance_Transaction();
+                stepOut = new IAttendance_Transaction();
+                lastItem = new IAttendance_Transaction();
+                TransactionsResult transResult = TransactionsResult.Ok;
 
-                    adminMI.IsEnabled = false;
-                    btnEmps.IsEnabled = true;
-                }
                 #endregion
-                #region logic for check in && check out && step in && step out && extend
+                #region get the first checkIn today
+
                 empService = new Service1Client();
-                if (empService.getExtendOrNot(FingerprintCapturer.CurrEmployee.Id))
+                trans = empService.getAttendTransByIDDate(FingerprintCapturer.CurrEmployee.Id, currYear, currMonth, day).ToList();
+                trans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                temp = trans.Where(s => s.Transaction_Type == Transaction_Type.Check_In).ToList();
+                temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                checkedIn = temp.FirstOrDefault();
+                lastItem = checkedIn;
+
+                #endregion
+                if (checkedIn != null)
                 {
-                    btnExtend.Visibility = Visibility.Hidden;
-                }
-                else
-                {
-                    btnExtend.Visibility = Visibility.Visible;
-                }
-                if (lastAction ==null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
-                {
-                    btnCheckIn.Visibility = Visibility.Visible;
-                    btnCheckOut.Visibility = Visibility.Hidden;
-                    btnStepOut.Visibility = Visibility.Hidden;
-                    btnStepIn.Visibility = Visibility.Hidden;
-                    btnExtend.Visibility = Visibility.Hidden;
-                }
-                else if (lastAction.Transaction_Type == Transaction_Type.Check_In)
-                {
-                    btnCheckIn.Visibility = Visibility.Hidden;
-                    btnCheckOut.Visibility = Visibility.Visible;
-                    btnStepOut.Visibility = Visibility.Visible;
-                    btnStepIn.Visibility = Visibility.Hidden;
-                    btnExtend.Visibility = Visibility.Visible;
-                }
-                else if (lastAction.Transaction_Type == Transaction_Type.Step_Out)
-                {
-                    btnCheckIn.Visibility = Visibility.Hidden;
-                    btnCheckOut.Visibility = Visibility.Hidden;
-                    btnStepOut.Visibility = Visibility.Hidden;
-                    btnStepIn.Visibility = Visibility.Visible;
-                    btnExtend.Visibility = Visibility.Visible;
-                }
-                else if (lastAction.Transaction_Type == Transaction_Type.Step_In)
-                {
-                    btnCheckIn.Visibility = Visibility.Hidden;
-                    btnCheckOut.Visibility = Visibility.Visible;
-                    btnStepOut.Visibility = Visibility.Visible;
-                    btnStepIn.Visibility = Visibility.Hidden;
-                    btnExtend.Visibility = Visibility.Visible;
+                    #region get all trans after first check in and sort them and if today transactions not completed, trying to complete it from next days actions
+                    if (trans.LastOrDefault().Transaction_Type != Transaction_Type.Check_Out)
+                    {
+                        DateTime nextDate = new DateTime(currYear, currMonth, day);
+                        nextDate = nextDate.AddDays(1);
+                        List<IAttendance_Transaction> nextDayTrans = empService.getAttendTransByIDDate(FingerprintCapturer.CurrEmployee.Id, currYear, currMonth, nextDate.Day).ToList();
+                        nextDayTrans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                        foreach (var item in nextDayTrans)
+                        {
+                            if (trans.LastOrDefault().Transaction_Type == Transaction_Type.Step_Out)
+                            {
+                                if (item.Transaction_Type == Transaction_Type.Step_In)
+                                {
+                                    trans.Add(item);
+                                }
+                            }
+                            else if (trans.LastOrDefault().Transaction_Type == Transaction_Type.Step_In)
+                            {
+                                if (item.Transaction_Type == Transaction_Type.Step_Out || item.Transaction_Type == Transaction_Type.Check_Out)
+                                {
+                                    trans.Add(item);
+                                }
+                            }
+                            else if (trans.LastOrDefault().Transaction_Type == Transaction_Type.Check_In)
+                            {
+                                if (item.Transaction_Type == Transaction_Type.Step_Out || item.Transaction_Type == Transaction_Type.Check_Out)
+                                {
+                                    trans.Add(item);
+                                }
+                            }
+                            else if (trans.LastOrDefault().Transaction_Type == Transaction_Type.Check_Out)
+                            {
+                                break;
+                            }
+                        }
+                    }
+                    #endregion
+                    #region handle all today actions
+                    List<IAttendance_Transaction> nowtrans = trans.Where(s => s.Transaction_Date > checkedIn.Transaction_Date).ToList();
+                    nowtrans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                    foreach (var item in nowtrans)
+                    {
+                        #region after check in we accept Step_Out,Check_Out
+
+                        if (lastItem.Transaction_Type == Transaction_Type.Check_In)
+                        {
+                            if (item.Transaction_Type == Transaction_Type.Step_Out)
+                            {
+                                stepOut = item;
+                                workedHours += stepOut.Transaction_Date - lastItem.Transaction_Date;
+                                lastItem = item;
+                            }
+                            else if (item.Transaction_Type == Transaction_Type.Check_Out)
+                            {
+                                checkedOut = item;
+                                workedHours += checkedOut.Transaction_Date - lastItem.Transaction_Date;
+                                lastItem = item;
+                            }
+                            else
+                            {
+                                transResult = TransactionsResult.Error;
+                            }
+                        }
+                        #endregion
+                        #region after step out we accept Step_In
+
+                        else if (lastItem.Transaction_Type == Transaction_Type.Step_Out)
+                        {
+                            if (item.Transaction_Type == Transaction_Type.Step_In)
+                            {
+                                stepIn = item;
+                                breakHours += stepIn.Transaction_Date - lastItem.Transaction_Date;
+                                lastItem = item;
+                            }
+                            else
+                            {
+                                transResult = TransactionsResult.Error;
+                            }
+                        }
+                        #endregion
+                        #region after step in we accept Step_Out,Check_Out
+
+                        else if (lastItem.Transaction_Type == Transaction_Type.Step_In)
+                        {
+                            if (item.Transaction_Type == Transaction_Type.Step_Out)
+                            {
+                                stepOut = item;
+                                workedHours += stepOut.Transaction_Date - lastItem.Transaction_Date;
+                                lastItem = item;
+                            }
+                            else if (item.Transaction_Type == Transaction_Type.Check_Out)
+                            {
+                                checkedOut = item;
+                                workedHours += checkedOut.Transaction_Date - lastItem.Transaction_Date;
+                                lastItem = item;
+                            }
+                            else
+                            {
+                                transResult = TransactionsResult.Error;
+                            }
+                        }
+                        #endregion
+                        #region after Check out we accept Check_In
+
+                        else if (lastItem.Transaction_Type == Transaction_Type.Check_Out)
+                        {
+                            if (item.Transaction_Type == Transaction_Type.Check_In)
+                            {
+                                checkedIn = item;
+                                lastItem = item;
+                            }
+                            else
+                            {
+                                transResult = TransactionsResult.Error;
+                            }
+                        }
+                        #endregion
+                    }
+                    #endregion
+                    #region decide the final state for this day
+
+                    if (lastItem != null && (lastItem.Transaction_Type != Transaction_Type.Check_Out) && transResult != TransactionsResult.Error)
+                    {
+                        transResult = TransactionsResult.Incomplete;
+                    }
+                    #endregion
                 }
                 #endregion
-            }));
+                #endregion
+            }
         }
 
         public BitmapImage getImageFromBytearray(byte[] imageData)
@@ -440,7 +608,7 @@ namespace Employees
             empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, DateTime.Now, Transaction_Type.Extend);
             Vertify();
             empService.Close();
-            startTimer(1);
+            btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             sendEmail(Transaction_Type.Extend);
         }
 
@@ -519,7 +687,7 @@ namespace Employees
 
         private void MenuItem_Click_7(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show("The Last action that you did will be deleted, Are you sure ?","Undo Last Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            if (MessageBox.Show("The Last action that you did will be deleted, Are you sure ?", "Undo Last Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
             {
                 Service1Client empservice = new Service1Client();
                 empservice.deleteLastAction(FingerprintCapturer.CurrEmployee.Id);
@@ -534,4 +702,5 @@ namespace Employees
             empReport.ShowDialog();
         }
     }
+
 }

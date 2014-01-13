@@ -304,11 +304,10 @@ namespace EmployeeService
             }
         }
 
-        public bool getExtendOrNot(int empID)
+        public bool getExtendOrNot(int empID, DateTime currenteDate)
         {
             using (var ctx = new Model1Container())
             {
-                DateTime currenteDate = DateTime.Now;
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID).Where(c => c.Transaction_Type == Transaction_Type.Extend)
                     .Where(c => c.Transaction_Date.Day == currenteDate.Day)
                     .Where(c => c.Transaction_Date.Month == currenteDate.Month)
@@ -367,6 +366,17 @@ namespace EmployeeService
                 }
                 sstoreturn.Sort((a, b) => a.Start_Date.CompareTo(b.Start_Date));
                 return sstoreturn;
+            }
+        }
+
+
+        public void deleteSpecifiedAction(int actionID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Attendance_Transaction temp = ctx.Attendance_Transaction.Where(c => c.Id == actionID).First();
+                ctx.Attendance_Transaction.Remove(temp);
+                ctx.SaveChanges();
             }
         }
     }

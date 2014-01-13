@@ -627,10 +627,10 @@ namespace Employees.ServiceReference1 {
         System.Threading.Tasks.Task<int> getStepedOUTCountAsync(int CurrEmployeeId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getExtendOrNot", ReplyAction="http://tempuri.org/IService1/getExtendOrNotResponse")]
-        bool getExtendOrNot(int empID);
+        bool getExtendOrNot(int empID, System.DateTime currenteDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getExtendOrNot", ReplyAction="http://tempuri.org/IService1/getExtendOrNotResponse")]
-        System.Threading.Tasks.Task<bool> getExtendOrNotAsync(int empID);
+        System.Threading.Tasks.Task<bool> getExtendOrNotAsync(int empID, System.DateTime currenteDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/checkIn", ReplyAction="http://tempuri.org/IService1/checkInResponse")]
         void checkIn(int empID);
@@ -691,6 +691,12 @@ namespace Employees.ServiceReference1 {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteLastAction", ReplyAction="http://tempuri.org/IService1/deleteLastActionResponse")]
         System.Threading.Tasks.Task deleteLastActionAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedAction", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedActionResponse")]
+        void deleteSpecifiedAction(int actionID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedAction", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedActionResponse")]
+        System.Threading.Tasks.Task deleteSpecifiedActionAsync(int actionID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -832,12 +838,12 @@ namespace Employees.ServiceReference1 {
             return base.Channel.getStepedOUTCountAsync(CurrEmployeeId);
         }
         
-        public bool getExtendOrNot(int empID) {
-            return base.Channel.getExtendOrNot(empID);
+        public bool getExtendOrNot(int empID, System.DateTime currenteDate) {
+            return base.Channel.getExtendOrNot(empID, currenteDate);
         }
         
-        public System.Threading.Tasks.Task<bool> getExtendOrNotAsync(int empID) {
-            return base.Channel.getExtendOrNotAsync(empID);
+        public System.Threading.Tasks.Task<bool> getExtendOrNotAsync(int empID, System.DateTime currenteDate) {
+            return base.Channel.getExtendOrNotAsync(empID, currenteDate);
         }
         
         public void checkIn(int empID) {
@@ -918,6 +924,14 @@ namespace Employees.ServiceReference1 {
         
         public System.Threading.Tasks.Task deleteLastActionAsync(int empID) {
             return base.Channel.deleteLastActionAsync(empID);
+        }
+        
+        public void deleteSpecifiedAction(int actionID) {
+            base.Channel.deleteSpecifiedAction(actionID);
+        }
+        
+        public System.Threading.Tasks.Task deleteSpecifiedActionAsync(int actionID) {
+            return base.Channel.deleteSpecifiedActionAsync(actionID);
         }
     }
 }
