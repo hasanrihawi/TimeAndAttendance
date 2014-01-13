@@ -107,10 +107,10 @@
                 <StackPanel>
                 </StackPanel>
                 <GroupBox Header="Status" Padding="20">
-                    <DataGrid Name="ststusDG" AutoGenerateColumns="False">
+                    <DataGrid Name="ststusDG" AutoGenerateColumns="False" >
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Action" Width="150" Binding="{Binding Transaction_Type}" />
-                            <DataGridTextColumn Header="Time" Width="200" Binding="{Binding Transaction_Date}" />
+                            <DataGridTextColumn Header="Time" Width="200" Binding="{Binding Transaction_Date , StringFormat={}{0:hh':'mm' 'tt} }" />
                         </DataGrid.Columns>
                     </DataGrid>
 
