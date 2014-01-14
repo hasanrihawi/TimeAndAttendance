@@ -1,21 +1,34 @@
 ﻿<Window x:Class="Employees.empFinalReport"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="empFinalReport" Height="458" Width="910" FontSize="18" Loaded="Window_Loaded">
+        Title="empFinalReport" Height="515" Width="910" FontSize="18" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen">
     <DockPanel>
-        <StackPanel DockPanel.Dock="Left" Width="300">
-            <WrapPanel>
-                <TextBlock Text="Name" Margin="10"></TextBlock>
-                <TextBlock Text="Hasan Rihawi" Margin="10"></TextBlock>
+        <StackPanel DockPanel.Dock="Bottom">
+            <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                <Button Margin="10" Padding="5" Click="Button_Click_2" Background="White" IsCancel="true">
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                        <Image Source="/images/cancel-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
             </WrapPanel>
-            <TextBlock Text="Image" Margin="10"></TextBlock>
-            <Image></Image>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Left" Width="300">
+            <GroupBox Header="Name">
+                <WrapPanel>
+                    <TextBlock Name="txtName" Text="Hasan Rihawi" Height="40" Margin="10"></TextBlock>
+                </WrapPanel>
+            </GroupBox>
+            <GroupBox Header="Image">
+                <Image Name="imgPic" Width="256" Height="263" Stretch="UniformToFill"></Image>
+            </GroupBox>
         </StackPanel>
         <StackPanel DockPanel.Dock="Top">
-            <WrapPanel>
-                <TextBlock Text="State:" Margin="10"></TextBlock>
-                <Image></Image>
-            </WrapPanel>
+            <GroupBox Header="State">
+                <WrapPanel>
+                    <Image Width="50" Height="50" Margin="5"></Image>
+                </WrapPanel>
+            </GroupBox>
         </StackPanel>
         <StackPanel DockPanel.Dock="Left">
             <GroupBox Header="Month Days">
@@ -70,8 +83,13 @@
                         <TextBlock  Margin="10"></TextBlock>
                         <TextBlock  Margin="10"></TextBlock>
                     </WrapPanel>
+                    <WrapPanel>
+                        <TextBlock  Margin="10"></TextBlock>
+                        <TextBlock  Margin="10"></TextBlock>
+                    </WrapPanel>
                 </StackPanel>
             </GroupBox>
         </StackPanel>
+
     </DockPanel>
 </Window>

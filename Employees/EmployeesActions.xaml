@@ -36,10 +36,11 @@
                                 <StackPanel.ContextMenu>
                                     <ContextMenu>
                                         <MenuItem Header="Edit Profile" Click="MenuItem_Click_1"></MenuItem>
-                                        <MenuItem Header="Activate Employee"></MenuItem>
-                                        <MenuItem Header="Deactivate Employee" IsEnabled="{Binding Is_Active}"></MenuItem>
-                                        <MenuItem Header="Employee Schedule"></MenuItem>
-                                        <MenuItem Header="Monthly Report"></MenuItem>
+                                        <!--<MenuItem Header="Activate Employee"></MenuItem>
+                                        <MenuItem Header="Deactivate Employee" IsEnabled="{Binding Is_Active}"></MenuItem>-->
+                                        <MenuItem Header="Add Attendance Schedules" Click="MenuItem_Clicck_1" Command=""></MenuItem>
+                                        <MenuItem Header="View Attendance Schedules" Click="MenuItem_Click_6" Command=""></MenuItem>
+                                        <MenuItem Header="Monthly Report" Click="MenuItem_Click_2"></MenuItem>
                                     </ContextMenu>
                                 </StackPanel.ContextMenu>
                                 <Image x:Name="imgBlock" IsManipulationEnabled="True" Source="{Binding Image}" Height="90" Width="90" Margin="5"></Image>

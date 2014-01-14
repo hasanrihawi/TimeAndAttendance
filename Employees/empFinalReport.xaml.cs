@@ -29,7 +29,9 @@ namespace Employees
         int vacationDays = 0;
         int weekendDays = 0;
         int leavesNum = 0;
-        public empFinalReport(TimeSpan mondatoryHours, TimeSpan attendedHours, TimeSpan delayshours, int numberOfFiexedRows, int workDays,
+        BitmapImage image = null;
+        string name;
+        public empFinalReport(BitmapImage image,string name,TimeSpan mondatoryHours, TimeSpan attendedHours, TimeSpan delayshours, int numberOfFiexedRows, int workDays,
                                 int attendedDays, int holidayDays, int vacationDays, int weekendDays, int leavesNum)
         {
             this.mondatoryHours = mondatoryHours;
@@ -42,14 +44,18 @@ namespace Employees
             this.vacationDays = vacationDays;
             this.weekendDays = weekendDays;
             this.leavesNum = leavesNum;
+            this.image = image;
+            this.name = name;
             InitializeComponent();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            txtMandatoryHours.Text = mondatoryHours.TotalHours.ToString();
-            txtAttendedHours.Text = attendedHours.TotalHours.ToString();
-            txtDelaySums.Text = delayshours.TotalHours.ToString();
+            txtName.Text = name;
+            imgPic.Source = image;
+            txtMandatoryHours.Text = mondatoryHours.TotalHours.ToString("0.## Hours");
+            txtAttendedHours.Text = attendedHours.TotalHours.ToString("0.## Hours");
+            txtDelaySums.Text = delayshours.TotalHours.ToString("0.## Hours");
             txtFixedActions.Text = numberOfFiexedRows.ToString();
             txtWorkDays.Text = workDays.ToString();
             txtAttendedDays.Text = attendedDays.ToString();
@@ -57,6 +63,11 @@ namespace Employees
             txtVacationDays.Text = vacationDays.ToString();
             txtWeekend.Text = weekendDays.ToString();
             txtLeavesNum.Text = leavesNum.ToString();
+        }
+
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            this.Close();
         }
     }
 }
