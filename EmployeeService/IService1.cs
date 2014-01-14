@@ -64,7 +64,8 @@ namespace EmployeeService
         void deleteLastAction(int empID);
         [OperationContract]
         void deleteSpecifiedAction(int actionID);
-
+        [OperationContract]
+        void deleteSpecifiedSchedule(int scheduleID);
         // TODO: Add your service operations here
     }
 

@@ -369,13 +369,22 @@ namespace EmployeeService
             }
         }
 
-
         public void deleteSpecifiedAction(int actionID)
         {
             using (var ctx = new Model1Container())
             {
                 Attendance_Transaction temp = ctx.Attendance_Transaction.Where(c => c.Id == actionID).First();
                 ctx.Attendance_Transaction.Remove(temp);
+                ctx.SaveChanges();
+            }
+        }
+
+        public void deleteSpecifiedSchedule(int scheduleID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Monthly_Schedule temp = ctx.Monthly_Schedule.Where(c => c.Id == scheduleID).First();
+                ctx.Monthly_Schedule.Remove(temp);
                 ctx.SaveChanges();
             }
         }

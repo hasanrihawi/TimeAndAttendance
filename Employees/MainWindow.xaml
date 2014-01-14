@@ -35,7 +35,7 @@
             <StackPanel Name="spScanFingre" DockPanel.Dock="Top" Margin="20">
                 <GroupBox>
                     <StackPanel Margin="10">
-                        <TextBlock Name="mainLabel" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Margin="10">please scan your fingure:</TextBlock>
+                        <TextBlock Name="mainLabel" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Margin="10">please scan your finger:</TextBlock>
                         <Image Name="fingurePrint" gif:ImageBehavior.AnimatedSource="/images/finger_reader.gif" gif:ImageBehavior.AnimationCompleted="AnimationCompleted" gif:ImageBehavior.AutoStart="False" gif:ImageBehavior.RepeatBehavior="1x" Width="320" Height="320" Stretch="None"></Image>
                     </StackPanel>
                 </GroupBox>

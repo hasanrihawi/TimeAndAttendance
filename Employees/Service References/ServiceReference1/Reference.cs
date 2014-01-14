@@ -697,6 +697,12 @@ namespace Employees.ServiceReference1 {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedAction", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedActionResponse")]
         System.Threading.Tasks.Task deleteSpecifiedActionAsync(int actionID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedSchedule", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedScheduleResponse")]
+        void deleteSpecifiedSchedule(int scheduleID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedSchedule", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedScheduleResponse")]
+        System.Threading.Tasks.Task deleteSpecifiedScheduleAsync(int scheduleID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -932,6 +938,14 @@ namespace Employees.ServiceReference1 {
         
         public System.Threading.Tasks.Task deleteSpecifiedActionAsync(int actionID) {
             return base.Channel.deleteSpecifiedActionAsync(actionID);
+        }
+        
+        public void deleteSpecifiedSchedule(int scheduleID) {
+            base.Channel.deleteSpecifiedSchedule(scheduleID);
+        }
+        
+        public System.Threading.Tasks.Task deleteSpecifiedScheduleAsync(int scheduleID) {
+            return base.Channel.deleteSpecifiedScheduleAsync(scheduleID);
         }
     }
 }

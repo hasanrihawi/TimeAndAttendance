@@ -117,6 +117,9 @@
     <Compile Include="attendance.xaml.cs">
       <DependentUpon>attendance.xaml</DependentUpon>
     </Compile>
+    <Compile Include="empFinalReport.xaml.cs">
+      <DependentUpon>empFinalReport.xaml</DependentUpon>
+    </Compile>
     <Compile Include="employeeDetails.xaml.cs">
       <DependentUpon>employeeDetails.xaml</DependentUpon>
     </Compile>
@@ -223,6 +226,10 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="attendance.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="empFinalReport.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

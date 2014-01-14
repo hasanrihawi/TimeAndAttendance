@@ -163,6 +163,12 @@
   <wsdl:message name="IService1_deleteSpecifiedAction_OutputMessage">
     <wsdl:part name="parameters" element="tns:deleteSpecifiedActionResponse" />
   </wsdl:message>
+  <wsdl:message name="IService1_deleteSpecifiedSchedule_InputMessage">
+    <wsdl:part name="parameters" element="tns:deleteSpecifiedSchedule" />
+  </wsdl:message>
+  <wsdl:message name="IService1_deleteSpecifiedSchedule_OutputMessage">
+    <wsdl:part name="parameters" element="tns:deleteSpecifiedScheduleResponse" />
+  </wsdl:message>
   <wsdl:portType name="IService1">
     <wsdl:operation name="getEmployees">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getEmployees" message="tns:IService1_getEmployees_InputMessage" />
@@ -267,6 +273,10 @@
     <wsdl:operation name="deleteSpecifiedAction">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/deleteSpecifiedAction" message="tns:IService1_deleteSpecifiedAction_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/deleteSpecifiedActionResponse" message="tns:IService1_deleteSpecifiedAction_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="deleteSpecifiedSchedule">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/deleteSpecifiedSchedule" message="tns:IService1_deleteSpecifiedSchedule_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/deleteSpecifiedScheduleResponse" message="tns:IService1_deleteSpecifiedSchedule_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IService1" type="tns:IService1">
@@ -498,6 +508,15 @@
     </wsdl:operation>
     <wsdl:operation name="deleteSpecifiedAction">
       <soap:operation soapAction="http://tempuri.org/IService1/deleteSpecifiedAction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteSpecifiedSchedule">
+      <soap:operation soapAction="http://tempuri.org/IService1/deleteSpecifiedSchedule" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
