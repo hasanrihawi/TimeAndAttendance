@@ -33,7 +33,7 @@ namespace Employees
         }
         TimeSpan workedHours = new TimeSpan();
         TimeSpan breakHours = new TimeSpan();
-
+        List<ReportItem> report = new List<ReportItem>();
         System.Windows.Threading.DispatcherTimer dispatcherTimer = new System.Windows.Threading.DispatcherTimer();
         private void dispatcherTimer_Tick(object sender, EventArgs e)
         {
@@ -700,6 +700,447 @@ namespace Employees
         {
             empMonthlyReport empReport = new empMonthlyReport();
             empReport.ShowDialog();
+        }
+
+        private void getSelectedEmployeeReport()
+        {
+            int currYear = DateTime.Now.Year;
+            int currMonth = DateTime.Now.Month;
+            report = new List<ReportItem>();
+            IEmployee selected = FingerprintCapturer.CurrEmployee;
+            int daysInSelectedMonth = DateTime.DaysInMonth(currYear, currMonth);
+            if (selected != null)
+            {
+                for (int i = 0; i < daysInSelectedMonth; i++)
+                {
+                    #region new report item
+                    int day;
+                    string dayAsString;
+                    Schedule_Type type = Schedule_Type.holiday;
+                    Nullable<DateTime> start_time = null;
+                    Nullable<DateTime> end_time = null;
+                    Nullable<DateTime> actual_attend;
+                    Nullable<DateTime> actual_leave;
+                    Nullable<TimeSpan> mondatory_hours = null;
+                    Nullable<TimeSpan> attendance_hours;
+                    Nullable<TimeSpan> delay = null;
+                    IsExtended extended = IsExtended.No;
+                    Nullable<TimeSpan> break_hours;
+                    Nullable<TimeSpan> leave_hours = null;
+                    TransactionsResult transResult = TransactionsResult.Ok;
+                    #endregion
+                    day = i + 1;
+                    DateTime dt = new DateTime(currYear, currMonth, day);
+                    dayAsString = string.Format("{0}/{1}", day, dt.DayOfWeek.ToString());
+                    #region calculate Work and Break Hours
+                    #region defintions
+                    TimeSpan workedHours = new TimeSpan();
+                    TimeSpan breakHours = new TimeSpan();
+                    IAttendance_Transaction checkedIn;
+                    IAttendance_Transaction checkedOut;
+                    IAttendance_Transaction stepIn = new IAttendance_Transaction();
+                    IAttendance_Transaction stepOut = new IAttendance_Transaction();
+                    IAttendance_Transaction lastItem = new IAttendance_Transaction();
+
+                    #endregion
+                    #region get the first checkIn today
+
+                    Service1Client empService = new Service1Client();
+                    List<IAttendance_Transaction> trans = empService.getAttendTransByIDDate(selected.Id, DateTime.Now.Year, DateTime.Now.Month, i + 1).ToList();
+                    trans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                    List<IAttendance_Transaction> temp = trans.Where(s => s.Transaction_Type == Transaction_Type.Check_In).ToList();
+                    temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                    checkedIn = temp.FirstOrDefault();
+                    lastItem = checkedIn;
+
+                    #endregion
+                    if (checkedIn != null)
+                    {
+                        actual_attend = checkedIn.Transaction_Date;
+                        #region get all trans after first check in and sort them and if today transactions not completed, trying to complete it from next days actions
+                        if (trans.LastOrDefault().Transaction_Type != Transaction_Type.Check_Out)
+                        {
+                            DateTime nextDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, i + 1);
+                            nextDate = nextDate.AddDays(1);
+                            List<IAttendance_Transaction> nextDayTrans = empService.getAttendTransByIDDate(selected.Id, DateTime.Now.Year, DateTime.Now.Month, nextDate.Day).ToList();
+                            nextDayTrans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                            foreach (var item in nextDayTrans)
+                            {
+                                if (trans.LastOrDefault().Transaction_Type == Transaction_Type.Step_Out)
+                                {
+                                    if (item.Transaction_Type == Transaction_Type.Step_In)
+                                    {
+                                        trans.Add(item);
+                                    }
+                                    else
+                                    {
+                                        break;
+                                    }
+                                }
+                                else if (trans.LastOrDefault().Transaction_Type == Transaction_Type.Step_In)
+                                {
+                                    if (item.Transaction_Type == Transaction_Type.Step_Out || item.Transaction_Type == Transaction_Type.Check_Out)
+                                    {
+                                        trans.Add(item);
+                                    }
+                                    else
+                                    {
+                                        break;
+                                    }
+                                }
+                                else if (trans.LastOrDefault().Transaction_Type == Transaction_Type.Check_In)
+                                {
+                                    if (item.Transaction_Type == Transaction_Type.Step_Out || item.Transaction_Type == Transaction_Type.Check_Out)
+                                    {
+                                        trans.Add(item);
+                                    }
+                                    else
+                                    {
+                                        break;
+                                    }
+                                }
+                                else if (trans.LastOrDefault().Transaction_Type == Transaction_Type.Check_Out)
+                                {
+                                    break;
+                                }
+                            }
+                        }
+                        #endregion
+                        #region handle all today actions
+                        List<IAttendance_Transaction> nowtrans = trans.Where(s => s.Transaction_Date > checkedIn.Transaction_Date).ToList();
+                        nowtrans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                        foreach (var item in nowtrans)
+                        {
+                            #region after check in we accept Step_Out,Check_Out
+                            if (lastItem.Transaction_Type == Transaction_Type.Check_In)
+                            {
+                                if (item.Transaction_Type == Transaction_Type.Step_Out)
+                                {
+                                    stepOut = item;
+                                    workedHours += stepOut.Transaction_Date - lastItem.Transaction_Date;
+                                    lastItem = item;
+                                }
+                                else if (item.Transaction_Type == Transaction_Type.Check_Out)
+                                {
+                                    checkedOut = item;
+                                    workedHours += checkedOut.Transaction_Date - lastItem.Transaction_Date;
+                                    lastItem = item;
+                                }
+                                else
+                                {
+                                    transResult = TransactionsResult.Error;
+                                }
+                            }
+                            #endregion
+                            #region after step out we accept Step_In
+
+                            else if (lastItem.Transaction_Type == Transaction_Type.Step_Out)
+                            {
+                                if (item.Transaction_Type == Transaction_Type.Step_In)
+                                {
+                                    stepIn = item;
+                                    breakHours += stepIn.Transaction_Date - lastItem.Transaction_Date;
+                                    lastItem = item;
+                                }
+                                else
+                                {
+                                    transResult = TransactionsResult.Error;
+                                }
+                            }
+                            #endregion
+                            #region after step in we accept Step_Out,Check_Out
+
+                            else if (lastItem.Transaction_Type == Transaction_Type.Step_In)
+                            {
+                                if (item.Transaction_Type == Transaction_Type.Step_Out)
+                                {
+                                    stepOut = item;
+                                    workedHours += stepOut.Transaction_Date - lastItem.Transaction_Date;
+                                    lastItem = item;
+                                }
+                                else if (item.Transaction_Type == Transaction_Type.Check_Out)
+                                {
+                                    checkedOut = item;
+                                    workedHours += checkedOut.Transaction_Date - lastItem.Transaction_Date;
+                                    lastItem = item;
+                                }
+                                else
+                                {
+                                    transResult = TransactionsResult.Error;
+                                }
+                            }
+                            #endregion
+                            #region after Check out we accept Check_In
+
+                            else if (lastItem.Transaction_Type == Transaction_Type.Check_Out)
+                            {
+                                if (item.Transaction_Type == Transaction_Type.Check_In)
+                                {
+                                    checkedIn = item;
+                                    lastItem = item;
+                                }
+                                else
+                                {
+                                    transResult = TransactionsResult.Error;
+                                }
+                            }
+                            #endregion
+                        }
+                        #region decide the final state for this day
+
+                        if (lastItem != null && (lastItem.Transaction_Type != Transaction_Type.Check_Out) && transResult != TransactionsResult.Error)
+                        {
+                            transResult = TransactionsResult.Incomplete;
+                        }
+
+                        #endregion
+                        if (lastItem != null && (lastItem.Transaction_Type == Transaction_Type.Check_Out))
+                        {
+                            actual_leave = lastItem.Transaction_Date;
+                        }
+                        else
+                        {
+                            actual_leave = null;
+                        }
+                        attendance_hours = workedHours;
+                        break_hours = breakHours;
+                        #endregion
+                    }
+                    else
+                    {
+                        actual_attend = null;
+                        actual_leave = null;
+                        attendance_hours = null;
+                        break_hours = null;
+                    }
+
+                    #endregion
+                    #region calculate Schedule time on that day
+
+                    empService = new Service1Client();
+                    List<IMonthly_Schedule> schedulesByDay = empService.getDaySechedByIDDate(selected.Id, DateTime.Now.Year, DateTime.Now.Month, i + 1).ToList();
+                    IMonthly_Schedule todayType;
+                    #endregion
+                    #region get the day type with make priority with holiday has the max priority and so can overriten any other types
+                    IMonthly_Schedule holiday = schedulesByDay.Where(c => c.Type == Schedule_Type.holiday).ToList().LastOrDefault();
+                    IMonthly_Schedule weekend = schedulesByDay.Where(c => c.Type == Schedule_Type.Weekend).ToList().LastOrDefault();
+                    IMonthly_Schedule vacation = schedulesByDay.Where(c => c.Type == Schedule_Type.Vacation).ToList().LastOrDefault();
+                    IMonthly_Schedule leave = schedulesByDay.Where(c => c.Type == Schedule_Type.leave).ToList().LastOrDefault();
+                    IMonthly_Schedule attendance = schedulesByDay.Where(c => c.Type == Schedule_Type.Attendance).ToList().LastOrDefault();
+                    if (holiday != null)
+                    {
+                        todayType = holiday;
+                        start_time = null;
+                        end_time = null;
+                        mondatory_hours = null;
+                        type = Schedule_Type.holiday;
+                    }
+                    else if (weekend != null)
+                    {
+                        todayType = weekend;
+                        start_time = null;
+                        end_time = null;
+                        mondatory_hours = null;
+                        type = Schedule_Type.Weekend;
+                    }
+                    else if (vacation != null)
+                    {
+                        todayType = vacation;
+                        start_time = null;
+                        end_time = null;
+                        mondatory_hours = null;
+                        type = Schedule_Type.Vacation;
+                    }
+                    else if (attendance != null)
+                    {
+                        todayType = attendance;
+                        start_time = DateTime.Today.Add(attendance.Attend_Start_Time.Value);
+                        end_time = DateTime.Today.Add(attendance.Attend_End_Time.Value);
+                        if (end_time - start_time > new TimeSpan(6, 0, 0))
+                        {
+                            TimeSpan? s = end_time - start_time - new TimeSpan(1, 0, 0);
+                            mondatory_hours = s.Value;
+                        }
+                        else
+                        {
+                            TimeSpan? s = end_time - start_time;
+                            mondatory_hours = s.Value;
+                        }
+                        type = Schedule_Type.Attendance;
+                    }
+
+
+                    if (leave != null)
+                    {
+                        TimeSpan? s = leave.Attend_End_Time - leave.Attend_Start_Time;
+                        leave_hours = s.Value;
+                    }
+
+                    #endregion
+                    if (actual_attend != null && start_time != null)
+                    {
+                        delay = actual_attend - new DateTime(actual_attend.Value.Year, actual_attend.Value.Month, actual_attend.Value.Day, start_time.Value.Hour, start_time.Value.Minute, 0);
+                    }
+                    if (empService.getExtendOrNot(FingerprintCapturer.CurrEmployee.Id, new DateTime(currYear, currMonth, day)))
+                    {
+                        extended = IsExtended.Yes;
+                    }
+                    else
+                    {
+                        extended = IsExtended.No;
+                    }
+                    ReportItem reportItem = new ReportItem(day, dayAsString, type, start_time, end_time, actual_attend, actual_leave, transResult, delay, mondatory_hours, attendance_hours, extended, break_hours, leave_hours);
+                    report.Add(reportItem);
+                }
+            }
+        }
+
+        private StringBuilder buildhtmlMessageBody()
+        {
+            StringBuilder strB = new StringBuilder();
+            if (FingerprintCapturer.CurrEmployee != null)
+            {
+                //create html & table
+                strB.AppendLine("<html><body><center><" + "table border= '0' width='100%' align= 'center' cellpadding= '5' cellspacing= '0' style= 'border-collapse:collapse;table-layout: fixed;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
+                strB.AppendLine("<tbody>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td colspan='13' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + string.Format("{0} {1}", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name) + " monthly report until " + DateTime.Now.ToLongDateString() + "</td>");
+                strB.AppendLine("</tr>");
+
+                //cteate table header
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Day in month" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Type" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Sched Start" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Sched End" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Actual Attend" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Actual Leave" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Delay" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Breaks" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Final Attendance" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Mandatory Attendance" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Is Extended" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Partial leave" + "</td>");
+                strB.AppendLine("<td width='(100 / 13)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "State" + "</td>");
+                strB.AppendLine("</tr>");
+
+                //create table body
+                strB.AppendLine("<tr>");
+                //var rows = GetDataGridRows(dg);
+                #region build table
+                foreach (var item in report)
+                {
+                    strB.AppendLine("<tr>");
+                    strB.AppendLine("<td style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.dayAsString + "</td>");
+                    strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.type + "</td>");
+                    if (item.start_time.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.start_time.Value.ToString("hh:mm tt") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.start_time + "</td>");
+                    }
+                    if (item.end_time.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.end_time.Value.ToString("hh:mm tt") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.end_time + "</td>");
+                    }
+                    if (item.actual_attend.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.actual_attend.Value.ToString("hh:mm tt") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.actual_attend + "</td>");
+                    }
+                    if (item.actual_leave.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.actual_leave.Value.ToString("hh:mm tt") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.actual_leave + "</td>");
+                    }
+                    if (item.Delay.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.Delay.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.Delay + "</td>");
+                    }
+
+                    if (item.break_hours.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.break_hours.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.break_hours + "</td>");
+                    }
+
+                    if (item.attendance_hours.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.attendance_hours.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.attendance_hours + "</td>");
+                    }
+
+                    if (item.mondatory_hours.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.mondatory_hours.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.mondatory_hours + "</td>");
+                    }
+
+                    strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.extended + "</td>");
+
+                    if (item.leave_hours.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.leave_hours.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.leave_hours + "</td>");
+                    }
+                    strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.transResult + "</td>");
+                    strB.AppendLine("</tr>");
+                }
+                #endregion
+                strB.AppendLine("</tbody>");
+                ////table footer & end of html file
+                strB.AppendLine("</table></center></body></html>");
+            }
+
+            return strB;
+        }
+
+        private async void MenuItem_Click_9(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("check your email to view the monthly report");
+            getSelectedEmployeeReport();
+            StringBuilder message = buildhtmlMessageBody();
+            System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
+            MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, "Monthly Report", "your monthly report is in Attachments");
+            //NetworkCredential auth = new NetworkCredential("REDACTED",secur
+            SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
+
+            string fileName = string.Format("{0} {1}.html", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
+            System.IO.File.WriteAllText(fileName, message.ToString());
+            mail.Attachments.Add(new Attachment(fileName));
+
+            client.EnableSsl = true;
+            mail.IsBodyHtml = true;
+            client.Credentials = SMTPUserInfo;
+            await client.SendMailAsync(mail);
         }
     }
 

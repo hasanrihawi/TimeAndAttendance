@@ -59,7 +59,7 @@
                         <TextBlock Margin="5" Grid.Column="0" Grid.Row="3" Padding="5">Type:</TextBlock>
                         <ComboBox Name="empTypecb" Width="150" Grid.Column="1" Grid.Row="3" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></ComboBox>
                         <TextBlock Margin="5" Grid.Column="0" Grid.Row="4" Padding="5">Start Date:</TextBlock>
-                        <DatePicker Name="startDateDP" Grid.Column="1" Grid.Row="4" Margin="5" Padding="5"/>
+                        <DatePicker Name="startDateDP" Width="200" Grid.Column="1" Grid.Row="4" Margin="5" Padding="5" HorizontalAlignment="Left"/>
                         <TextBlock Margin="5,5,5,0" Grid.Column="0" Grid.Row="5" Padding="5" Height="34" VerticalAlignment="Top">Is Active:</TextBlock>
                         <CheckBox Name="isActivechb" Margin="5,15" Grid.Column="1" Grid.Row="5" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>
                         <!--<TextBlock Margin="5" Grid.Column="0" Grid.Row="6" Padding="5">Deactivate Date:</TextBlock>
