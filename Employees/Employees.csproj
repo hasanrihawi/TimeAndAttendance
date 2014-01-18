@@ -156,6 +156,9 @@
     <Compile Include="transactionDetailsByDay.xaml.cs">
       <DependentUpon>transactionDetailsByDay.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Vacations.xaml.cs">
+      <DependentUpon>Vacations.xaml</DependentUpon>
+    </Compile>
     <Compile Include="VisualTreeEnumeration.cs" />
     <Compile Include="watch.xaml.cs">
       <DependentUpon>watch.xaml</DependentUpon>
@@ -270,6 +273,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="transactionDetailsByDay.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Vacations.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

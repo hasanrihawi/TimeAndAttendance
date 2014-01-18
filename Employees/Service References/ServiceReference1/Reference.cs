@@ -703,6 +703,18 @@ namespace Employees.ServiceReference1 {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedSchedule", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedScheduleResponse")]
         System.Threading.Tasks.Task deleteSpecifiedScheduleAsync(int scheduleID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getVacationsThisYear", ReplyAction="http://tempuri.org/IService1/getVacationsThisYearResponse")]
+        int getVacationsThisYear(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getVacationsThisYear", ReplyAction="http://tempuri.org/IService1/getVacationsThisYearResponse")]
+        System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisMonth", ReplyAction="http://tempuri.org/IService1/getLeavesThisMonthResponse")]
+        int getLeavesThisMonth(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisMonth", ReplyAction="http://tempuri.org/IService1/getLeavesThisMonthResponse")]
+        System.Threading.Tasks.Task<int> getLeavesThisMonthAsync(int empID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -946,6 +958,22 @@ namespace Employees.ServiceReference1 {
         
         public System.Threading.Tasks.Task deleteSpecifiedScheduleAsync(int scheduleID) {
             return base.Channel.deleteSpecifiedScheduleAsync(scheduleID);
+        }
+        
+        public int getVacationsThisYear(int empID) {
+            return base.Channel.getVacationsThisYear(empID);
+        }
+        
+        public System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID) {
+            return base.Channel.getVacationsThisYearAsync(empID);
+        }
+        
+        public int getLeavesThisMonth(int empID) {
+            return base.Channel.getLeavesThisMonth(empID);
+        }
+        
+        public System.Threading.Tasks.Task<int> getLeavesThisMonthAsync(int empID) {
+            return base.Channel.getLeavesThisMonthAsync(empID);
         }
     }
 }

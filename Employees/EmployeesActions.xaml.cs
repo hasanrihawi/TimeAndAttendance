@@ -80,5 +80,12 @@ namespace Employees
             empMonthlyReport empR = new empMonthlyReport();
             empR.ShowDialog();
         }
+
+        private void MenuItem_Click_3(object sender, RoutedEventArgs e)
+        {
+            IEmployee ss = (IEmployee)employeeLB.SelectedItem;
+            Vacations va = new Vacations(ss);
+            va.ShowDialog();
+        }
     }
 }

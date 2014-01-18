@@ -67,6 +67,10 @@ namespace EmployeeService
         [OperationContract]
         void deleteSpecifiedSchedule(int scheduleID);
         // TODO: Add your service operations here
+        [OperationContract]
+        int getVacationsThisYear(int empID);
+        [OperationContract]
+        int getLeavesThisMonth(int empID);
     }
 
     [DataContract]

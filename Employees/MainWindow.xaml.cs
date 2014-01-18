@@ -163,6 +163,7 @@ namespace Employees
                 {
                     btnExtend.Visibility = Visibility.Visible;
                 }
+                empService.Close();
                 if (lastAction == null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
                 {
                     btnCheckIn.Visibility = Visibility.Visible;
@@ -214,6 +215,7 @@ namespace Employees
 
             Service1Client empService = new Service1Client();
             List<IAttendance_Transaction> trans = empService.getAttendance_TransactionByNameDate(FingerprintCapturer.CurrEmployee.Id, DateTime.Now).ToList();
+            empService.Close();
             List<IAttendance_Transaction> temp = trans.Where(s => s.Transaction_Type == Transaction_Type.Check_In).ToList();
             temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
             checkedIn = temp.FirstOrDefault();
@@ -432,6 +434,7 @@ namespace Employees
                     }
                     #endregion
                 }
+                empService.Close();
                 #endregion
                 #endregion
             }
@@ -913,7 +916,7 @@ namespace Employees
                         attendance_hours = null;
                         break_hours = null;
                     }
-
+                    empService.Close();
                     #endregion
                     #region calculate Schedule time on that day
 
@@ -991,6 +994,7 @@ namespace Employees
                     }
                     ReportItem reportItem = new ReportItem(day, dayAsString, type, start_time, end_time, actual_attend, actual_leave, transResult, delay, mondatory_hours, attendance_hours, extended, break_hours, leave_hours);
                     report.Add(reportItem);
+                    empService.Close();
                 }
             }
         }

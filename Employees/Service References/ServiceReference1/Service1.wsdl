@@ -169,6 +169,18 @@
   <wsdl:message name="IService1_deleteSpecifiedSchedule_OutputMessage">
     <wsdl:part name="parameters" element="tns:deleteSpecifiedScheduleResponse" />
   </wsdl:message>
+  <wsdl:message name="IService1_getVacationsThisYear_InputMessage">
+    <wsdl:part name="parameters" element="tns:getVacationsThisYear" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getVacationsThisYear_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getVacationsThisYearResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getLeavesThisMonth_InputMessage">
+    <wsdl:part name="parameters" element="tns:getLeavesThisMonth" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getLeavesThisMonth_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getLeavesThisMonthResponse" />
+  </wsdl:message>
   <wsdl:portType name="IService1">
     <wsdl:operation name="getEmployees">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getEmployees" message="tns:IService1_getEmployees_InputMessage" />
@@ -277,6 +289,14 @@
     <wsdl:operation name="deleteSpecifiedSchedule">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/deleteSpecifiedSchedule" message="tns:IService1_deleteSpecifiedSchedule_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/deleteSpecifiedScheduleResponse" message="tns:IService1_deleteSpecifiedSchedule_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getVacationsThisYear">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getVacationsThisYear" message="tns:IService1_getVacationsThisYear_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getVacationsThisYearResponse" message="tns:IService1_getVacationsThisYear_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getLeavesThisMonth">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getLeavesThisMonth" message="tns:IService1_getLeavesThisMonth_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getLeavesThisMonthResponse" message="tns:IService1_getLeavesThisMonth_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IService1" type="tns:IService1">
@@ -517,6 +537,24 @@
     </wsdl:operation>
     <wsdl:operation name="deleteSpecifiedSchedule">
       <soap:operation soapAction="http://tempuri.org/IService1/deleteSpecifiedSchedule" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getVacationsThisYear">
+      <soap:operation soapAction="http://tempuri.org/IService1/getVacationsThisYear" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getLeavesThisMonth">
+      <soap:operation soapAction="http://tempuri.org/IService1/getLeavesThisMonth" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

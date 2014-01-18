@@ -8,16 +8,17 @@
             <StackPanel DockPanel.Dock="Top" Margin="0">
                 <d:mainHeader></d:mainHeader>
             </StackPanel>
-            <StackPanel DockPanel.Dock="Top" Margin="10">
+            <StackPanel DockPanel.Dock="Top" Margin="20,0">
                 <TextBlock Padding="5">please choose group of employees and then a multiple ranges of dates to determine schedules (use CTRL key):</TextBlock>
-            </StackPanel>
-            <WrapPanel DockPanel.Dock="Top">
-                <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="10" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
-                <WrapPanel>
-                    <Button Content="Check All" Margin="10" Padding="5" Click="Button_Click"></Button>
-                    <Button Content="UnCheck All" Margin="10" Padding="5" Click="Button_Click_1"></Button>
+                <WrapPanel >
+                    <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="10" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
+                    <WrapPanel>
+                        <Button Content="Check All" Margin="10" Padding="5" Click="Button_Click"></Button>
+                        <Button Content="UnCheck All" Margin="10" Padding="5" Click="Button_Click_1"></Button>
+                    </WrapPanel>
                 </WrapPanel>
-            </WrapPanel>
+            </StackPanel>
+            
             <StackPanel Name="ss1" HorizontalAlignment="Left" Margin="20,20,0,20" MinWidth="300">
                 <GroupBox Padding="10" Height="{Binding ActualHeight, ElementName=ss1}">
                     <WrapPanel>
@@ -79,7 +80,7 @@
                             </Button>
                             <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" Click="Button_Click_2" >
                                 <WrapPanel Margin="5">
-                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Add Attendance</TextBlock>
+                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">add to schedule</TextBlock>
                                     <Image Source="/images/addAttend.png" Width="30"></Image>
                                 </WrapPanel>
                             </Button>

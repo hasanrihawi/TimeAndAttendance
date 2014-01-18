@@ -48,7 +48,6 @@ namespace Employees
             this.name = name;
             InitializeComponent();
         }
-
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             txtName.Text = name;
@@ -64,7 +63,6 @@ namespace Employees
             txtWeekend.Text = weekendDays.ToString();
             txtLeavesNum.Text = leavesNum.ToString();
         }
-
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
             this.Close();

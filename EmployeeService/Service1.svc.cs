@@ -388,5 +388,23 @@ namespace EmployeeService
                 ctx.SaveChanges();
             }
         }
+
+
+        public int getVacationsThisYear(int empID)
+        {
+            DateTime lastDayOfYear = new DateTime(DateTime.Today.Year + 1, 1, 1).AddDays(-1);
+            using (var ctx = new Model1Container())
+            {
+                return ctx.Monthly_Schedule.Where(c=> c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.Vacation).Where(c => c.Start_Date < lastDayOfYear).Count();
+            }
+        }
+
+        public int getLeavesThisMonth(int empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                return ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.leave).Where(c => c.Start_Date.Month == DateTime.Now.Month).Count();
+            }
+        }
     }
 }

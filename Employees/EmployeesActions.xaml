@@ -36,6 +36,7 @@
                                 <StackPanel.ContextMenu>
                                     <ContextMenu>
                                         <MenuItem Header="Edit Profile" Click="MenuItem_Click_1"></MenuItem>
+                                        <MenuItem Header="Time Off" Click="MenuItem_Click_3"></MenuItem>
                                         <!--<MenuItem Header="Activate Employee"></MenuItem>
                                         <MenuItem Header="Deactivate Employee" IsEnabled="{Binding Is_Active}"></MenuItem>-->
                                         <MenuItem Header="Add Attendance Schedules" Click="MenuItem_Clicck_1" Command=""></MenuItem>

@@ -14,8 +14,8 @@
                     </MenuItem>
                     <MenuItem Name="adminMI" Header="Admin">
                         <MenuItem Header="New Employee" Click="MenuItem_Click" Command=""></MenuItem>
-                        <MenuItem Header="Add Attendance Schedules" Click="MenuItem_Click_1" Command=""></MenuItem>
-                        <MenuItem Header="View Attendance Schedules" Click="MenuItem_Click_6" Command=""></MenuItem>
+                        <MenuItem Header="Add Employees Schedules" Click="MenuItem_Click_1" Command=""></MenuItem>
+                        <MenuItem Header="View Employees Schedules" Click="MenuItem_Click_6" Command=""></MenuItem>
                         <MenuItem Header="Monthly Reports" Click="MenuItem_Click_8"></MenuItem>
                         <MenuItem Header="Employees" Click="MenuItem_Click_2" Command=""></MenuItem>
                     </MenuItem>

@@ -29,7 +29,7 @@ namespace Employees
         {
             Service1Client empService = new Service1Client();
             dgActions.ItemsSource = empService.getAtt_TransByTwoDays(FingerprintCapturer.CurrEmployee.Id);
-            
+            empService.Close();
         }
 
         private childItem FindVisualChild<childItem>(DependencyObject obj) where childItem : DependencyObject
