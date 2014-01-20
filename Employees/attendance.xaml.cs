@@ -28,7 +28,7 @@ namespace Employees
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
-            empTypeCB.SelectedItem = Employee_Type.All;
+            empTypeCB.SelectedItem = Employee_Type.Developer;
             //var obj = Enum.GetValues(typeof());
             ScheduleTypeCB.Items.Add(Schedule_Type.Attendance);
             ScheduleTypeCB.Items.Add(Schedule_Type.Weekend);
@@ -38,7 +38,7 @@ namespace Employees
             try
             {
                 Service1Client empService = new Service1Client();
-                emplist.ItemsSource = await empService.getEmployeesAsync();
+                emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
                 empService.Close();
                 foreach (var item in emplist.Items)
                 {
@@ -77,16 +77,16 @@ namespace Employees
                         emplist.ScrollIntoView(item);
                     }
                 }
-                else
-                {
-                    Service1Client empService = new Service1Client();
-                    emplist.ItemsSource = await empService.getEmployeesAsync();
-                    empService.Close();
-                    foreach (var item in emplist.Items)
-                    {
-                        emplist.ScrollIntoView(item);
-                    }
-                }
+                //else
+                //{
+                //    Service1Client empService = new Service1Client();
+                //    emplist.ItemsSource = await empService.getEmployeesAsync();
+                //    empService.Close();
+                //    foreach (var item in emplist.Items)
+                //    {
+                //        emplist.ScrollIntoView(item);
+                //    }
+                //}
             }
             catch (Exception)
             {

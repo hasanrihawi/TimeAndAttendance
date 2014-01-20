@@ -121,12 +121,18 @@ namespace Employees
                 BitmapImage bmimg = new BitmapImage(new Uri(imagefileName));
                 prfileImage = getByteArrayFromImage(bmimg);
             }
-            Service1Client empService = new Service1Client();
-            empService.updateEmployeeInformation(emp.Id, firstNametb.Text, lastNametb.Text, emailtb.Text, startDateDP.SelectedDate.Value, isActivechb.IsChecked.Value, emp.Deactivate_Date, prfileImage, (Employee_Type)empTypecb.SelectedItem, emp.Salary, isAdminchb.IsChecked.Value);
-            string message = string.Format("{0} {1} has updated.",emp.First_Name,emp.Last_Name);
-            empService.Close();
-            MessageBox.Show(message);
-            this.Close();
+            try
+            {
+                Service1Client empService = new Service1Client();
+                empService.updateEmployeeInformation(emp.Id, firstNametb.Text, lastNametb.Text, emailtb.Text, startDateDP.SelectedDate.Value, isActivechb.IsChecked.Value, emp.Deactivate_Date, prfileImage, (Employee_Type)empTypecb.SelectedItem, emp.Salary, isAdminchb.IsChecked.Value);
+                string message = string.Format("{0} {1} has updated.", emp.First_Name, emp.Last_Name);
+                empService.Close();
+                MessageBox.Show(message);
+                this.Close();
+            }
+            catch (Exception)
+            {
+            }
         }
     }
 }

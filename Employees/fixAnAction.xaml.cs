@@ -47,52 +47,48 @@ namespace Employees
 
             var button = (Button)sender;
             var x = button.Name;
-            Service1Client empService = new Service1Client();
-
-            switch (button.Name)
+            try
             {
-                case "btnCheckIn":
-                    string message = string.Format("You will be Checked In at {0}", newDate);
-                    if (MessageBox.Show(message, "Check In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                    {
-                        empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_In);
-                    }
-                    break;
-                case "btnCheckOut":
-                    message = string.Format("You will be Checked Out at {0}", newDate);
-                    if (MessageBox.Show(message, "Check Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                    {
-                        empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_Out);
-                    }
-                    break;
-                case "btnStepOut":
-                    message = string.Format("You will be Stepped Out at {0}", newDate);
-                    if (MessageBox.Show(message, "Step Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                    {
-                        empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_Out);
-                    }
-                    break;
-                case "btnStepIn":
-                    message = string.Format("You will be Stepped In at {0}", newDate);
-                    if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                    {
-                        empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_In);
-                    }
-                    break;
-                default:
-                    break;
+                Service1Client empService = new Service1Client();
+                switch (button.Name)
+                {
+                    case "btnCheckIn":
+                        string message = string.Format("You will be Checked In at {0}", newDate);
+                        if (MessageBox.Show(message, "Check In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                        {
+                            empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_In);
+                        }
+                        break;
+                    case "btnCheckOut":
+                        message = string.Format("You will be Checked Out at {0}", newDate);
+                        if (MessageBox.Show(message, "Check Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                        {
+                            empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_Out);
+                        }
+                        break;
+                    case "btnStepOut":
+                        message = string.Format("You will be Stepped Out at {0}", newDate);
+                        if (MessageBox.Show(message, "Step Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                        {
+                            empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_Out);
+                        }
+                        break;
+                    case "btnStepIn":
+                        message = string.Format("You will be Stepped In at {0}", newDate);
+                        if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                        {
+                            empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_In);
+                        }
+                        break;
+                    default:
+                        break;
+                }
+                empService.Close();
+                vertify();
             }
-            empService.Close();
-            vertify();
-
-
-            //IAttendance_Transaction dgr = (IAttendance_Transaction)dgActions.SelectedItem;
-            ////TimeSpan ts = new TimeSpan(hour, min, 0);
-            //DateTime newDate = new DateTime(dgr.Transaction_Date.Year, dgr.Transaction_Date.Month, day.Day, hour, min, 0);
-            //Service1Client empService = new Service1Client();
-            //empService.fixAttendanceTrans(dgr.Id, newDate);
-            //dgActions.ItemsSource = empService.getAtt_TransByTwoDays(FingerprintCapturer.CurrEmployee.Id);
-            //empService.Close();
+            catch (Exception)
+            {
+            }
         }
 
         private void btnIncH_Click(object sender, RoutedEventArgs e)

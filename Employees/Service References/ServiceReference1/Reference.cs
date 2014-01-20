@@ -243,9 +243,6 @@ namespace Employees.ServiceReference1 {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Technical_Support = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        All = 3,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -538,6 +535,83 @@ namespace Employees.ServiceReference1 {
         leave = 5,
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IHolidays", Namespace="http://schemas.datacontract.org/2004/07/EmployeeService")]
+    [System.SerializableAttribute()]
+    public partial class IHolidays : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime dateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string descriptionField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime date {
+            get {
+                return this.dateField;
+            }
+            set {
+                if ((this.dateField.Equals(value) != true)) {
+                    this.dateField = value;
+                    this.RaisePropertyChanged("date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string description {
+            get {
+                return this.descriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.descriptionField, value) != true)) {
+                    this.descriptionField = value;
+                    this.RaisePropertyChanged("description");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="ServiceReference1.IService1")]
     public interface IService1 {
@@ -705,16 +779,46 @@ namespace Employees.ServiceReference1 {
         System.Threading.Tasks.Task deleteSpecifiedScheduleAsync(int scheduleID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getVacationsThisYear", ReplyAction="http://tempuri.org/IService1/getVacationsThisYearResponse")]
-        int getVacationsThisYear(int empID);
+        int getVacationsThisYear(int empID, int year);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getVacationsThisYear", ReplyAction="http://tempuri.org/IService1/getVacationsThisYearResponse")]
-        System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID);
+        System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID, int year);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisMonth", ReplyAction="http://tempuri.org/IService1/getLeavesThisMonthResponse")]
-        int getLeavesThisMonth(int empID);
+        int getLeavesThisMonth(int empID, int year, int month);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisMonth", ReplyAction="http://tempuri.org/IService1/getLeavesThisMonthResponse")]
-        System.Threading.Tasks.Task<int> getLeavesThisMonthAsync(int empID);
+        System.Threading.Tasks.Task<int> getLeavesThisMonthAsync(int empID, int year, int month);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getHolidays", ReplyAction="http://tempuri.org/IService1/getHolidaysResponse")]
+        Employees.ServiceReference1.IHolidays[] getHolidays();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getHolidays", ReplyAction="http://tempuri.org/IService1/getHolidaysResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IHolidays[]> getHolidaysAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteHoliday", ReplyAction="http://tempuri.org/IService1/deleteHolidayResponse")]
+        void deleteHoliday(int holdayID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteHoliday", ReplyAction="http://tempuri.org/IService1/deleteHolidayResponse")]
+        System.Threading.Tasks.Task deleteHolidayAsync(int holdayID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/addHoliday", ReplyAction="http://tempuri.org/IService1/addHolidayResponse")]
+        void addHoliday(System.DateTime date, string description);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/addHoliday", ReplyAction="http://tempuri.org/IService1/addHolidayResponse")]
+        System.Threading.Tasks.Task addHolidayAsync(System.DateTime date, string description);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/isDayHoliday", ReplyAction="http://tempuri.org/IService1/isDayHolidayResponse")]
+        bool isDayHoliday(int month, int day);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/isDayHoliday", ReplyAction="http://tempuri.org/IService1/isDayHolidayResponse")]
+        System.Threading.Tasks.Task<bool> isDayHolidayAsync(int month, int day);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getFixedRowsCount", ReplyAction="http://tempuri.org/IService1/getFixedRowsCountResponse")]
+        int getFixedRowsCount(int empID, int year, int month);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getFixedRowsCount", ReplyAction="http://tempuri.org/IService1/getFixedRowsCountResponse")]
+        System.Threading.Tasks.Task<int> getFixedRowsCountAsync(int empID, int year, int month);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -960,20 +1064,60 @@ namespace Employees.ServiceReference1 {
             return base.Channel.deleteSpecifiedScheduleAsync(scheduleID);
         }
         
-        public int getVacationsThisYear(int empID) {
-            return base.Channel.getVacationsThisYear(empID);
+        public int getVacationsThisYear(int empID, int year) {
+            return base.Channel.getVacationsThisYear(empID, year);
         }
         
-        public System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID) {
-            return base.Channel.getVacationsThisYearAsync(empID);
+        public System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID, int year) {
+            return base.Channel.getVacationsThisYearAsync(empID, year);
         }
         
-        public int getLeavesThisMonth(int empID) {
-            return base.Channel.getLeavesThisMonth(empID);
+        public int getLeavesThisMonth(int empID, int year, int month) {
+            return base.Channel.getLeavesThisMonth(empID, year, month);
         }
         
-        public System.Threading.Tasks.Task<int> getLeavesThisMonthAsync(int empID) {
-            return base.Channel.getLeavesThisMonthAsync(empID);
+        public System.Threading.Tasks.Task<int> getLeavesThisMonthAsync(int empID, int year, int month) {
+            return base.Channel.getLeavesThisMonthAsync(empID, year, month);
+        }
+        
+        public Employees.ServiceReference1.IHolidays[] getHolidays() {
+            return base.Channel.getHolidays();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IHolidays[]> getHolidaysAsync() {
+            return base.Channel.getHolidaysAsync();
+        }
+        
+        public void deleteHoliday(int holdayID) {
+            base.Channel.deleteHoliday(holdayID);
+        }
+        
+        public System.Threading.Tasks.Task deleteHolidayAsync(int holdayID) {
+            return base.Channel.deleteHolidayAsync(holdayID);
+        }
+        
+        public void addHoliday(System.DateTime date, string description) {
+            base.Channel.addHoliday(date, description);
+        }
+        
+        public System.Threading.Tasks.Task addHolidayAsync(System.DateTime date, string description) {
+            return base.Channel.addHolidayAsync(date, description);
+        }
+        
+        public bool isDayHoliday(int month, int day) {
+            return base.Channel.isDayHoliday(month, day);
+        }
+        
+        public System.Threading.Tasks.Task<bool> isDayHolidayAsync(int month, int day) {
+            return base.Channel.isDayHolidayAsync(month, day);
+        }
+        
+        public int getFixedRowsCount(int empID, int year, int month) {
+            return base.Channel.getFixedRowsCount(empID, year, month);
+        }
+        
+        public System.Threading.Tasks.Task<int> getFixedRowsCountAsync(int empID, int year, int month) {
+            return base.Channel.getFixedRowsCountAsync(empID, year, month);
         }
     }
 }

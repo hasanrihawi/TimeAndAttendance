@@ -198,6 +198,9 @@
     <None Include="Service References\ServiceReference1\Employees.ServiceReference1.IEmployee.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ServiceReference1\Employees.ServiceReference1.IHolidays.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ServiceReference1\Employees.ServiceReference1.IMonthly_Schedule.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -424,6 +427,9 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\ServiceReference1\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceReference1\Service1.disco" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\ServiceReference1\configuration91.svcinfo" />

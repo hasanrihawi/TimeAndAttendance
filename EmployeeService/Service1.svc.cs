@@ -390,22 +390,32 @@ namespace EmployeeService
         }
 
 
-        public int getVacationsThisYear(int empID)
+        public int getVacationsThisYear(int empID, int year)
         {
-            DateTime lastDayOfYear = new DateTime(DateTime.Today.Year + 1, 1, 1).AddDays(-1);
+            int counter = 0;
+            DateTime lastDayOfYear = new DateTime(year + 1, 1, 1).AddDays(-1);
             using (var ctx = new Model1Container())
             {
-                return ctx.Monthly_Schedule.Where(c=> c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.Vacation).Where(c => c.Start_Date < lastDayOfYear).Count();
+                List<Monthly_Schedule> list =  ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.Vacation).Where(c => c.Start_Date < lastDayOfYear).ToList();
+                foreach (var item in list)
+                {
+                    TimeSpan days = item.End_Date - item.Start_Date;
+                    counter += days.Days;
+                }
+            }
+            return counter;
+        }
+
+        public int getLeavesThisMonth(int empID,int year,int month)
+        {
+            using (var ctx = new Model1Container())
+            {
+                return ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.leave)
+                    .Where(c => c.Start_Date.Year == DateTime.Now.Year)
+                    .Where(c => c.Start_Date.Month == DateTime.Now.Month).Count();
             }
         }
 
-        public int getLeavesThisMonth(int empID)
-        {
-            using (var ctx = new Model1Container())
-            {
-                return ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.leave).Where(c => c.Start_Date.Month == DateTime.Now.Month).Count();
-            }
-        }
 
 
         public List<IHolidays> getHolidays()
@@ -439,6 +449,25 @@ namespace EmployeeService
                 Holiday att = new Holiday() { date = date , remarks = description };
                 ctx.Holidays.Add(att);
                 ctx.SaveChanges();
+            }
+        }
+
+
+        public bool isDayHoliday(int month, int day)
+        {
+            using (var ctx = new Model1Container())
+            {
+                return ctx.Holidays.Where(c => c.date.Month == month).Where(c => c.date.Day == day).Count() > 0;
+            }
+        }
+
+
+        public int getFixedRowsCount(int empID, int year, int month)
+        {
+            using (var ctx = new Model1Container())
+            {
+                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID).Where(c => c.Transaction_Date.Year == year)
+                    .Where(c => c.Transaction_Date.Month == month).Where(c => c.Is_Fixed == true).Count();
             }
         }
     }

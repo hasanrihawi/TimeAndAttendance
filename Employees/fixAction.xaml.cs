@@ -27,9 +27,15 @@ namespace Employees
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            Service1Client empService = new Service1Client();
-            dgActions.ItemsSource = empService.getAtt_TransByTwoDays(FingerprintCapturer.CurrEmployee.Id);
-            empService.Close();
+            try
+            {
+                Service1Client empService = new Service1Client();
+                dgActions.ItemsSource = empService.getAtt_TransByTwoDays(FingerprintCapturer.CurrEmployee.Id);
+                empService.Close();
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private childItem FindVisualChild<childItem>(DependencyObject obj) where childItem : DependencyObject
@@ -115,7 +121,7 @@ namespace Employees
         {
             TextBox element = (TextBox)this.Descendents().OfType<FrameworkElement>().FirstOrDefault(fe => fe.Name == "txtMin");
             int val = Convert.ToInt32(element.Text);
-            if (val-1 == 0)
+            if (val - 1 == 0)
             {
                 element.Text = "00";
             }
@@ -137,9 +143,9 @@ namespace Employees
                 element.Text = "PM";
             }
             else
-	        {
+            {
                 element.Text = "AM";
-	        }
+            }
         }
 
         private void btnPM_Click(object sender, RoutedEventArgs e)
@@ -160,7 +166,7 @@ namespace Employees
             int hour = Convert.ToInt32(((TextBox)this.Descendents().OfType<FrameworkElement>().FirstOrDefault(fe => fe.Name == "txtHour")).Text);
             int min = Convert.ToInt32(((TextBox)this.Descendents().OfType<FrameworkElement>().FirstOrDefault(fe => fe.Name == "txtMin")).Text);
             string txtam = ((TextBox)this.Descendents().OfType<FrameworkElement>().FirstOrDefault(fe => fe.Name == "txtAM")).Text;
-            if (txtam == "PM" && hour< 12)
+            if (txtam == "PM" && hour < 12)
             {
                 hour += 12;
             }
@@ -177,10 +183,16 @@ namespace Employees
             IAttendance_Transaction dgr = (IAttendance_Transaction)dgActions.SelectedItem;
             //TimeSpan ts = new TimeSpan(hour, min, 0);
             DateTime newDate = new DateTime(dgr.Transaction_Date.Year, dgr.Transaction_Date.Month, day.Day, hour, min, 0);
-            Service1Client empService = new Service1Client();
-            empService.fixAttendanceTrans(dgr.Id, newDate);
-            dgActions.ItemsSource = empService.getAtt_TransByTwoDays(FingerprintCapturer.CurrEmployee.Id);
-            empService.Close();
+            try
+            {
+                Service1Client empService = new Service1Client();
+                empService.fixAttendanceTrans(dgr.Id, newDate);
+                dgActions.ItemsSource = empService.getAtt_TransByTwoDays(FingerprintCapturer.CurrEmployee.Id);
+                empService.Close();
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
