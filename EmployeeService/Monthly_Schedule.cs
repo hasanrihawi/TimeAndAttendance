@@ -21,6 +21,7 @@ namespace EmployeeService
         public int Attend_End_Time { get; set; }
         public Schedule_Type Schedule_Type { get; set; }
         public int EmployeeId { get; set; }
+        public string remarks { get; set; }
     
         public virtual Employee Employee { get; set; }
     }

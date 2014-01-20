@@ -10,6 +10,7 @@
         <EntityTypeShape EntityType="Model1.Monthly_Schedule" Width="1.875" PointX="7.125" PointY="4.25" />
         <AssociationConnector Association="Model1.EmployeeAttendance_Transaction" />
         <AssociationConnector Association="Model1.EmployeeMonthly_Schedule" />
+        <EntityTypeShape EntityType="Model1.Holiday" Width="1.5" PointX="9.625" PointY="4.5" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

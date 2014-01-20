@@ -14,7 +14,6 @@ namespace EmployeeService
     public enum Employee_Type : int
     {
         Developer = 1,
-        Technical_Support = 2,
-        All = 3
+        Technical_Support = 2
     }
 }

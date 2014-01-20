@@ -406,5 +406,40 @@ namespace EmployeeService
                 return ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.leave).Where(c => c.Start_Date.Month == DateTime.Now.Month).Count();
             }
         }
+
+
+        public List<IHolidays> getHolidays()
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IHolidays> holidays = new List<IHolidays>();
+                foreach (var item in ctx.Holidays.ToList())
+                {
+                    IHolidays holid = new IHolidays(item.id, item.date, item.remarks);
+                    holidays.Add(holid);
+                }
+                return holidays;
+            }
+        }
+
+        public void deleteHoliday(int holdayID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Holiday temp = ctx.Holidays.Where(c => c.id == holdayID).First();
+                ctx.Holidays.Remove(temp);
+                ctx.SaveChanges();
+            }
+        }
+
+        public void addHoliday(DateTime date, string description)
+        {
+            using (var ctx = new Model1Container())
+            {
+                Holiday att = new Holiday() { date = date , remarks = description };
+                ctx.Holidays.Add(att);
+                ctx.SaveChanges();
+            }
+        }
     }
 }

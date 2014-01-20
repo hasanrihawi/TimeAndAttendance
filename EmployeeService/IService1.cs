@@ -71,6 +71,12 @@ namespace EmployeeService
         int getVacationsThisYear(int empID);
         [OperationContract]
         int getLeavesThisMonth(int empID);
+        [OperationContract]
+        List<IHolidays> getHolidays();
+        [OperationContract]
+        void deleteHoliday(int holdayID);
+        [OperationContract]
+        void addHoliday(DateTime date, string description);
     }
 
     [DataContract]
@@ -166,6 +172,23 @@ namespace EmployeeService
             this.Attend_End_Time = Attend_End_Time;
             this.Type = Type;
             this.Employee_Id = Employee_Id;
+        }
+    }
+
+    [DataContract]
+    public class IHolidays
+    {
+        [DataMember]
+        public int Id { get; set; }
+        [DataMember]
+        public DateTime date { get; set; }
+        [DataMember]
+        public string description { get; set; }
+        public IHolidays(int Id, DateTime date, string description)
+        {
+            this.Id = Id;
+            this.date = date;
+            this.description = description;
         }
     }
     // Use a data contract as illustrated in the sample below to add composite types to service operations.

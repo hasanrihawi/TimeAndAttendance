@@ -19,6 +19,7 @@ namespace EmployeeService
         public Transaction_Type Transaction_Type { get; set; }
         public bool Is_Fixed { get; set; }
         public int EmployeeId { get; set; }
+        public string remarks { get; set; }
     
         public virtual Employee Employee { get; set; }
     }

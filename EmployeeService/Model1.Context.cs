@@ -28,5 +28,6 @@ namespace EmployeeService
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Attendance_Transaction> Attendance_Transaction { get; set; }
         public DbSet<Monthly_Schedule> Monthly_Schedule { get; set; }
+        public DbSet<Holiday> Holidays { get; set; }
     }
 }

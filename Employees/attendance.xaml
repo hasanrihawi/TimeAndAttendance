@@ -18,7 +18,7 @@
                     </WrapPanel>
                 </WrapPanel>
             </StackPanel>
-            
+
             <StackPanel Name="ss1" HorizontalAlignment="Left" Margin="20,20,0,20" MinWidth="300">
                 <GroupBox Padding="10" Height="{Binding ActualHeight, ElementName=ss1}">
                     <WrapPanel>
@@ -57,34 +57,36 @@
                             </Calendar.RenderTransform>
                         </Calendar>
                         <StackPanel>
-                        <TextBlock Margin="10,2" Text="Please choose type:"></TextBlock>
-                        <ComboBox Name="ScheduleTypeCB" Width="200" Margin="10,2" HorizontalAlignment="Left" ItemsSource="{Binding Schedule_Type}"></ComboBox>
-                        <TextBlock Margin="10,2" Text="Start Time:"></TextBlock>
-                        <WrapPanel Margin="10,2">
-                            <TextBox Width="40" Text="{Binding ElementName=timeSart, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="10" Padding="5" TextAlignment="Center"></TextBox>
-                            <!--<ComboBox Width="40" Margin="10"></ComboBox>-->
-                            <Slider Name="timeSart" VerticalAlignment="Center" Maximum="24" Minimum="1" Value="9" Width="300" Margin="10" IsSnapToTickEnabled="True" TickFrequency="1"/>
-                        </WrapPanel>
-                        <TextBlock Text="End Time:" Margin="10,2"></TextBlock>
-                        <WrapPanel Margin="10,2">
-                            <TextBox Width="40" Text="{Binding ElementName=timeEnd, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="10" Padding="5" TextAlignment="Center"></TextBox>
-                            <!--<ComboBox Width="40" Margin="10"></ComboBox>-->
-                            <Slider Name="timeEnd" Maximum="24" VerticalAlignment="Center" Minimum="1" Value="19" Width="300" Margin="10" IsSnapToTickEnabled="True" TickFrequency="1"/>
-                        </WrapPanel>
-                        <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
-                            <Button Margin="10" Padding="5" Click="Button_Click_3" Background="White" IsCancel="true">
-                                <WrapPanel Margin="5">
-                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
-                                    <Image Source="/images/cancel-md.png" Width="30"></Image>
+                            <TextBlock Margin="10,2" Text="Please choose type:"></TextBlock>
+                            <ComboBox Name="ScheduleTypeCB" Width="200" Margin="10,2" HorizontalAlignment="Left" ItemsSource="{Binding Schedule_Type}" SelectionChanged="ScheduleTypeCB_SelectionChanged"></ComboBox>
+                            <StackPanel Name="spTime">
+                                <TextBlock Margin="10,2" Text="Start Time:"></TextBlock>
+                                <WrapPanel Margin="10,2">
+                                    <TextBox Width="40" Text="{Binding ElementName=timeSart, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="10" Padding="5" TextAlignment="Center"></TextBox>
+                                    <!--<ComboBox Width="40" Margin="10"></ComboBox>-->
+                                    <Slider Name="timeSart" VerticalAlignment="Center" Maximum="24" Minimum="1" Value="9" Width="300" Margin="10" IsSnapToTickEnabled="True" TickFrequency="1"/>
                                 </WrapPanel>
-                            </Button>
-                            <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" Click="Button_Click_2" >
-                                <WrapPanel Margin="5">
+                                <TextBlock Text="End Time:" Margin="10,2"></TextBlock>
+                                <WrapPanel Margin="10,2">
+                                    <TextBox Width="40" Text="{Binding ElementName=timeEnd, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="10" Padding="5" TextAlignment="Center"></TextBox>
+                                    <!--<ComboBox Width="40" Margin="10"></ComboBox>-->
+                                    <Slider Name="timeEnd" Maximum="24" VerticalAlignment="Center" Minimum="1" Value="19" Width="300" Margin="10" IsSnapToTickEnabled="True" TickFrequency="1"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                                <Button Margin="10" Padding="5" Click="Button_Click_3" Background="White" IsCancel="true">
+                                    <WrapPanel Margin="5">
+                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                                        <Image Source="/images/cancel-md.png" Width="30"></Image>
+                                    </WrapPanel>
+                                </Button>
+                                <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" Click="Button_Click_2" >
+                                    <WrapPanel Margin="5">
                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">add to schedule</TextBlock>
-                                    <Image Source="/images/addAttend.png" Width="30"></Image>
-                                </WrapPanel>
-                            </Button>
-                        </WrapPanel>
+                                        <Image Source="/images/addAttend.png" Width="30"></Image>
+                                    </WrapPanel>
+                                </Button>
+                            </WrapPanel>
                         </StackPanel>
                     </WrapPanel>
                 </GroupBox>

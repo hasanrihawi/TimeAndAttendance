@@ -29,7 +29,9 @@ namespace Employees
         {
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
             empTypeCB.SelectedItem = Employee_Type.All;
-            ScheduleTypeCB.ItemsSource = Enum.GetValues(typeof(Schedule_Type));
+            //var obj = Enum.GetValues(typeof());
+            ScheduleTypeCB.Items.Add(Schedule_Type.Attendance);
+            ScheduleTypeCB.Items.Add(Schedule_Type.Weekend);
             ScheduleTypeCB.SelectedItem = Schedule_Type.Attendance;
             //Employee_Type status;
             //Enum.TryParse<Employee_Type>(cbStatus.SelectedValue.ToString(), out status); 
@@ -140,7 +142,6 @@ namespace Employees
             List<range> ranges = new List<range>();
             Schedule_Type status;
             Enum.TryParse<Schedule_Type>(ScheduleTypeCB.SelectedValue.ToString(), out status);
-
             #region get Selected dates as ranges
             int countdel = 0;
             DateTime tempStart;
@@ -172,7 +173,6 @@ namespace Employees
                 countdel = 0;
             }
             #endregion
-
             #region get checked employees and for each one set the schedule ranges
             int count = emplist.Items.Count;
             for (int i = 0; i < count; i++)
@@ -200,13 +200,26 @@ namespace Employees
                 }
             }
             #endregion
-
             MessageBox.Show("Saved");
         }
 
         private void Button_Click_3(object sender, RoutedEventArgs e)
         {
             this.Close();
+        }
+
+        private void ScheduleTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            Schedule_Type status;
+            Enum.TryParse<Schedule_Type>(ScheduleTypeCB.SelectedValue.ToString(), out status);
+            if (status == Schedule_Type.Weekend)
+            {
+                spTime.Visibility = Visibility.Hidden;
+            }
+            else
+            {
+                spTime.Visibility = Visibility.Visible;
+            }
         }
     }
 
