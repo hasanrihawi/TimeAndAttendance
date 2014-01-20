@@ -1146,6 +1146,11 @@ namespace Employees
             client.Credentials = SMTPUserInfo;
             await client.SendMailAsync(mail);
         }
+
+        private void MenuItem_Click_10(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = WindowState.Minimized;
+        }
     }
 
 }

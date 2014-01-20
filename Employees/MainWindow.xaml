@@ -10,6 +10,7 @@
             <StackPanel DockPanel.Dock="Top">
                 <Menu FontSize="16">
                     <MenuItem Header="File">
+                        <MenuItem Header="Minimize" Click="MenuItem_Click_10"></MenuItem>
                         <MenuItem Header="Exit" Click="MenuItem_Click_3"></MenuItem>
                     </MenuItem>
                     <MenuItem Name="adminMI" Header="Admin">

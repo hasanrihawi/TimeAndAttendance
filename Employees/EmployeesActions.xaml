@@ -23,8 +23,7 @@
             <StackPanel Name="sbEmp" DockPanel.Dock="Top">
                 <ListBox Name="employeeLB" HorizontalAlignment="Stretch"
                      Width="{Binding ActualWidth, ElementName=sbEmp}"
-                    Height="{Binding ActualHeight, ElementName=sbEmp}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     >
+                    Height="{Binding ActualHeight, ElementName=sbEmp}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
                             <WrapPanel Orientation="Horizontal" ScrollViewer.CanContentScroll="False" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>

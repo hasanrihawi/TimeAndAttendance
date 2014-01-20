@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="a24ebc6e-71a7-46b7-b82a-f716a24c99c3" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="9dd21eab-1216-4404-aa23-52085bccbfbd" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -19,14 +19,13 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost:55601/Service1.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://192.168.1.28/EmployeeService/Service1.svc?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="87f331df-95c7-4005-a36f-cb231802ecd9" SourceId="1" SourceUrl="http://localhost:55601/Service1.svc?disco" />
-    <MetadataFile FileName="Service1.xsd" MetadataType="Schema" ID="d16d8031-80b7-4ed5-ab8d-6daaa997481a" SourceId="1" SourceUrl="http://localhost:55601/Service1.svc?xsd=xsd2" />
-    <MetadataFile FileName="Service11.xsd" MetadataType="Schema" ID="1522b7b2-1b44-4ee6-b744-fadf5def56c8" SourceId="1" SourceUrl="http://localhost:55601/Service1.svc?xsd=xsd1" />
-    <MetadataFile FileName="Service12.xsd" MetadataType="Schema" ID="f65d301d-d0e2-42e1-b986-70fdb6fbab09" SourceId="1" SourceUrl="http://localhost:55601/Service1.svc?xsd=xsd0" />
-    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="c3c44392-3725-4540-9b86-fe10cf197161" SourceId="1" SourceUrl="http://localhost:55601/Service1.svc?wsdl" />
+    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="d9c169c2-f1f2-4c53-90f5-860ce28ca540" SourceId="1" SourceUrl="http://192.168.1.28/EmployeeService/Service1.svc?wsdl" />
+    <MetadataFile FileName="Service1.xsd" MetadataType="Schema" ID="6d86a97c-5830-4d7a-b663-796fc72d4e0a" SourceId="1" SourceUrl="http://192.168.1.28/EmployeeService/Service1.svc?xsd=xsd1" />
+    <MetadataFile FileName="Service11.xsd" MetadataType="Schema" ID="b1243547-5b87-4606-8210-7f7192f25d5f" SourceId="1" SourceUrl="http://192.168.1.28/EmployeeService/Service1.svc?xsd=xsd0" />
+    <MetadataFile FileName="Service12.xsd" MetadataType="Schema" ID="4830363f-0a9b-422a-ad0b-88493e7a0689" SourceId="1" SourceUrl="http://192.168.1.28/EmployeeService/Service1.svc?xsd=xsd2" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
