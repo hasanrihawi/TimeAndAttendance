@@ -247,7 +247,7 @@ namespace Employees
             {
                 Service1Client empService = new Service1Client();
                 txtVacations.Text = empService.getVacationsThisYear(employee.Id,DateTime.Now.Year).ToString();
-                txtLeaves.Text = empService.getLeavesThisMonth(employee.Id, DateTime.Now.Year, DateTime.Now.Month).ToString();
+                txtLeaves.Text = empService.getLeavesThisYear(employee.Id, DateTime.Now.Year).ToString();
                 empService.Close();
             }
             catch (Exception)

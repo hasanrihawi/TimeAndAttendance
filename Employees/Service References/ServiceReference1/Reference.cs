@@ -784,11 +784,11 @@ namespace Employees.ServiceReference1 {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getVacationsThisYear", ReplyAction="http://tempuri.org/IService1/getVacationsThisYearResponse")]
         System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID, int year);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisMonth", ReplyAction="http://tempuri.org/IService1/getLeavesThisMonthResponse")]
-        int getLeavesThisMonth(int empID, int year, int month);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisYear", ReplyAction="http://tempuri.org/IService1/getLeavesThisYearResponse")]
+        System.Nullable<System.TimeSpan> getLeavesThisYear(int empID, int year);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisMonth", ReplyAction="http://tempuri.org/IService1/getLeavesThisMonthResponse")]
-        System.Threading.Tasks.Task<int> getLeavesThisMonthAsync(int empID, int year, int month);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisYear", ReplyAction="http://tempuri.org/IService1/getLeavesThisYearResponse")]
+        System.Threading.Tasks.Task<System.Nullable<System.TimeSpan>> getLeavesThisYearAsync(int empID, int year);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getHolidays", ReplyAction="http://tempuri.org/IService1/getHolidaysResponse")]
         Employees.ServiceReference1.IHolidays[] getHolidays();
@@ -1072,12 +1072,12 @@ namespace Employees.ServiceReference1 {
             return base.Channel.getVacationsThisYearAsync(empID, year);
         }
         
-        public int getLeavesThisMonth(int empID, int year, int month) {
-            return base.Channel.getLeavesThisMonth(empID, year, month);
+        public System.Nullable<System.TimeSpan> getLeavesThisYear(int empID, int year) {
+            return base.Channel.getLeavesThisYear(empID, year);
         }
         
-        public System.Threading.Tasks.Task<int> getLeavesThisMonthAsync(int empID, int year, int month) {
-            return base.Channel.getLeavesThisMonthAsync(empID, year, month);
+        public System.Threading.Tasks.Task<System.Nullable<System.TimeSpan>> getLeavesThisYearAsync(int empID, int year) {
+            return base.Channel.getLeavesThisYearAsync(empID, year);
         }
         
         public Employees.ServiceReference1.IHolidays[] getHolidays() {

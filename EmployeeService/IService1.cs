@@ -70,7 +70,7 @@ namespace EmployeeService
         [OperationContract]
         int getVacationsThisYear(int empID, int year);
         [OperationContract]
-        int getLeavesThisMonth(int empID, int year, int month);
+        TimeSpan? getLeavesThisYear(int empID, int year);
         [OperationContract]
         List<IHolidays> getHolidays();
         [OperationContract]

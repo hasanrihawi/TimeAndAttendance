@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/EmployeeService" />
+  <xs:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:element name="getEmployees">
     <xs:complexType>
       <xs:sequence />
@@ -402,19 +403,18 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="getLeavesThisMonth">
+  <xs:element name="getLeavesThisYear">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="empID" type="xs:int" />
         <xs:element minOccurs="0" name="year" type="xs:int" />
-        <xs:element minOccurs="0" name="month" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="getLeavesThisMonthResponse">
+  <xs:element name="getLeavesThisYearResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="getLeavesThisMonthResult" type="xs:int" />
+        <xs:element xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="getLeavesThisYearResult" nillable="true" type="q15:duration" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -426,7 +426,7 @@
   <xs:element name="getHolidaysResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getHolidaysResult" nillable="true" type="q15:ArrayOfIHolidays" />
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getHolidaysResult" nillable="true" type="q16:ArrayOfIHolidays" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

@@ -406,14 +406,19 @@ namespace EmployeeService
             return counter;
         }
 
-        public int getLeavesThisMonth(int empID,int year,int month)
+        public TimeSpan? getLeavesThisYear(int empID,int year)
         {
+            TimeSpan? leaveHours = new TimeSpan();
             using (var ctx = new Model1Container())
             {
-                return ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.leave)
-                    .Where(c => c.Start_Date.Year == DateTime.Now.Year)
-                    .Where(c => c.Start_Date.Month == DateTime.Now.Month).Count();
+                List<Monthly_Schedule> list = ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.leave)
+                    .Where(c => c.Start_Date.Year == DateTime.Now.Year).ToList();
+                foreach (var item in list)
+                {
+                    leaveHours += new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, item.Attend_End_Time, 0, 0) - new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, item.Attend_Start_Time, 0, 0);
+                }
             }
+            return leaveHours;
         }
 
 

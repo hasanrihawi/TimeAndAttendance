@@ -175,11 +175,11 @@
   <wsdl:message name="IService1_getVacationsThisYear_OutputMessage">
     <wsdl:part name="parameters" element="tns:getVacationsThisYearResponse" />
   </wsdl:message>
-  <wsdl:message name="IService1_getLeavesThisMonth_InputMessage">
-    <wsdl:part name="parameters" element="tns:getLeavesThisMonth" />
+  <wsdl:message name="IService1_getLeavesThisYear_InputMessage">
+    <wsdl:part name="parameters" element="tns:getLeavesThisYear" />
   </wsdl:message>
-  <wsdl:message name="IService1_getLeavesThisMonth_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getLeavesThisMonthResponse" />
+  <wsdl:message name="IService1_getLeavesThisYear_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getLeavesThisYearResponse" />
   </wsdl:message>
   <wsdl:message name="IService1_getHolidays_InputMessage">
     <wsdl:part name="parameters" element="tns:getHolidays" />
@@ -324,9 +324,9 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getVacationsThisYear" message="tns:IService1_getVacationsThisYear_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/getVacationsThisYearResponse" message="tns:IService1_getVacationsThisYear_OutputMessage" />
     </wsdl:operation>
-    <wsdl:operation name="getLeavesThisMonth">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getLeavesThisMonth" message="tns:IService1_getLeavesThisMonth_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getLeavesThisMonthResponse" message="tns:IService1_getLeavesThisMonth_OutputMessage" />
+    <wsdl:operation name="getLeavesThisYear">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getLeavesThisYear" message="tns:IService1_getLeavesThisYear_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getLeavesThisYearResponse" message="tns:IService1_getLeavesThisYear_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="getHolidays">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getHolidays" message="tns:IService1_getHolidays_InputMessage" />
@@ -603,8 +603,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="getLeavesThisMonth">
-      <soap:operation soapAction="http://tempuri.org/IService1/getLeavesThisMonth" style="document" />
+    <wsdl:operation name="getLeavesThisYear">
+      <soap:operation soapAction="http://tempuri.org/IService1/getLeavesThisYear" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
