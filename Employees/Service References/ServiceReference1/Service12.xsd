@@ -1,489 +1,174 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/EmployeeService" />
-  <xs:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-  <xs:element name="getEmployees">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getEmployeesResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getEmployeesResult" nillable="true" type="q1:ArrayOfIEmployee" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getAttendance_TransactionByNameDate">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="date" type="xs:dateTime" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getAttendance_TransactionByNameDateResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getAttendance_TransactionByNameDateResult" nillable="true" type="q2:ArrayOfIAttendance_Transaction" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getAttendTransByIDDate">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="year" type="xs:int" />
-        <xs:element minOccurs="0" name="month" type="xs:int" />
-        <xs:element minOccurs="0" name="day" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getAttendTransByIDDateResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getAttendTransByIDDateResult" nillable="true" type="q3:ArrayOfIAttendance_Transaction" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getDaySechedByIDDate">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="year" type="xs:int" />
-        <xs:element minOccurs="0" name="month" type="xs:int" />
-        <xs:element minOccurs="0" name="day" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getDaySechedByIDDateResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getDaySechedByIDDateResult" nillable="true" type="q4:ArrayOfIMonthly_Schedule" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getAtt_TransByTwoDays">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getAtt_TransByTwoDaysResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getAtt_TransByTwoDaysResult" nillable="true" type="q5:ArrayOfIAttendance_Transaction" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getMonthly_Schedule">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getMonthly_ScheduleResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getMonthly_ScheduleResult" nillable="true" type="q6:ArrayOfIMonthly_Schedule" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="Enroll">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="Template" nillable="true" type="xs:base64Binary" />
-        <xs:element minOccurs="0" name="firstName" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="lastName" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="startDate" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="isActive" type="xs:boolean" />
-        <xs:element minOccurs="0" name="deactiveDate" type="xs:dateTime" />
-        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="empType" type="q7:Employee_Type" />
-        <xs:element minOccurs="0" name="salary" type="xs:int" />
-        <xs:element minOccurs="0" name="isAmin" type="xs:boolean" />
-        <xs:element minOccurs="0" name="image" nillable="true" type="xs:base64Binary" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="EnrollResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="EnrollResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getEmployee">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="id" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getEmployeeResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getEmployeeResult" nillable="true" type="q8:IEmployee" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getDeveloperEmployees">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getDeveloperEmployeesResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getDeveloperEmployeesResult" nillable="true" type="q9:ArrayOfIEmployee" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getTechnical_SupportEmployees">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getTechnical_SupportEmployeesResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getTechnical_SupportEmployeesResult" nillable="true" type="q10:ArrayOfIEmployee" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getCheckedIN">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CurrEmployeeId" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getCheckedINResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getCheckedINResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getCheckedOUT">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CurrEmployeeId" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getCheckedOUTResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getCheckedOUTResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getStepedINCount">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CurrEmployeeId" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getStepedINCountResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getStepedINCountResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getStepedOUTCount">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CurrEmployeeId" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getStepedOUTCountResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getStepedOUTCountResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getExtendOrNot">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="currenteDate" type="xs:dateTime" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getExtendOrNotResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getExtendOrNotResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="checkIn">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="checkInResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="checkOut">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="checkOutResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="stepIn">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="stepInResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="stepOut">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="stepOutResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="newAttend">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="startDate" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="endDate" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="startHour" type="xs:int" />
-        <xs:element minOccurs="0" name="endHour" type="xs:int" />
-        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q11:Schedule_Type" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="newAttendResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="fixAttendanceTrans">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="attendanceID" type="xs:int" />
-        <xs:element minOccurs="0" name="newDate" type="xs:dateTime" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="fixAttendanceTransResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="doSpecifiedAction">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="date" type="xs:dateTime" />
-        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q12:Transaction_Type" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="doSpecifiedActionResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getLastAction">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getLastActionResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getLastActionResult" nillable="true" type="q13:IAttendance_Transaction" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="updateEmployeeInformation">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="First_Name" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="Last_Name" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="Start_Date" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="Is_Active" type="xs:boolean" />
-        <xs:element minOccurs="0" name="Deactivate_Date" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="Image" nillable="true" type="xs:base64Binary" />
-        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="Employee_Type" type="q14:Employee_Type" />
-        <xs:element minOccurs="0" name="Salary" type="xs:int" />
-        <xs:element minOccurs="0" name="Is_Admin" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="updateEmployeeInformationResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="deleteLastAction">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="deleteLastActionResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="deleteSpecifiedAction">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="actionID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="deleteSpecifiedActionResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="deleteSpecifiedSchedule">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="scheduleID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="deleteSpecifiedScheduleResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getVacationsThisYear">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="year" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getVacationsThisYearResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getVacationsThisYearResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getLeavesThisYear">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="year" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getLeavesThisYearResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="getLeavesThisYearResult" nillable="true" type="q15:duration" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getHolidays">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getHolidaysResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getHolidaysResult" nillable="true" type="q16:ArrayOfIHolidays" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="deleteHoliday">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="holdayID" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="deleteHolidayResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="addHoliday">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="date" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="addHolidayResponse">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="isDayHoliday">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="month" type="xs:int" />
-        <xs:element minOccurs="0" name="day" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="isDayHolidayResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="isDayHolidayResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getFixedRowsCount">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="empID" type="xs:int" />
-        <xs:element minOccurs="0" name="year" type="xs:int" />
-        <xs:element minOccurs="0" name="month" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getFixedRowsCountResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getFixedRowsCountResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/EmployeeService" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/EmployeeService" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://192.168.1.28/EmployeeService/Service1.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ArrayOfIEmployee">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IEmployee" nillable="true" type="tns:IEmployee" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIEmployee" nillable="true" type="tns:ArrayOfIEmployee" />
+  <xs:complexType name="IEmployee">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Deactivate_Date" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Employee_Type" type="tns:Employee_Type" />
+      <xs:element minOccurs="0" name="FingurePrint" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="First_Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Image" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="Is_Active" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Is_Admin" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Last_Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Salary" type="xs:int" />
+      <xs:element minOccurs="0" name="Start_Date" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IEmployee" nillable="true" type="tns:IEmployee" />
+  <xs:simpleType name="Employee_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Developer">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Technical_Support">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Employee_Type" nillable="true" type="tns:Employee_Type" />
+  <xs:complexType name="ArrayOfIAttendance_Transaction">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IAttendance_Transaction" nillable="true" type="tns:IAttendance_Transaction" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIAttendance_Transaction" nillable="true" type="tns:ArrayOfIAttendance_Transaction" />
+  <xs:complexType name="IAttendance_Transaction">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Employee_Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Is_Fixed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Transaction_Date" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Transaction_Type" type="tns:Transaction_Type" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IAttendance_Transaction" nillable="true" type="tns:IAttendance_Transaction" />
+  <xs:simpleType name="Transaction_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Check_In">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Check_Out">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Step_In">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Step_Out">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Extend">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Transaction_Type" nillable="true" type="tns:Transaction_Type" />
+  <xs:complexType name="ArrayOfIMonthly_Schedule">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IMonthly_Schedule" nillable="true" type="tns:IMonthly_Schedule" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIMonthly_Schedule" nillable="true" type="tns:ArrayOfIMonthly_Schedule" />
+  <xs:complexType name="IMonthly_Schedule">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Attend_End_Time" nillable="true" type="ser:duration" />
+      <xs:element minOccurs="0" name="Attend_Start_Time" nillable="true" type="ser:duration" />
+      <xs:element minOccurs="0" name="Employee_Id" type="xs:int" />
+      <xs:element minOccurs="0" name="End_Date" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Start_Date" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Type" type="tns:Schedule_Type" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IMonthly_Schedule" nillable="true" type="tns:IMonthly_Schedule" />
+  <xs:simpleType name="Schedule_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Attendance">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Weekend">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="holiday">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Vacation">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="leave">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Schedule_Type" nillable="true" type="tns:Schedule_Type" />
+  <xs:complexType name="ArrayOfIHolidays">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IHolidays" nillable="true" type="tns:IHolidays" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIHolidays" nillable="true" type="tns:ArrayOfIHolidays" />
+  <xs:complexType name="IHolidays">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="date" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IHolidays" nillable="true" type="tns:IHolidays" />
 </xs:schema>

@@ -52,9 +52,9 @@ namespace Employees
         {
             txtName.Text = name;
             imgPic.Source = image;
-            txtMandatoryHours.Text = string.Format("{0} Hours {1} minutes", mondatoryHours.TotalHours.ToString("0"), mondatoryHours.Minutes);
-            txtAttendedHours.Text = string.Format("{0} Hours {1} minutes", attendedHours.TotalHours.ToString("0"), attendedHours.Minutes);
-            txtDelaySums.Text = string.Format("{0} Hours {1} minutes", delayshours.TotalHours.ToString("0"), delayshours.Minutes);
+            txtMandatoryHours.Text = string.Format("{0} Hours {1} minutes", (int)mondatoryHours.TotalHours, mondatoryHours.Minutes);
+            txtAttendedHours.Text = string.Format("{0} Hours {1} minutes", (int)attendedHours.TotalHours, attendedHours.Minutes);
+            txtDelaySums.Text = string.Format("{0} Hours {1} minutes", (int)delayshours.TotalHours, delayshours.Minutes);
             txtFixedActions.Text = numberOfFiexedRows.ToString();
             txtWorkDays.Text = workDays.ToString();
             txtAttendedDays.Text = attendedDays.ToString();

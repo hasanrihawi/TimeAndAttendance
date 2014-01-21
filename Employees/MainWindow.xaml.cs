@@ -45,7 +45,7 @@ namespace Employees
         int holidayDays = 0;
         int vacationDays = 0;
         int weekendDays = 0;
-        int leavesNum = 0;
+        TimeSpan? leavesNum = new TimeSpan();
         #endregion
         private void dispatcherTimer_Tick(object sender, EventArgs e)
         {
@@ -772,13 +772,14 @@ namespace Employees
 
         private void getSelectedEmployeeReport()
         {
-            int currYear = DateTime.Now.Year;
-            int currMonth = DateTime.Now.Month;
-            report = new List<ReportItem>();
-            IEmployee selected = FingerprintCapturer.CurrEmployee;
-            int daysInSelectedMonth = DateTime.DaysInMonth(currYear, currMonth);
             try
             {
+                Mouse.OverrideCursor = Cursors.Wait;
+                int currYear = DateTime.Now.Year;
+                int currMonth = DateTime.Now.Month;
+                report = new List<ReportItem>();
+                IEmployee selected = FingerprintCapturer.CurrEmployee;
+                int daysInSelectedMonth = DateTime.DaysInMonth(currYear, currMonth);
                 if (selected != null)
                 {
                     for (int i = 0; i < daysInSelectedMonth; i++)
@@ -816,7 +817,7 @@ namespace Employees
                         #region get the first checkIn today
 
                         Service1Client empService = new Service1Client();
-                        List<IAttendance_Transaction> trans = empService.getAttendTransByIDDate(selected.Id, DateTime.Now.Year, DateTime.Now.Month, i + 1).ToList();
+                        List<IAttendance_Transaction> trans = empService.getAttendTransByIDDate(selected.Id, currYear, currMonth, i + 1).ToList();
                         trans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                         List<IAttendance_Transaction> temp = trans.Where(s => s.Transaction_Type == Transaction_Type.Check_In).ToList();
                         temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
@@ -830,9 +831,9 @@ namespace Employees
                             #region get all trans after first check in and sort them and if today transactions not completed, trying to complete it from next days actions
                             if (trans.LastOrDefault().Transaction_Type != Transaction_Type.Check_Out)
                             {
-                                DateTime nextDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, i + 1);
+                                DateTime nextDate = new DateTime(currYear, currMonth, i + 1);
                                 nextDate = nextDate.AddDays(1);
-                                List<IAttendance_Transaction> nextDayTrans = empService.getAttendTransByIDDate(selected.Id, DateTime.Now.Year, DateTime.Now.Month, nextDate.Day).ToList();
+                                List<IAttendance_Transaction> nextDayTrans = empService.getAttendTransByIDDate(selected.Id, currYear, currMonth, nextDate.Day).ToList();
                                 nextDayTrans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                                 foreach (var item in nextDayTrans)
                                 {
@@ -875,6 +876,7 @@ namespace Employees
                                     }
                                 }
                             }
+                            empService.Close();
                             #endregion
                             #region handle all today actions
                             List<IAttendance_Transaction> nowtrans = trans.Where(s => s.Transaction_Date > checkedIn.Transaction_Date).ToList();
@@ -983,16 +985,24 @@ namespace Employees
                             attendance_hours = null;
                             break_hours = null;
                         }
-                        empService.Close();
+
                         #endregion
                         #region calculate Schedule time on that day
 
                         empService = new Service1Client();
-                        List<IMonthly_Schedule> schedulesByDay = empService.getDaySechedByIDDate(selected.Id, DateTime.Now.Year, DateTime.Now.Month, i + 1).ToList();
+                        List<IMonthly_Schedule> schedulesByDay = empService.getDaySechedByIDDate(selected.Id, currYear, currMonth, i + 1).ToList();
                         IMonthly_Schedule todayType;
                         #endregion
                         #region get the day type with make priority with holiday has the max priority and so can overriten any other types
-                        IMonthly_Schedule holiday = schedulesByDay.Where(c => c.Type == Schedule_Type.holiday).ToList().LastOrDefault();
+                        bool holid = empService.isDayHoliday(currMonth, i + 1);
+                        IMonthly_Schedule holiday = null;
+                        if (holid == true)
+                        {
+                            holiday = new IMonthly_Schedule();
+                            holiday.Start_Date = new DateTime(currYear, currMonth, i + 1);
+                            holiday.End_Date = new DateTime(currYear, currMonth, i + 1);
+                        }
+                        //= schedulesByDay.Where(c => c.Type == Schedule_Type.holiday).ToList().LastOrDefault();
                         IMonthly_Schedule weekend = schedulesByDay.Where(c => c.Type == Schedule_Type.Weekend).ToList().LastOrDefault();
                         IMonthly_Schedule vacation = schedulesByDay.Where(c => c.Type == Schedule_Type.Vacation).ToList().LastOrDefault();
                         IMonthly_Schedule leave = schedulesByDay.Where(c => c.Type == Schedule_Type.leave).ToList().LastOrDefault();
@@ -1049,9 +1059,12 @@ namespace Employees
                         #endregion
                         if (actual_attend != null && start_time != null)
                         {
-                            delay = actual_attend - new DateTime(actual_attend.Value.Year, actual_attend.Value.Month, actual_attend.Value.Day, start_time.Value.Hour, start_time.Value.Minute, 0);
+                            if (actual_attend > new DateTime(actual_attend.Value.Year, actual_attend.Value.Month, actual_attend.Value.Day, start_time.Value.Hour, start_time.Value.Minute, 0))
+                            {
+                                delay = actual_attend - new DateTime(actual_attend.Value.Year, actual_attend.Value.Month, actual_attend.Value.Day, start_time.Value.Hour, start_time.Value.Minute, 0);
+                            }
                         }
-                        if (empService.getExtendOrNot(FingerprintCapturer.CurrEmployee.Id, new DateTime(currYear, currMonth, day)))
+                        if (empService.getExtendOrNot(selected.Id, new DateTime(currYear, currMonth, day)))
                         {
                             extended = IsExtended.Yes;
                         }
@@ -1059,68 +1072,16 @@ namespace Employees
                         {
                             extended = IsExtended.No;
                         }
+                        empService.Close();
                         ReportItem reportItem = new ReportItem(day, dayAsString, type, start_time, end_time, actual_attend, actual_leave, transResult, delay, mondatory_hours, attendance_hours, extended, break_hours, leave_hours);
                         report.Add(reportItem);
-                        empService.Close();
                     }
                 }
+                Mouse.OverrideCursor = null;
             }
             catch (Exception)
             {
             }
-        }
-
-        private void getFinalReport()
-        {
-            mondatoryHours = new TimeSpan();
-            attendedHours = new TimeSpan();
-            delayshours = new TimeSpan();
-            numberOfFiexedRows = 0;
-            workDays = 0;
-            attendedDays = 0;
-            holidayDays = 0;
-            vacationDays = 0;
-            weekendDays = 0;
-            leavesNum = 0;
-            #region Calculations
-            foreach (var item in report)
-            {
-                if (item.attendance_hours != null)
-                {
-                    attendedHours += item.attendance_hours.Value;
-                }
-                if (item.Delay != null)
-                {
-                    delayshours += item.Delay.Value;
-                }
-
-                if (item.attendance_hours != null)
-                {
-                    attendedDays += 1;
-                }
-                if (item.type == Schedule_Type.Attendance)
-                {
-                    workDays += 1;
-                    mondatoryHours += item.mondatory_hours.Value;
-                }
-                else if (item.type == Schedule_Type.holiday)
-                {
-                    holidayDays += 1;
-                }
-                else if (item.type == Schedule_Type.Vacation)
-                {
-                    vacationDays += 1;
-                }
-                else if (item.type == Schedule_Type.Weekend)
-                {
-                    weekendDays += 1;
-                }
-                else if (item.type == Schedule_Type.leave)
-                {
-                    leavesNum += 1;
-                }
-            }
-            #endregion
         }
 
         private StringBuilder buildhtmlMessageBody()
@@ -1128,7 +1089,7 @@ namespace Employees
             StringBuilder strB = new StringBuilder();
             if (FingerprintCapturer.CurrEmployee != null)
             {
-                getFinalReport();
+                getFinalReport(FingerprintCapturer.CurrEmployee);
                 //create html & table
                 strB.AppendLine("<html><body><center>");
 
@@ -1163,14 +1124,7 @@ namespace Employees
                 strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Holiday Days" + "</td>");
                 strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + holidayDays + "</td>");
                 strB.AppendLine("</tr>");
-                strB.AppendLine("<tr>");
-                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Vacation Days" + "</td>");
-                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + vacationDays + "</td>");
-                strB.AppendLine("</tr>");
-                strB.AppendLine("<tr>");
-                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Leave Days" + "</td>");
-                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + leavesNum + "</td>");
-                strB.AppendLine("</tr>");
+
                 #endregion
 
                 #region Month Hours
@@ -1194,6 +1148,20 @@ namespace Employees
                 strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + numberOfFiexedRows + "</td>");
                 strB.AppendLine("</tr>");
                 #endregion
+                #region year
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + "This Year" + "</td>");
+                strB.AppendLine("</tr>");
+
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Vacation Days" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + vacationDays + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Leave Hours" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + (int)leavesNum.Value.TotalHours + "Hours" + "</td>");
+                strB.AppendLine("</tr>");
+                #endregion
 
 
                 strB.AppendLine("</tbody>");
@@ -1202,11 +1170,10 @@ namespace Employees
 
 
 
-                //create html & table
-                strB.AppendLine("<html><body><center><" + "table border= '0' width='100%' align= 'center' cellpadding= '5' cellspacing= '0' style= 'border-collapse:collapse;table-layout: fixed;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
+                strB.AppendLine("<table border= '0' align= 'center' cellpadding= '5' cellspacing= '0' style= 'border-collapse:collapse;table-layout: fixed;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
                 strB.AppendLine("<tbody>");
                 //strB.AppendLine("<tr>");
-                //strB.AppendLine("<td colspan='13' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + string.Format("{0} {1}", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name) + " monthly report until " + DateTime.Now.ToLongDateString() + "</td>");
+                //strB.AppendLine("<td colspan='13' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + string.Format("{0} {1}", ((IEmployee)emplist.SelectedItem).First_Name, ((IEmployee)emplist.SelectedItem).Last_Name) + " monthly report until " + DateTime.Now.ToLongDateString() + "</td>");
                 //strB.AppendLine("</tr>");
 
                 //cteate table header
@@ -1227,7 +1194,7 @@ namespace Employees
                 strB.AppendLine("</tr>");
 
                 //create table body
-                strB.AppendLine("<tr>");
+                //strB.AppendLine("<tr>");
                 //var rows = GetDataGridRows(dg);
                 #region build table
                 foreach (var item in report)
@@ -1323,6 +1290,61 @@ namespace Employees
             }
 
             return strB;
+        }
+
+        private void getFinalReport(IEmployee selectedEmp)
+        {
+            mondatoryHours = new TimeSpan();
+            attendedHours = new TimeSpan();
+            delayshours = new TimeSpan();
+            numberOfFiexedRows = 0;
+            workDays = 0;
+            attendedDays = 0;
+            holidayDays = 0;
+            vacationDays = 0;
+            weekendDays = 0;
+            leavesNum = new TimeSpan();
+            #region Calculations
+            try
+            {
+                Service1Client empService = new Service1Client();
+                foreach (var item in report)
+                {
+                    if (item.attendance_hours != null)
+                    {
+                        attendedHours += item.attendance_hours.Value;
+                        attendedDays += 1;
+                    }
+                    if (item.Delay != null)
+                    {
+                        delayshours += item.Delay.Value;
+                    }
+                    if (item.type == Schedule_Type.Attendance)
+                    {
+                        workDays += 1;
+                        mondatoryHours += item.mondatory_hours.Value;
+                    }
+                    else if (item.type == Schedule_Type.holiday)
+                    {
+                        holidayDays += 1;
+                    }
+                    else if (item.type == Schedule_Type.Vacation)
+                    {
+                        vacationDays += 1;
+                    }
+                    else if (item.type == Schedule_Type.Weekend)
+                    {
+                        weekendDays += 1;
+                    }
+                    leavesNum = empService.getLeavesThisYear(selectedEmp.Id, DateTime.Now.Year);
+                }
+                numberOfFiexedRows = empService.getFixedRowsCount(selectedEmp.Id, DateTime.Now.Year, DateTime.Now.Month);
+                empService.Close();
+            }
+            catch (Exception)
+            {
+            }
+            #endregion
         }
 
         private async void MenuItem_Click_9(object sender, RoutedEventArgs e)
