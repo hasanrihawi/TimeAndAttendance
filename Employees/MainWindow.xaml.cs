@@ -74,31 +74,37 @@ namespace Employees
 
         private void tryVertify()
         {
-            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            try
             {
-                startTimer(60);
-                BitmapSource ss = FingerprintCapturer.Process();
-                if (FingerprintCapturer.Vertified)
+                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    Vertify();
-                }
-                else if (FingerprintCapturer.ConnectionError == true)
-                {
-                    MessageBox.Show("There is a problem with connection to the server please check it and try again.");
-                }
-                else
-                {
-                    Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    startTimer(60);
+                    BitmapSource ss = FingerprintCapturer.Process();
+                    if (FingerprintCapturer.Vertified)
                     {
-                        mainLabel.Text = string.Format("Please Try Again ...");
-                        var uri = new Uri("pack://application:,,,/images/finger_reader.gif");
-                        var bitmap = new BitmapImage(uri);
-                        ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
-                        UnVertify();
-                    }));
-                }
-                //Check if this fingerpring is not existed in the db
-            }));
+                        Vertify();
+                    }
+                    else if (FingerprintCapturer.ConnectionError == true)
+                    {
+                        MessageBox.Show("There is a problem with connection to the server please check it and try again.");
+                    }
+                    else
+                    {
+                        Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                        {
+                            mainLabel.Text = string.Format("Please Try Again ...");
+                            var uri = new Uri("pack://application:,,,/images/finger_reader.gif");
+                            var bitmap = new BitmapImage(uri);
+                            ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
+                            UnVertify();
+                        }));
+                    }
+                    //Check if this fingerpring is not existed in the db
+                }));
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void AnimationCompleted(object sender, RoutedEventArgs e)
@@ -464,37 +470,42 @@ namespace Employees
 
         public BitmapImage getImageFromBytearray(byte[] imageData)
         {
+            try
+            {
+                if (imageData == null)
+                    return null;
+                MemoryStream strm = new MemoryStream();
+                strm.Write(imageData, 0, imageData.Length);
+                strm.Position = 0;
+                System.Drawing.Image img = System.Drawing.Image.FromStream(strm);
 
-            if (imageData == null)
+                BitmapImage bitmapImage = new BitmapImage();
+                bitmapImage.BeginInit();
+                MemoryStream memoryStream = new MemoryStream();
+                img.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Bmp);
+                memoryStream.Seek(0, SeekOrigin.Begin);
+                bitmapImage.StreamSource = memoryStream;
+                bitmapImage.EndInit();
+                return bitmapImage;
+            }
+            catch (Exception)
+            {
                 return null;
-            MemoryStream strm = new MemoryStream();
-            strm.Write(imageData, 0, imageData.Length);
-            strm.Position = 0;
-            System.Drawing.Image img = System.Drawing.Image.FromStream(strm);
-
-            BitmapImage bitmapImage = new BitmapImage();
-            bitmapImage.BeginInit();
-            MemoryStream memoryStream = new MemoryStream();
-            img.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Bmp);
-            memoryStream.Seek(0, SeekOrigin.Begin);
-            bitmapImage.StreamSource = memoryStream;
-            bitmapImage.EndInit();
-
-            return bitmapImage;
+            }
         }
 
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            Capturer = new DPFP.Capture.Capture();				// Create a capture operation.
-            //adminMI.IsEnabled = false;
-            if (null != Capturer)
-            {
-                Capturer.EventHandler = FingerprintCapturer.Instance;
-            }
-            FingerprintCapturer.Instance.FingerprintScanned += new EventHandler<FingerSannedEventArgs>(Instance_FingerprintScanned);
-            UnVertify();
             try
             {
+                Capturer = new DPFP.Capture.Capture();				// Create a capture operation.
+                //adminMI.IsEnabled = false;
+                if (null != Capturer)
+                {
+                    Capturer.EventHandler = FingerprintCapturer.Instance;
+                }
+                FingerprintCapturer.Instance.FingerprintScanned += new EventHandler<FingerSannedEventArgs>(Instance_FingerprintScanned);
+                UnVertify();
                 Service1Client empService = new Service1Client();
                 await empService.getEmployeesAsync();
                 empService.Close();
@@ -517,10 +528,16 @@ namespace Employees
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
-            dispatcherTimer.Stop();
-            NewEmployee ne = new NewEmployee();
-            ne.ShowDialog();
-            startTimer(60);
+            try
+            {
+                dispatcherTimer.Stop();
+                NewEmployee ne = new NewEmployee();
+                ne.ShowDialog();
+                startTimer(60);
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void btnCheckIn_Click(object sender, RoutedEventArgs e)
@@ -552,9 +569,15 @@ namespace Employees
 
         private void startTimer(int sec)
         {
-            dispatcherTimer.Tick += new EventHandler(dispatcherTimer_Tick);
-            dispatcherTimer.Interval = new TimeSpan(0, 0, sec);
-            dispatcherTimer.Start();
+            try
+            {
+                dispatcherTimer.Tick += new EventHandler(dispatcherTimer_Tick);
+                dispatcherTimer.Interval = new TimeSpan(0, 0, sec);
+                dispatcherTimer.Start();
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void btnCheckOut_Click(object sender, RoutedEventArgs e)
@@ -610,31 +633,49 @@ namespace Employees
 
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
-            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            try
             {
-                mainLabel.Text = string.Format("Please Scan your fingure ...");
-                var uri = new Uri("pack://application:,,,/images/finger_reader.gif");
-                var bitmap = new BitmapImage(uri);
-                ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
-                UnVertify();
-            }));
+                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    mainLabel.Text = string.Format("Please Scan your fingure ...");
+                    var uri = new Uri("pack://application:,,,/images/finger_reader.gif");
+                    var bitmap = new BitmapImage(uri);
+                    ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
+                    UnVertify();
+                }));
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void MenuItem_Click_1(object sender, RoutedEventArgs e)
         {
-            dispatcherTimer.Stop();
-            attendance at = new attendance();
-            at.ShowDialog();
-            startTimer(60);
+            try
+            {
+                dispatcherTimer.Stop();
+                attendance at = new attendance();
+                at.ShowDialog();
+                startTimer(60);
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void MenuItem_Click_2(object sender, RoutedEventArgs e)
         {
-            dispatcherTimer.Stop();
-            EmployeesActions emps = new EmployeesActions();
-            emps.ShowDialog();
-            startTimer(60);
-            Vertify();
+            try
+            {
+                dispatcherTimer.Stop();
+                EmployeesActions emps = new EmployeesActions();
+                emps.ShowDialog();
+                startTimer(60);
+                Vertify();
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void MenuItem_Click_3(object sender, RoutedEventArgs e)
@@ -644,11 +685,17 @@ namespace Employees
 
         private void MenuItem_Click_4(object sender, RoutedEventArgs e)
         {
-            dispatcherTimer.Stop();
-            fixAnAction fa = new fixAnAction();
-            fa.ShowDialog();
-            Vertify();
-            startTimer(60);
+            try
+            {
+                dispatcherTimer.Stop();
+                fixAnAction fa = new fixAnAction();
+                fa.ShowDialog();
+                Vertify();
+                startTimer(60);
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void btnExtend_Click(object sender, RoutedEventArgs e)
@@ -722,16 +769,22 @@ namespace Employees
 
         private async void sendEmail(Transaction_Type type)
         {
-            StringBuilder message = htmlMessageBody();
-            System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
-            //string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(),type.ToString(), DateTime.Now);
-            MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, type.ToString(), message.ToString());
-            //NetworkCredential auth = new NetworkCredential("REDACTED",secur
-            SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
-            client.EnableSsl = true;
-            mail.IsBodyHtml = true;
-            client.Credentials = SMTPUserInfo;
-            await client.SendMailAsync(mail);
+            try
+            {
+                StringBuilder message = htmlMessageBody();
+                System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
+                //string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(),type.ToString(), DateTime.Now);
+                MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, type.ToString(), message.ToString());
+                //NetworkCredential auth = new NetworkCredential("REDACTED",secur
+                SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
+                client.EnableSsl = true;
+                mail.IsBodyHtml = true;
+                client.Credentials = SMTPUserInfo;
+                await client.SendMailAsync(mail);
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void MenuItem_Click_5(object sender, RoutedEventArgs e)
@@ -1349,22 +1402,28 @@ namespace Employees
 
         private async void MenuItem_Click_9(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("check your email to view the monthly report");
-            getSelectedEmployeeReport();
-            StringBuilder message = buildhtmlMessageBody();
-            System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
-            MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, "Monthly Report", "your monthly report is in Attachments");
-            //NetworkCredential auth = new NetworkCredential("REDACTED",secur
-            SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
+            try
+            {
+                MessageBox.Show("check your email to view the monthly report");
+                getSelectedEmployeeReport();
+                StringBuilder message = buildhtmlMessageBody();
+                System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
+                MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, "Monthly Report", "your monthly report is in Attachments");
+                //NetworkCredential auth = new NetworkCredential("REDACTED",secur
+                SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
 
-            string fileName = string.Format("{0} {1}.html", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
-            System.IO.File.WriteAllText(fileName, message.ToString());
-            mail.Attachments.Add(new Attachment(fileName));
+                string fileName = string.Format("{0} {1}.html", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
+                System.IO.File.WriteAllText(fileName, message.ToString());
+                mail.Attachments.Add(new Attachment(fileName));
 
-            client.EnableSsl = true;
-            mail.IsBodyHtml = true;
-            client.Credentials = SMTPUserInfo;
-            await client.SendMailAsync(mail);
+                client.EnableSsl = true;
+                mail.IsBodyHtml = true;
+                client.Credentials = SMTPUserInfo;
+                await client.SendMailAsync(mail);
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void MenuItem_Click_10(object sender, RoutedEventArgs e)
