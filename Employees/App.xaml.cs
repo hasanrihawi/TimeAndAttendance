@@ -14,31 +14,27 @@ namespace Employees
     /// </summary>
     public partial class App : Application
     {
+        public App() :base()
+        {
+            AppDomain.CurrentDomain.UnhandledException += new UnhandledExceptionEventHandler(AppDispatcherUnhandledException);
+        }
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-            Application.Current.DispatcherUnhandledException += new DispatcherUnhandledExceptionEventHandler(AppDispatcherUnhandledException);
+            //this.DispatcherUnhandledException += new DispatcherUnhandledExceptionEventHandler(AppDispatcherUnhandledException);
         }
 
-        private void AppDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+        private void AppDispatcherUnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
-            #if DEBUG   // In debug mode do not custom-handle the exception, let Visual Studio handle it
-            // smal comment
-            e.Handled = false;
-
-            #else
-
             ShowUnhandeledException(e);    
-
-            #endif     
         }
 
-        void ShowUnhandeledException(DispatcherUnhandledExceptionEventArgs e)
+        void ShowUnhandeledException(UnhandledExceptionEventArgs e)
         {
-            e.Handled = true;
-            string errorMessage = string.Format("An application error occurred.",
-            e.Exception.Message + (e.Exception.InnerException != null ? "\n" +
-            e.Exception.InnerException.Message : null));
-            MessageBox.Show(errorMessage, "Application Error");
+            //e.Handled = true;
+            //string errorMessage = string.Format("An application error occurred.",
+            //e.Exception.Message + (e.Exception.InnerException != null ? "\n" +
+            //e.Exception.InnerException.Message : null));
+            MessageBox.Show("Application Error {0}", ((Exception)e.ExceptionObject).Message);
         }
     }
 }

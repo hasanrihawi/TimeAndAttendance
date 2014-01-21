@@ -319,7 +319,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                DateTime currenteDate = DateTime.Now.Date.AddDays(-1);
+                DateTime currenteDate = DateTime.Now.Date;
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
                     .Where(c => c.Transaction_Date >= currenteDate).ToList();
                 //temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));

@@ -4,11 +4,11 @@
         xmlns:gif="http://wpfanimatedgif.codeplex.com"
         xmlns:d="clr-namespace:Employees"
         Title="MainWindow"
-        Height="1389.716" Width="1742.91" Loaded="Window_Loaded" WindowState="Maximized" WindowStyle="None" FontSize="18">
+        Height="1389.716" Width="1742.91" Loaded="Window_Loaded" WindowState="Maximized" WindowStyle="None" FontSize="18" MouseMove="Window_MouseMove">
     <Grid>
         <DockPanel Name="mainDockPanel" LastChildFill="True">
             <StackPanel DockPanel.Dock="Top">
-                <Menu FontSize="16">
+                <Menu Name="menuMain" FontSize="16">
                     <MenuItem Header="File">
                         <MenuItem Header="Minimize" Click="MenuItem_Click_10"></MenuItem>
                         <MenuItem Header="Exit" Click="MenuItem_Click_3"></MenuItem>
@@ -35,7 +35,7 @@
             <StackPanel DockPanel.Dock="Top" Margin="0">
                 <d:mainHeader></d:mainHeader>
             </StackPanel>
-            <StackPanel Name="spScanFingre" DockPanel.Dock="Top" Margin="20">
+            <StackPanel Name="spScanFingre" DockPanel.Dock="Top" Margin="10">
                 <GroupBox>
                     <StackPanel Margin="10">
                         <TextBlock Name="mainLabel" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Margin="10">please scan your finger:</TextBlock>
@@ -44,8 +44,8 @@
                 </GroupBox>
             </StackPanel>
 
-            <StackPanel Name="spActions" DockPanel.Dock="Left" Margin="20">
-                <GroupBox Header="Actions" Padding="20">
+            <StackPanel Name="spActions" DockPanel.Dock="Left" Margin="10">
+                <GroupBox Header="Actions" Padding="5">
                     <StackPanel>
                         <WrapPanel>
                             <Button Name="btnCheckIn"  Margin="5" Width="140" Background="White" BorderBrush="White" Click="btnCheckIn_Click">
@@ -92,7 +92,7 @@
                     </StackPanel>
                 </GroupBox>
             </StackPanel>
-            <StackPanel Name="infoSP" DockPanel.Dock="Left" Margin="20">
+            <StackPanel Name="infoSP" DockPanel.Dock="Left" Margin="10">
                 <StackPanel>
                     <GroupBox Header="Work Time">
                         <WrapPanel Margin="10">
@@ -110,7 +110,7 @@
                 <StackPanel>
                 </StackPanel>
                 <GroupBox Header="Status" Padding="20">
-                    <DataGrid Name="ststusDG" AutoGenerateColumns="False" ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Visible" GridLinesVisibility="None" SelectionMode="Single">
+                    <DataGrid Name="ststusDG" AutoGenerateColumns="False" Height="200" ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Visible" GridLinesVisibility="None" SelectionMode="Single">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Action" Width="150" Binding="{Binding Transaction_Type}" />
                             <DataGridTextColumn Header="Time" Width="200" Binding="{Binding Transaction_Date , StringFormat={}{0:hh':'mm' 'tt} }" />

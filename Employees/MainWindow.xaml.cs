@@ -498,6 +498,7 @@ namespace Employees
         {
             try
             {
+                menuMain.Visibility = Visibility.Hidden;
                 Capturer = new DPFP.Capture.Capture();				// Create a capture operation.
                 //adminMI.IsEnabled = false;
                 if (null != Capturer)
@@ -1435,6 +1436,19 @@ namespace Employees
         {
             holidays holid = new holidays();
             holid.ShowDialog();
+        }
+
+        private void Window_MouseMove(object sender, MouseEventArgs e)
+        {
+            Point point = Mouse.GetPosition(Application.Current.MainWindow);
+            if (point.Y == 0)
+            {
+                menuMain.Visibility = Visibility.Visible;
+            }
+            else if (point.Y > 200)
+            {
+                menuMain.Visibility = Visibility.Hidden;
+            }
         }
     }
 
