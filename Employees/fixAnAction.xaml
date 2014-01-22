@@ -25,7 +25,7 @@
                 <StackPanel>
                     <WrapPanel Margin="10">
                         <TextBlock Text="Day: " FontWeight="Bold" Grid.Row="1" Padding="5" Margin="5"/>
-                        <ComboBox Name="cbDay" Grid.Column="1" Grid.Row="1" Padding="5" Margin="5" SelectedIndex="0">
+                        <ComboBox Name="cbDay" Width="140" Grid.Column="1" Grid.Row="1" Padding="5" Margin="5">
                             <ComboBoxItem>Today</ComboBoxItem>
                             <ComboBoxItem>Yesterday</ComboBoxItem>
                         </ComboBox>

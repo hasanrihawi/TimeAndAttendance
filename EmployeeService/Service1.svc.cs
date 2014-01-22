@@ -63,15 +63,14 @@ namespace EmployeeService
             }
         }
 
-        public List<IMonthly_Schedule> getMonthly_Schedule(int empID)
+        public List<IMonthly_Schedule> getMonthly_Schedule(int empID,int year,int month)
         {
             using (var ctx = new Model1Container())
             {
                 List<IMonthly_Schedule> sstoreturn = new List<IMonthly_Schedule>();
-                
                 foreach (var item in ctx.Monthly_Schedule.ToList())
                 {
-                    if (item.EmployeeId == empID && item.Start_Date.Year == DateTime.Now.Year && item.Start_Date.Month == DateTime.Now.Month)
+                    if (item.EmployeeId == empID && item.Start_Date.Year == year && item.Start_Date.Month == month)
                     {
                         IMonthly_Schedule tt = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time,0,0), new TimeSpan(item.Attend_End_Time,0,0), item.Schedule_Type, item.EmployeeId);
                         sstoreturn.Add(tt);
@@ -324,8 +323,11 @@ namespace EmployeeService
                     .Where(c => c.Transaction_Date >= currenteDate).ToList();
                 //temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 Attendance_Transaction at = temp.LastOrDefault();
-                ctx.Attendance_Transaction.Remove(at);
-                ctx.SaveChanges();
+                if (at !=null)
+                {
+                    ctx.Attendance_Transaction.Remove(at);
+                    ctx.SaveChanges();
+                }
             }
         }
 
@@ -389,7 +391,6 @@ namespace EmployeeService
             }
         }
 
-
         public int getVacationsThisYear(int empID, int year)
         {
             int counter = 0;
@@ -420,8 +421,6 @@ namespace EmployeeService
             }
             return leaveHours;
         }
-
-
 
         public List<IHolidays> getHolidays()
         {
@@ -457,7 +456,6 @@ namespace EmployeeService
             }
         }
 
-
         public bool isDayHoliday(int month, int day)
         {
             using (var ctx = new Model1Container())
@@ -465,7 +463,6 @@ namespace EmployeeService
                 return ctx.Holidays.Where(c => c.date.Month == month).Where(c => c.date.Day == day).Count() > 0;
             }
         }
-
 
         public int getFixedRowsCount(int empID, int year, int month)
         {

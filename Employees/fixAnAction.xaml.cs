@@ -39,55 +39,64 @@ namespace Employees
                 hour = 0;
             }
             DateTime day = DateTime.Now;
-            if (cbDay.SelectedIndex == 1)
-            {
-                day = day.AddDays(-1);
-            }
             DateTime newDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, day.Day, hour, min, 0);
-
-            var button = (Button)sender;
-            var x = button.Name;
-            try
+            if (cbDay.SelectedItem != null)
             {
-                Service1Client empService = new Service1Client();
-                switch (button.Name)
+                if (cbDay.SelectedIndex == 1)
                 {
-                    case "btnCheckIn":
-                        string message = string.Format("You will be Checked In at {0}", newDate);
-                        if (MessageBox.Show(message, "Check In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                        {
-                            empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_In);
-                        }
-                        break;
-                    case "btnCheckOut":
-                        message = string.Format("You will be Checked Out at {0}", newDate);
-                        if (MessageBox.Show(message, "Check Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                        {
-                            empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_Out);
-                        }
-                        break;
-                    case "btnStepOut":
-                        message = string.Format("You will be Stepped Out at {0}", newDate);
-                        if (MessageBox.Show(message, "Step Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                        {
-                            empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_Out);
-                        }
-                        break;
-                    case "btnStepIn":
-                        message = string.Format("You will be Stepped In at {0}", newDate);
-                        if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                        {
-                            empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_In);
-                        }
-                        break;
-                    default:
-                        break;
+                    day = day.AddDays(-1);
                 }
-                empService.Close();
-                vertify();
+                #region do specifed action
+
+                var button = (Button)sender;
+                var x = button.Name;
+                try
+                {
+                    Service1Client empService = new Service1Client();
+                    switch (button.Name)
+                    {
+                        case "btnCheckIn":
+                            string message = string.Format("You will be Checked In at {0}", newDate);
+                            if (MessageBox.Show(message, "Check In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                            {
+                                empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_In);
+                            }
+                            break;
+                        case "btnCheckOut":
+                            message = string.Format("You will be Checked Out at {0}", newDate);
+                            if (MessageBox.Show(message, "Check Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                            {
+                                empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_Out);
+                            }
+                            break;
+                        case "btnStepOut":
+                            message = string.Format("You will be Stepped Out at {0}", newDate);
+                            if (MessageBox.Show(message, "Step Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                            {
+                                empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_Out);
+                            }
+                            break;
+                        case "btnStepIn":
+                            message = string.Format("You will be Stepped In at {0}", newDate);
+                            if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                            {
+                                empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_In);
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                    empService.Close();
+                    vertify();
+                }
+                catch (Exception)
+                {
+                }
+                #endregion
             }
-            catch (Exception)
+            else
             {
+                MessageBox.Show("Please select the day and correct time for your action ...");
             }
         }
 

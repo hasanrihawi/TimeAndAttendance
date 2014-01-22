@@ -647,10 +647,10 @@ namespace Employees.ServiceReference1 {
         System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAtt_TransByTwoDaysAsync(int empID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getMonthly_Schedule", ReplyAction="http://tempuri.org/IService1/getMonthly_ScheduleResponse")]
-        Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule(int empID);
+        Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule(int empID, int year, int month);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getMonthly_Schedule", ReplyAction="http://tempuri.org/IService1/getMonthly_ScheduleResponse")]
-        System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync(int empID);
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync(int empID, int year, int month);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/Enroll", ReplyAction="http://tempuri.org/IService1/EnrollResponse")]
         bool Enroll(byte[] Template, string firstName, string lastName, string email, System.DateTime startDate, bool isActive, System.DateTime deactiveDate, Employees.ServiceReference1.Employee_Type empType, int salary, bool isAmin, byte[] image);
@@ -888,12 +888,12 @@ namespace Employees.ServiceReference1 {
             return base.Channel.getAtt_TransByTwoDaysAsync(empID);
         }
         
-        public Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule(int empID) {
-            return base.Channel.getMonthly_Schedule(empID);
+        public Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule(int empID, int year, int month) {
+            return base.Channel.getMonthly_Schedule(empID, year, month);
         }
         
-        public System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync(int empID) {
-            return base.Channel.getMonthly_ScheduleAsync(empID);
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync(int empID, int year, int month) {
+            return base.Channel.getMonthly_ScheduleAsync(empID, year, month);
         }
         
         public bool Enroll(byte[] Template, string firstName, string lastName, string email, System.DateTime startDate, bool isActive, System.DateTime deactiveDate, Employees.ServiceReference1.Employee_Type empType, int salary, bool isAmin, byte[] image) {
