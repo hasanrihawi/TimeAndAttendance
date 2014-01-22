@@ -391,7 +391,7 @@ namespace Employees
                                 }
                                 else
                                 {
-                                    transResult = TransactionsResult.Error;
+                                    transResult = TransactionsResult.ActionsError;
                                 }
                             }
                             #endregion
@@ -407,7 +407,7 @@ namespace Employees
                                 }
                                 else
                                 {
-                                    transResult = TransactionsResult.Error;
+                                    transResult = TransactionsResult.ActionsError;
                                 }
                             }
                             #endregion
@@ -429,7 +429,7 @@ namespace Employees
                                 }
                                 else
                                 {
-                                    transResult = TransactionsResult.Error;
+                                    transResult = TransactionsResult.ActionsError;
                                 }
                             }
                             #endregion
@@ -444,7 +444,7 @@ namespace Employees
                                 }
                                 else
                                 {
-                                    transResult = TransactionsResult.Error;
+                                    transResult = TransactionsResult.ActionsError;
                                 }
                             }
                             #endregion
@@ -452,7 +452,7 @@ namespace Employees
                         #endregion
                         #region decide the final state for this day
 
-                        if (lastItem != null && (lastItem.Transaction_Type != Transaction_Type.Check_Out) && transResult != TransactionsResult.Error)
+                        if (lastItem != null && (lastItem.Transaction_Type != Transaction_Type.Check_Out) && transResult != TransactionsResult.ActionsError)
                         {
                             transResult = TransactionsResult.Incomplete;
                         }
@@ -954,7 +954,7 @@ namespace Employees
                                     }
                                     else
                                     {
-                                        transResult = TransactionsResult.Error;
+                                        transResult = TransactionsResult.ActionsError;
                                     }
                                 }
                                 #endregion
@@ -970,7 +970,7 @@ namespace Employees
                                     }
                                     else
                                     {
-                                        transResult = TransactionsResult.Error;
+                                        transResult = TransactionsResult.ActionsError;
                                     }
                                 }
                                 #endregion
@@ -992,7 +992,7 @@ namespace Employees
                                     }
                                     else
                                     {
-                                        transResult = TransactionsResult.Error;
+                                        transResult = TransactionsResult.ActionsError;
                                     }
                                 }
                                 #endregion
@@ -1007,14 +1007,14 @@ namespace Employees
                                     }
                                     else
                                     {
-                                        transResult = TransactionsResult.Error;
+                                        transResult = TransactionsResult.ActionsError;
                                     }
                                 }
                                 #endregion
                             }
                             #region decide the final state for this day
 
-                            if (lastItem != null && (lastItem.Transaction_Type != Transaction_Type.Check_Out) && transResult != TransactionsResult.Error)
+                            if (lastItem != null && (lastItem.Transaction_Type != Transaction_Type.Check_Out) && transResult != TransactionsResult.ActionsError)
                             {
                                 transResult = TransactionsResult.Incomplete;
                             }
@@ -1127,6 +1127,13 @@ namespace Employees
                             extended = IsExtended.No;
                         }
                         empService.Close();
+                        if (attendance_hours != null)
+                        {
+                            if (attendance_hours.Value > new TimeSpan(12, 0, 0) && extended != IsExtended.Yes && transResult != TransactionsResult.ActionsError)
+                            {
+                                transResult = TransactionsResult.TimeError;
+                            }
+                        }
                         ReportItem reportItem = new ReportItem(day, dayAsString, type, start_time, end_time, actual_attend, actual_leave, transResult, delay, mondatory_hours, attendance_hours, extended, break_hours, leave_hours);
                         report.Add(reportItem);
                     }

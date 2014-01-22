@@ -246,8 +246,8 @@ namespace Employees
             try
             {
                 Service1Client empService = new Service1Client();
-                txtVacations.Text = empService.getVacationsThisYear(employee.Id,DateTime.Now.Year).ToString();
-                txtLeaves.Text = empService.getLeavesThisYear(employee.Id, DateTime.Now.Year).ToString();
+                txtVacations.Text = empService.getVacationsThisYear(employee.Id,DateTime.Now.Year).ToString() + " Days";
+                txtLeaves.Text = empService.getLeavesThisYear(employee.Id, DateTime.Now.Year).Value.TotalHours.ToString() + " Hours";
                 empService.Close();
             }
             catch (Exception)
@@ -268,7 +268,7 @@ namespace Employees
                 Service1Client empService = new Service1Client();
                 #region start hour
                 int hour = Convert.ToInt32(txtHour.Text);
-                int min = Convert.ToInt32(txtMin.Text);
+                //int min = Convert.ToInt32(txtMin.Text);
                 string txtam = txtAM.Text;
                 if (txtam == "PM" && hour < 12)
                 {
@@ -281,15 +281,15 @@ namespace Employees
                 #endregion
                 #region end hour
                 int hourE = Convert.ToInt32(txtHourE.Text);
-                int minE = Convert.ToInt32(txtMinE.Text);
+                //int minE = Convert.ToInt32(txtMinE.Text);
                 string txtamE = txtAME.Text;
-                if (txtamE == "PM" && hour < 12)
+                if (txtamE == "PM" && hourE < 12)
                 {
-                    hour += 12;
+                    hourE += 12;
                 }
-                if (txtamE == "AM" && hour == 12)
+                if (txtamE == "AM" && hourE == 12)
                 {
-                    hour = 0;
+                    hourE = 0;
                 }
                 #endregion
                 if (rbFullDay.IsChecked == true)

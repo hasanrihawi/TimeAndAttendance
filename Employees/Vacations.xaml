@@ -21,7 +21,7 @@
                                 <TextBlock Name="txtVacations" Text="5" Margin="5"></TextBlock>
                             </WrapPanel>
                             <WrapPanel>
-                                <TextBlock Text="Leaves taked this Month:" Margin="5"></TextBlock>
+                                <TextBlock Text="Leaves hours taked this Year:" Margin="5"></TextBlock>
                                 <TextBlock Name="txtLeaves" Text="6" Margin="5"></TextBlock>
                             </WrapPanel>
                         </StackPanel>
@@ -65,13 +65,13 @@
                                     <Button Name="btnDecH" Click="btnDecH_Click" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
                                 </StackPanel>
                             </WrapPanel>
-                            <WrapPanel>
+                            <!--<WrapPanel>
                                 <TextBox Name="txtMin" Width="40" FontSize="20" FontWeight="Bold" Text="00" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
                                 <StackPanel>
                                     <Button Name="btnIncM" Click="btnIncM_Click" Content="▲" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
                                     <Button Name="btnDecM" Click="btnDecM_Click" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
                                 </StackPanel>
-                            </WrapPanel>
+                            </WrapPanel>-->
                             <WrapPanel>
                                 <TextBox Name="txtAM" Width="40" FontSize="20" FontWeight="Bold" Text="PM" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
                                 <StackPanel>
@@ -91,13 +91,13 @@
                                     <Button Name="btnDecHE" Click="btnDecH_ClickE" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
                                 </StackPanel>
                             </WrapPanel>
-                            <WrapPanel>
+                            <!--<WrapPanel>
                                 <TextBox Name="txtMinE" Width="40" FontSize="20" FontWeight="Bold" Text="00" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
                                 <StackPanel>
                                     <Button Name="btnIncME" Click="btnIncM_ClickE" Content="▲" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
                                     <Button Name="btnDecME" Click="btnDecM_ClickE" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
                                 </StackPanel>
-                            </WrapPanel>
+                            </WrapPanel>-->
                             <WrapPanel>
                                 <TextBox Name="txtAME" Width="40" FontSize="20" FontWeight="Bold" Text="PM" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
                                 <StackPanel>

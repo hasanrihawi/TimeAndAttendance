@@ -61,7 +61,7 @@ namespace Employees
             txtHolidayDays.Text = holidayDays.ToString();
             txtVacationDays.Text = vacationDays.ToString();
             txtWeekend.Text = weekendDays.ToString();
-            txtLeavesNum.Text = leavesNum.Value.ToString(@"hh\:mm");
+            txtLeavesNum.Text = leavesNum.Value.TotalHours.ToString();
         }
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
