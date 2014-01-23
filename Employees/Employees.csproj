@@ -85,6 +85,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\New folder\DPFPVerNET.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.mshtml, Version=7.0.3300.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -442,6 +445,21 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\print-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\savefile.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\reportCustom.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\SaveFull.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\email.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

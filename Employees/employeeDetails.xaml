@@ -9,13 +9,13 @@
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom">
             <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
-                <Button Margin="10" Padding="5" Click="Button_Click" Background="White" IsCancel="true">
+                <Button Margin="10" Padding="5" Click="Button_Click" Background="White" BorderBrush="White" IsCancel="true">
                     <WrapPanel Margin="5">
                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
                         <Image Source="/images/cancel-md.png" Width="30"></Image>
                     </WrapPanel>
                 </Button>
-                <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" Click="Button_Click_2" >
+                <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" BorderBrush="White" Click="Button_Click_2" >
                     <WrapPanel Margin="5">
                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Save Changes</TextBlock>
                         <Image Source="/images/apply-md.png" Width="30"></Image>

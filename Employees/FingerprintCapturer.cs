@@ -590,10 +590,13 @@ namespace Employees
             StringBuilder strB = new StringBuilder();
             if (selected != null)
             {
+                #region final report
+                
                 getFinalReport(selected);
                 //create html & table
                 strB.AppendLine("<html><body><center>");
-
+                strB.AppendLine("<head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><title>Test</title><style type='text/css'> table { page-break-inside:auto } tr    { page-break-inside:avoid; page-break-after:auto } thead { display:table-header-group } tfoot { display:table-footer-group } </style> </head>");
+                strB.AppendLine("<body><center>");
                 strB.AppendLine("<table width='800' border= '0' align= 'center' cellpadding= '5' cellspacing= '0' style= 'border-collapse:collapse;table-layout: fixed;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
                 strB.AppendLine("<tbody>");
                 strB.AppendLine("<tr>");
@@ -663,13 +666,11 @@ namespace Employees
                 strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + (int)leavesHours.Value.TotalHours + "Hours" + "</td>");
                 strB.AppendLine("</tr>");
                 #endregion
-
-
                 strB.AppendLine("</tbody>");
                 ////table footer & end of html file
-                strB.AppendLine("</table></center></body></html>");
-
-
+                strB.AppendLine("</table>");
+                #endregion
+                #region Details report
 
                 strB.AppendLine("<table border= '0' align= 'center' cellpadding= '5' cellspacing= '0' style= 'border-collapse:collapse;table-layout: fixed;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
                 strB.AppendLine("<tbody>");
@@ -788,8 +789,95 @@ namespace Employees
                 strB.AppendLine("</tbody>");
                 ////table footer & end of html file
                 strB.AppendLine("</table></center></body></html>");
+                #endregion
             }
+            return strB;
+        }
+        public static StringBuilder finalReportAsHTML(IEmployee selected)
+        {
+            StringBuilder strB = new StringBuilder();
+            if (selected != null)
+            {
+                #region final report
+                
+                getFinalReport(selected);
+                //create html & table
+                strB.AppendLine("<html><body><center>");
 
+                strB.AppendLine("<table width='800' border= '0' align= 'center' cellpadding= '5' cellspacing= '0' style= 'border-collapse:collapse;table-layout: fixed;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
+                strB.AppendLine("<tbody>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + string.Format("{0} {1}", selected.First_Name, selected.Last_Name) + " Report For " + string.Format("{0} {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year) + "</td>");
+                strB.AppendLine("</tr>");
+
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td colspan='2' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "</td>");
+                strB.AppendLine("</tr>");
+
+                #region Month days
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + "Month Days Details" + "</td>");
+                strB.AppendLine("</tr>");
+                //create table body
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Work Days" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + workDays + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Attended Days" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + attendedDays + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Weekend Days" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + weekendDays + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Holiday Days" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + holidayDays + "</td>");
+                strB.AppendLine("</tr>");
+
+                #endregion
+
+                #region Month Hours
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + "Month Hours Details" + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Mandatory Hours" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + string.Format("{0} hours {1} minutes", (int)mondatoryHours.TotalHours, mondatoryHours.Minutes) + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Attended Hours" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + string.Format("{0} hours {1} minutes", (int)attendedHours.TotalHours, attendedHours.Minutes) + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Delay Hours" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + string.Format("{0} hours {1} minutes", (int)delayshours.TotalHours, delayshours.Minutes) + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Number of fixed actions" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + numberOfFiexedRows + "</td>");
+                strB.AppendLine("</tr>");
+                #endregion
+                #region year
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + "This Year" + "</td>");
+                strB.AppendLine("</tr>");
+
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Vacation Days" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + vacationDays + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Leave Hours" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + (int)leavesHours.Value.TotalHours + "Hours" + "</td>");
+                strB.AppendLine("</tr>");
+                #endregion
+                strB.AppendLine("</tbody>");
+                ////table footer & end of html file
+                strB.AppendLine("</table></center></body></html>");
+                #endregion
+            }
             return strB;
         }
 
