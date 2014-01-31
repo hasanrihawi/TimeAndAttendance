@@ -19,7 +19,7 @@ namespace EmployeeService
                 List<IEmployee> emps = new List<IEmployee>();
                 foreach (var item in ctx.Employees.ToList())
                 {
-                    IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin);
+                    IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin,item.isDeleted,item.isSync);
                     emps.Add(emp);
                 }
                 return emps;
@@ -33,9 +33,9 @@ namespace EmployeeService
                 List<IAttendance_Transaction> sstoreturn = new List<IAttendance_Transaction>();
                 foreach (var item in ctx.Attendance_Transaction.ToList())
                 {
-                    if (item.EmployeeId == empID && item.Transaction_Date.Day == date.Day && item.Transaction_Date.Month == date.Month && item.Transaction_Date.Year == date.Year)
+                    if (item.EmployeeId == empID && item.Transaction_Date.Day == date.Day && item.Transaction_Date.Month == date.Month && item.Transaction_Date.Year == date.Year && item.isDeleted != true)
                     {
-                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
+                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId,item.isDeleted,item.isSync);
                         sstoreturn.Add(tt);
                     }
                 }
@@ -52,9 +52,9 @@ namespace EmployeeService
                 DateTime dateMinTwo = DateTime.Now.AddDays(-2);
                 foreach (var item in ctx.Attendance_Transaction.ToList())
                 {
-                    if (item.EmployeeId == empID && item.Transaction_Date >= dateMinTwo)
+                    if (item.EmployeeId == empID && item.Transaction_Date >= dateMinTwo && item.isDeleted != true)
                     {
-                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
+                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId, item.isDeleted, item.isSync);
                         sstoreturn.Add(tt);
                     }
                 }
@@ -70,9 +70,9 @@ namespace EmployeeService
                 List<IMonthly_Schedule> sstoreturn = new List<IMonthly_Schedule>();
                 foreach (var item in ctx.Monthly_Schedule.ToList())
                 {
-                    if (item.EmployeeId == empID && item.Start_Date.Year == year && item.Start_Date.Month == month)
+                    if (item.EmployeeId == empID && item.Start_Date.Year == year && item.Start_Date.Month == month && item.isDeleted != true)
                     {
-                        IMonthly_Schedule tt = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time,0,0), new TimeSpan(item.Attend_End_Time,0,0), item.Schedule_Type, item.EmployeeId);
+                        IMonthly_Schedule tt = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time, 0, 0), new TimeSpan(item.Attend_End_Time, 0, 0), item.Schedule_Type, item.EmployeeId, item.isDeleted, item.isSync);
                         sstoreturn.Add(tt);
                     }
                 }
@@ -83,7 +83,11 @@ namespace EmployeeService
 
         public IEmployee getEmployee(int id)
         {
-            throw new NotImplementedException();
+            using (var ctx = new Model1Container())
+            {
+                Employee item = ctx.Employees.Where(c => c.Id == id).Where(c => c.isDeleted ==null ||  c.isDeleted != true).FirstOrDefault();
+                return new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin, item.isDeleted, item.isSync);
+            }
         }
 
         public int getStepedINCount(int CurrEmployeeId)
@@ -93,7 +97,7 @@ namespace EmployeeService
                 DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_In)
-                    .Where(c => c.Transaction_Date >= currenteDate).Count();
+                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted ==null ||  c.isDeleted != true).Count();
             }
         }
 
@@ -104,29 +108,29 @@ namespace EmployeeService
                 DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_Out)
-                    .Where(c => c.Transaction_Date >= currenteDate).Count();
+                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted ==null ||  c.isDeleted != true).Count();
             }
         }
 
-        int IService1.getCheckedIN(int CurrEmployeeId)
+        public int getCheckedIN(int CurrEmployeeId)
         {
             using (var ctx = new Model1Container())
             {
                 DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_In)
-                    .Where(c => c.Transaction_Date >= currenteDate).Count();
+                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted ==null ||  c.isDeleted != true).Count();
             }
         }
 
-        int IService1.getCheckedOUT(int CurrEmployeeId)
+        public int getCheckedOUT(int CurrEmployeeId)
         {
             using (var ctx = new Model1Container())
             {
                 DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_Out)
-                    .Where(c => c.Transaction_Date >= currenteDate).Count();
+                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted ==null ||  c.isDeleted != true).Count();
             }
         }
 
@@ -188,9 +192,9 @@ namespace EmployeeService
                 List<IEmployee> emps = new List<IEmployee>();
                 foreach (var item in ctx.Employees.ToList())
                 {
-                    if (item.Employee_Type == Employee_Type.Developer)
+                    if (item.Employee_Type == Employee_Type.Developer && item.isDeleted != true)
                     {
-                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin);
+                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin, item.isDeleted, item.isSync);
                         emps.Add(emp);
                     }
                 }
@@ -205,9 +209,9 @@ namespace EmployeeService
                 List<IEmployee> emps = new List<IEmployee>();
                 foreach (var item in ctx.Employees.ToList())
                 {
-                    if (item.Employee_Type == Employee_Type.Technical_Support)
+                    if (item.Employee_Type == Employee_Type.Technical_Support && item.isDeleted != true)
                     {
-                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin);
+                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin, item.isDeleted, item.isSync);
                         emps.Add(emp);
                     }
                 }
@@ -225,19 +229,19 @@ namespace EmployeeService
             }
         }
 
-        public void fixAttendanceTrans(int attendanceID, DateTime newDate)
-        {
-            using (var ctx = new Model1Container())
-            {
-                var attend = ctx.Attendance_Transaction.Find(attendanceID);
-                if (attend != null)
-                {
-                    attend.Transaction_Date = newDate;
-                    attend.Is_Fixed = true;
-                }
-                ctx.SaveChanges();
-            }
-        }
+        //public void fixAttendanceTrans(int attendanceID, DateTime newDate)
+        //{
+        //    using (var ctx = new Model1Container())
+        //    {
+        //        var attend = ctx.Attendance_Transaction.Find(attendanceID);
+        //        if (attend != null)
+        //        {
+        //            attend.Transaction_Date = newDate;
+        //            attend.Is_Fixed = true;
+        //        }
+        //        ctx.SaveChanges();
+        //    }
+        //}
 
         public void doSpecifiedAction(int empID, DateTime date, Transaction_Type type)
         {
@@ -256,12 +260,12 @@ namespace EmployeeService
                 DateTime currenteDate = DateTime.Now.Date.AddDays(-1);
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
                     .Where(c => c.Transaction_Type != Transaction_Type.Extend)
-                    .Where(c => c.Transaction_Date >= currenteDate).ToList();
+                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted ==null ||  c.isDeleted != true).ToList();
                 temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 Attendance_Transaction at = temp.LastOrDefault();
                 if (at != null)
                 {
-                    IAttendance_Transaction newAtt = new IAttendance_Transaction(at.Id, at.Transaction_Date, at.Transaction_Type, at.Is_Fixed, at.EmployeeId);
+                    IAttendance_Transaction newAtt = new IAttendance_Transaction(at.Id, at.Transaction_Date, at.Transaction_Type, at.Is_Fixed, at.EmployeeId, at.isDeleted, at.isSync);
                     return newAtt;
                 }
                 return null;
@@ -298,6 +302,7 @@ namespace EmployeeService
                     emp.Employee_Type = Employee_Type;
                     emp.Salary = Salary;
                     emp.Is_Admin = Is_Admin;
+                    emp.isSync = false;
                 }
                 ctx.SaveChanges();
             }
@@ -310,7 +315,7 @@ namespace EmployeeService
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID).Where(c => c.Transaction_Type == Transaction_Type.Extend)
                     .Where(c => c.Transaction_Date.Day == currenteDate.Day)
                     .Where(c => c.Transaction_Date.Month == currenteDate.Month)
-                    .Where(c => c.Transaction_Date.Year == currenteDate.Year).Count() > 0;
+                    .Where(c => c.Transaction_Date.Year == currenteDate.Year).Where(c => c.isDeleted ==null ||  c.isDeleted != true).Count() > 0;
             }
         }
 
@@ -320,12 +325,14 @@ namespace EmployeeService
             {
                 DateTime currenteDate = DateTime.Now.Date;
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
-                    .Where(c => c.Transaction_Date >= currenteDate).ToList();
+                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted ==null ||  c.isDeleted != true).ToList();
                 //temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 Attendance_Transaction at = temp.LastOrDefault();
                 if (at !=null)
                 {
-                    ctx.Attendance_Transaction.Remove(at);
+                    //ctx.Attendance_Transaction.Remove(at);
+                    at.isDeleted = true;
+                    at.isSync = false;
                     ctx.SaveChanges();
                 }
             }
@@ -338,9 +345,9 @@ namespace EmployeeService
                 List<IAttendance_Transaction> sstoreturn = new List<IAttendance_Transaction>();
                 foreach (var item in ctx.Attendance_Transaction.ToList())
                 {
-                    if (item.EmployeeId == empID && item.Transaction_Date.Day == day && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year && item.Transaction_Type !=Transaction_Type.Extend)
+                    if (item.EmployeeId == empID && item.Transaction_Date.Day == day && item.Transaction_Date.Month == month && item.Transaction_Date.Year == year && item.Transaction_Type != Transaction_Type.Extend && item.isDeleted != true)
                     {
-                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId);
+                        IAttendance_Transaction tt = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId, item.isDeleted, item.isSync);
                         sstoreturn.Add(tt);
                     }
                 }
@@ -357,12 +364,13 @@ namespace EmployeeService
                 foreach (var item in ctx.Monthly_Schedule.ToList())
                 {
                     DateTime currDate = new DateTime(year,month,day);
-                    if (item.EmployeeId == empID && item.Start_Date.Day == day && item.Start_Date.Month == month && item.Start_Date.Year == year ||
+                    if ((item.EmployeeId == empID && item.Start_Date.Day == day && item.Start_Date.Month == month && item.Start_Date.Year == year ||
                         item.EmployeeId == empID && item.End_Date.Day == day && item.End_Date.Month == month && item.End_Date.Year == year ||
-                        item.EmployeeId == empID && currDate > item.Start_Date && currDate < item.End_Date
+                        item.EmployeeId == empID && currDate > item.Start_Date && currDate < item.End_Date)
+                         && item.isDeleted != true
                         )
                     {
-                        IMonthly_Schedule tt = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time,0,0), new TimeSpan(item.Attend_End_Time,0,0), item.Schedule_Type, item.EmployeeId);
+                        IMonthly_Schedule tt = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time, 0, 0), new TimeSpan(item.Attend_End_Time, 0, 0), item.Schedule_Type, item.EmployeeId, item.isDeleted, item.isSync);
                         sstoreturn.Add(tt);
                     }
                 }
@@ -375,8 +383,10 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                Attendance_Transaction temp = ctx.Attendance_Transaction.Where(c => c.Id == actionID).First();
-                ctx.Attendance_Transaction.Remove(temp);
+                Attendance_Transaction temp = ctx.Attendance_Transaction.Where(c => c.Id == actionID).Where(c => c.isDeleted ==null ||  c.isDeleted != true).First();
+                //ctx.Attendance_Transaction.Remove(temp);
+                temp.isDeleted = true;
+                temp.isSync = false;
                 ctx.SaveChanges();
             }
         }
@@ -385,8 +395,10 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                Monthly_Schedule temp = ctx.Monthly_Schedule.Where(c => c.Id == scheduleID).First();
-                ctx.Monthly_Schedule.Remove(temp);
+                Monthly_Schedule temp = ctx.Monthly_Schedule.Where(c => c.Id == scheduleID).Where(c => c.isDeleted ==null ||  c.isDeleted != true).First();
+                //ctx.Monthly_Schedule.Remove(temp);
+                temp.isDeleted = true;
+                temp.isSync = false;
                 ctx.SaveChanges();
             }
         }
@@ -397,11 +409,14 @@ namespace EmployeeService
             DateTime lastDayOfYear = new DateTime(year + 1, 1, 1).AddDays(-1);
             using (var ctx = new Model1Container())
             {
-                List<Monthly_Schedule> list =  ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.Vacation).Where(c => c.Start_Date < lastDayOfYear).ToList();
+                List<Monthly_Schedule> list =  ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.Vacation)
+                    .Where(c => c.Start_Date < lastDayOfYear).Where(c => c.isDeleted ==null ||  c.isDeleted != true).ToList();
                 foreach (var item in list)
                 {
-                    TimeSpan days = item.End_Date - item.Start_Date;
-                    counter += days.Days;
+                    for (DateTime day = item.Start_Date; day < item.End_Date; day.AddDays(1))
+                    {
+                        counter++;
+                    }
                 }
             }
             return counter;
@@ -413,7 +428,7 @@ namespace EmployeeService
             using (var ctx = new Model1Container())
             {
                 List<Monthly_Schedule> list = ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.leave)
-                    .Where(c => c.Start_Date.Year == DateTime.Now.Year).ToList();
+                    .Where(c => c.Start_Date.Year == DateTime.Now.Year).Where(c => c.isDeleted ==null ||  c.isDeleted != true).ToList();
                 foreach (var item in list)
                 {
                     leaveHours += new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, item.Attend_End_Time, 0, 0) - new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, item.Attend_Start_Time, 0, 0);
@@ -429,8 +444,11 @@ namespace EmployeeService
                 List<IHolidays> holidays = new List<IHolidays>();
                 foreach (var item in ctx.Holidays.ToList())
                 {
-                    IHolidays holid = new IHolidays(item.id, item.date, item.remarks);
-                    holidays.Add(holid);
+                    if (item.isDeleted != true)
+                    {
+                        IHolidays holid = new IHolidays(item.id, item.date, item.remarks, item.isDeleted, item.isSync);
+                        holidays.Add(holid);
+                    }
                 }
                 return holidays;
             }
@@ -440,8 +458,10 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                Holiday temp = ctx.Holidays.Where(c => c.id == holdayID).First();
-                ctx.Holidays.Remove(temp);
+                Holiday temp = ctx.Holidays.Where(c => c.id == holdayID).Where(c => c.isDeleted ==null ||  c.isDeleted != true).First();
+                //ctx.Holidays.Remove(temp);
+                temp.isDeleted = true;
+                temp.isSync = false;
                 ctx.SaveChanges();
             }
         }
@@ -460,7 +480,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                return ctx.Holidays.Where(c => c.date.Month == month).Where(c => c.date.Day == day).Count() > 0;
+                return ctx.Holidays.Where(c => c.date.Month == month).Where(c => c.date.Day == day).Where(c => c.isDeleted ==null ||  c.isDeleted != true).Count() > 0;
             }
         }
 
@@ -469,7 +489,131 @@ namespace EmployeeService
             using (var ctx = new Model1Container())
             {
                 return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID).Where(c => c.Transaction_Date.Year == year)
-                    .Where(c => c.Transaction_Date.Month == month).Where(c => c.Is_Fixed == true).Count();
+                    .Where(c => c.Transaction_Date.Month == month).Where(c => c.Is_Fixed == true).Where(c => c.isDeleted ==null ||  c.isDeleted != true).Count();
+            }
+        }
+
+
+        public List<IEmployee> getUnSyncEmployees()
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IEmployee> emps = new List<IEmployee>();
+                foreach (var item in ctx.Employees.ToList())
+                {
+                    if (item.isSync == null || item.isSync == false)
+                    {
+                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin,item.isDeleted,item.isSync);
+                        emps.Add(emp);
+                    }
+                }
+                return emps;
+            }
+        }
+
+        public List<IAttendance_Transaction> getUnSyncAttendance_Trans()
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IAttendance_Transaction> trans = new List<IAttendance_Transaction>();
+                foreach (var item in ctx.Attendance_Transaction.ToList())
+                {
+                    if (item.isSync == null || item.isSync == false)
+                    {
+                        IAttendance_Transaction emp = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId, item.isDeleted, item.isSync);
+                        trans.Add(emp);
+                    }
+                }
+                return trans;
+            }
+        }
+
+        public List<IMonthly_Schedule> getUnSyncMonthly_Sched()
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IMonthly_Schedule> sched = new List<IMonthly_Schedule>();
+                foreach (var item in ctx.Monthly_Schedule.ToList())
+                {
+                    if (item.isSync == null || item.isSync == false)
+                    {
+                        IMonthly_Schedule emp = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time, 0, 0), new TimeSpan(item.Attend_End_Time, 0, 0), item.Schedule_Type, item.EmployeeId, item.isDeleted, item.isSync);
+                        sched.Add(emp);
+                    }
+                }
+                return sched;
+            }
+        }
+
+        public List<IHolidays> getUnSyncHolidays()
+        {
+            using (var ctx = new Model1Container())
+            {
+                List<IHolidays> holid = new List<IHolidays>();
+                foreach (var item in ctx.Holidays.ToList())
+                {
+                    if (item.isSync == null || item.isSync == false)
+                    {
+                        IHolidays emp = new IHolidays(item.id, item.date, item.remarks, item.isDeleted, item.isSync);
+                        holid.Add(emp);
+                    }
+                }
+                return holid;
+            }
+        }
+
+
+
+
+        public void syncEmployees(List<IEmployee> EmployeeToSync)
+        {
+            using (var ctx = new Model1Container())
+            {
+                foreach (var item in EmployeeToSync)
+                {
+                    var emp = ctx.Employees.Find(item.Id);
+                    emp.isSync = true;                                        
+                }
+                ctx.SaveChanges();
+            }
+        }
+
+        public void syncAttendance_Trans(List<IAttendance_Transaction> Attendance_TransactionToSync)
+        {
+            using (var ctx = new Model1Container())
+            {
+                foreach (var item in Attendance_TransactionToSync)
+                {
+                    var att = ctx.Attendance_Transaction.Find(item.Id);
+                    att.isSync = true;
+                }
+                ctx.SaveChanges();
+            }
+        }
+
+        public void syncMonthly_Sched(List<IMonthly_Schedule> Monthly_SchedToSync)
+        {
+            using (var ctx = new Model1Container())
+            {
+                foreach (var item in Monthly_SchedToSync)
+                {
+                    var month = ctx.Monthly_Schedule.Find(item.Id);
+                    month.isSync = true;
+                }
+                ctx.SaveChanges();
+            }
+        }
+
+        public void syncHolidays(List<IHolidays> HolidaysToSync)
+        {
+            using (var ctx = new Model1Container())
+            {
+                foreach (var item in HolidaysToSync)
+                {
+                    var holid = ctx.Holidays.Find(item.Id);
+                    holid.isSync = true;
+                }
+                ctx.SaveChanges();
             }
         }
     }

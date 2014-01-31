@@ -17,5 +17,7 @@ namespace EmployeeService
         public int id { get; set; }
         public System.DateTime date { get; set; }
         public string remarks { get; set; }
+        public Nullable<bool> isSync { get; set; }
+        public Nullable<bool> isDeleted { get; set; }
     }
 }

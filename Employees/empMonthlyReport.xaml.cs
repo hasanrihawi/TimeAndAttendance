@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,6 +18,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TimeAndAttendanceReports;
+using TimeAndAttendanceReports.ServiceReference1;
 
 namespace Employees
 {
@@ -42,14 +43,16 @@ namespace Employees
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
             empTypeCB.SelectedItem = Employee_Type.Developer;
             var months = System.Globalization.DateTimeFormatInfo.InvariantInfo.MonthNames;
-            cbMonths.ItemsSource = months;
-            cbMonths.SelectedItem = DateTime.Now.ToString("MMMM");
-            int currentYear = DateTime.Now.Year;
-            for (int i = currentYear - 5; i <= currentYear; i++)
-            {
-                cbYears.Items.Add(i);
-            }
-            cbYears.SelectedItem = currentYear;
+            dpStart.SelectedDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+            dpEnd.SelectedDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year,DateTime.Now.Month));
+            //cbMonths.ItemsSource = months;
+            //cbMonths.SelectedItem = DateTime.Now.ToString("MMMM");
+            //int currentYear = DateTime.Now.Year;
+            //for (int i = currentYear - 5; i <= currentYear; i++)
+            //{
+            //    cbYears.Items.Add(i);
+            //}
+            //cbYears.SelectedItem = currentYear;
             try
             {
                 Service1Client empService = new Service1Client();
@@ -77,10 +80,10 @@ namespace Employees
             if ((IEmployee)emplist.SelectedItem != null)
             {
                 Mouse.OverrideCursor = Cursors.Wait;
-                FingerprintCapturer.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
+                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
                 Mouse.OverrideCursor = null;
             }
-            ststusDG.ItemsSource = FingerprintCapturer.report;
+            ststusDG.ItemsSource = ReportManager.report;
         }
 
         private async void empTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -101,12 +104,6 @@ namespace Employees
                     emplist.ItemsSource = await empService.getTechnical_SupportEmployeesAsync();
                     empService.Close();
                 }
-                //else
-                //{
-                //    Service1Client empService = new Service1Client();
-                //    emplist.ItemsSource = await empService.getEmployeesAsync();
-                //    empService.Close();
-                //}
             }
             catch (Exception)
             {
@@ -119,15 +116,14 @@ namespace Employees
             try
             {
                 Mouse.OverrideCursor = Cursors.Wait;
-                StringBuilder message = FingerprintCapturer.htmlMessageBody((IEmployee)emplist.SelectedItem);
+                StringBuilder message = ReportManager.htmlMessageBody((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
                 System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
                 //string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(), type.ToString(), DateTime.Now);
                 MailMessage mail = new MailMessage("REDACTED", ((IEmployee)emplist.SelectedItem).Email, "Monthly Report", "your monthly report is in Attachments");
                 //NetworkCredential auth = new NetworkCredential("REDACTED",secur
                 SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
-
                 string fileName = string.Format("{0} {1}.html", ((IEmployee)emplist.SelectedItem).First_Name, ((IEmployee)emplist.SelectedItem).Last_Name);
-                System.IO.File.WriteAllText(fileName, FingerprintCapturer.htmlMessageBody((IEmployee)emplist.SelectedItem).ToString());
+                System.IO.File.WriteAllText(fileName, message.ToString());
                 mail.Attachments.Add(new Attachment(fileName));
 
                 client.EnableSsl = true;
@@ -155,10 +151,10 @@ namespace Employees
                 if ((IEmployee)emplist.SelectedItem != null)
                 {
                     Mouse.OverrideCursor = Cursors.Wait;
-                    FingerprintCapturer.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
+                    ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
                     Mouse.OverrideCursor = null;
                 }
-                ststusDG.ItemsSource = FingerprintCapturer.report;
+                ststusDG.ItemsSource = ReportManager.report;
             }
         }
 
@@ -186,8 +182,8 @@ namespace Employees
             IEmployee selected = (IEmployee)emplist.SelectedItem;
             if (selected != null)
             {
-                FingerprintCapturer.getFinalReport(selected);
-                empFinalReport empFReport = new empFinalReport(getImageFromBytearray(selected.Image), string.Format("{0} {1}", selected.First_Name, selected.Last_Name), FingerprintCapturer.mondatoryHours, FingerprintCapturer.attendedHours, FingerprintCapturer.delayshours, FingerprintCapturer.numberOfFiexedRows, FingerprintCapturer.workDays, FingerprintCapturer.attendedDays, FingerprintCapturer.holidayDays, FingerprintCapturer.vacationDays, FingerprintCapturer.weekendDays, FingerprintCapturer.leavesHours);
+                ReportManager.getFinalReport(selected, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
+                empFinalReport empFReport = new empFinalReport(getImageFromBytearray(selected.Image), string.Format("{0} {1}", selected.First_Name, selected.Last_Name));
                 empFReport.ShowDialog();
             }
         }
@@ -197,7 +193,7 @@ namespace Employees
             IEmployee emp = (IEmployee)emplist.SelectedItem;
             if (emp != null)
             {
-                SaveReport(emp, FingerprintCapturer.htmlMessageBody(emp));
+                SaveReport(emp, ReportManager.htmlMessageBody(emp, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value));
             }
         }
 
@@ -221,10 +217,10 @@ namespace Employees
             if ((IEmployee)emplist.SelectedItem != null)
             {
                 Mouse.OverrideCursor = Cursors.Wait;
-                FingerprintCapturer.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
+                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
                 Mouse.OverrideCursor = null;
             }
-            ststusDG.ItemsSource = FingerprintCapturer.report;
+            ststusDG.ItemsSource = ReportManager.report;
         }
 
         private void cbMonths_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -232,10 +228,10 @@ namespace Employees
             if ((IEmployee)emplist.SelectedItem != null)
             {
                 Mouse.OverrideCursor = Cursors.Wait;
-                FingerprintCapturer.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
+                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
                 Mouse.OverrideCursor = null;
             }
-            ststusDG.ItemsSource = FingerprintCapturer.report;
+            ststusDG.ItemsSource = ReportManager.report;
         }
 
         private void Button_Click_3(object sender, RoutedEventArgs e)
@@ -243,7 +239,7 @@ namespace Employees
             IEmployee emp = (IEmployee)emplist.SelectedItem;
             if (emp != null)
             {
-                SaveReport(emp, FingerprintCapturer.finalReportAsHTML(emp));
+                SaveReport(emp, ReportManager.finalReportAsHTML(emp, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value));
             }
         }
 
@@ -253,61 +249,9 @@ namespace Employees
             if (emp != null)
             {
                 string fileName = string.Format("{0} {1}.html", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
-                System.IO.File.WriteAllText(fileName, FingerprintCapturer.finalReportAsHTML((IEmployee)emplist.SelectedItem).ToString());
+                System.IO.File.WriteAllText(fileName, ReportManager.finalReportAsHTML((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value).ToString());
                 System.Diagnostics.Process.Start(fileName);
             }
         }
     }
-
-    public class ReportItem
-    {
-        public ReportItem(int day, string dayAsString, Schedule_Type type, Nullable<DateTime> start_time, Nullable<DateTime> end_time, Nullable<DateTime> actual_attend,
-            Nullable<DateTime> actual_leave, TransactionsResult transResult, Nullable<TimeSpan> Delay, Nullable<TimeSpan> mondatory_hours,
-            Nullable<TimeSpan> attendance_hours, IsExtended extended, Nullable<TimeSpan> break_hours, Nullable<TimeSpan> leave_hours)
-        {
-            this.day = day;
-            this.dayAsString = dayAsString;
-            this.type = type;
-            this.start_time = start_time;
-            this.end_time = end_time;
-            this.actual_attend = actual_attend;
-            this.actual_leave = actual_leave;
-            this.transResult = transResult;
-            this.Delay = Delay;
-            this.mondatory_hours = mondatory_hours;
-            this.attendance_hours = attendance_hours;
-            this.extended = extended;
-            this.break_hours = break_hours;
-            this.leave_hours = leave_hours;
-        }
-        public int day { get; set; }
-        public string dayAsString { get; set; }
-        public Schedule_Type type { get; set; }
-        public Nullable<DateTime> start_time { get; set; }
-        public Nullable<DateTime> end_time { get; set; }
-        public Nullable<DateTime> actual_attend { get; set; }
-        public Nullable<DateTime> actual_leave { get; set; }
-        public TransactionsResult transResult { get; set; }
-        public Nullable<TimeSpan> Delay { get; set; }
-        public Nullable<TimeSpan> mondatory_hours { get; set; }
-        public Nullable<TimeSpan> attendance_hours { get; set; }
-        public IsExtended extended { get; set; }
-        public Nullable<TimeSpan> break_hours { get; set; }
-        public Nullable<TimeSpan> leave_hours { get; set; }
-    }
-
-    public enum IsExtended : int
-    {
-        No = 1,
-        Yes = 2
-    }
-
-    public enum TransactionsResult : int
-    {
-        Ok = 1,
-        Incomplete = 2,
-        ActionsError = 3,
-        TimeError = 4
-    }
-
 }

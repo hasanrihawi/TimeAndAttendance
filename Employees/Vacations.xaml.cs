@@ -11,8 +11,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using Employees.ServiceReference1;
 using System.IO;
+using TimeAndAttendanceReports.ServiceReference1;
 
 namespace Employees
 {

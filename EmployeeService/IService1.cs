@@ -15,6 +15,22 @@ namespace EmployeeService
         [OperationContract]
         List<IEmployee> getEmployees();
         [OperationContract]
+        List<IEmployee> getUnSyncEmployees();
+        [OperationContract]
+        List<IAttendance_Transaction> getUnSyncAttendance_Trans();
+        [OperationContract]
+        List<IMonthly_Schedule> getUnSyncMonthly_Sched();
+        [OperationContract]
+        List<IHolidays> getUnSyncHolidays();
+        [OperationContract]
+        void syncEmployees(List<IEmployee> EmployeeToSync);
+        [OperationContract]
+        void syncAttendance_Trans(List<IAttendance_Transaction> Attendance_TransactionToSync);
+        [OperationContract]
+        void syncMonthly_Sched(List<IMonthly_Schedule> Monthly_SchedToSync);
+        [OperationContract]
+        void syncHolidays(List<IHolidays> HolidaysToSync);
+        [OperationContract]
         List<IAttendance_Transaction> getAttendance_TransactionByNameDate(int empID, DateTime date);
         [OperationContract]
         List<IAttendance_Transaction> getAttendTransByIDDate(int empID, int year, int month, int day);
@@ -52,8 +68,6 @@ namespace EmployeeService
         void stepOut(int empID);
         [OperationContract]
         void newAttend(int empID, DateTime startDate , DateTime endDate, int startHour, int endHour, Schedule_Type type);
-        [OperationContract]
-        void fixAttendanceTrans(int attendanceID, DateTime newDate);
         [OperationContract]
         void doSpecifiedAction(int empID, DateTime date, Transaction_Type type);
         [OperationContract]
@@ -110,7 +124,11 @@ namespace EmployeeService
         public int Salary { get; set; }
         [DataMember]
         public bool Is_Admin { get; set; }
-        public IEmployee(int Id, string First_Name, string Last_Name, string Email, byte[] FingurePrint, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin)
+        [DataMember]
+        public bool? isDeleted { get; set; }
+        [DataMember]
+        public bool? isSync { get; set; }
+        public IEmployee(int Id, string First_Name, string Last_Name, string Email, byte[] FingurePrint, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin, bool? isDeleted, bool? isSync)
         {
             this.Id = Id;
             this.First_Name = First_Name;
@@ -124,6 +142,8 @@ namespace EmployeeService
             this.Employee_Type = Employee_Type;
             this.Salary = Salary;
             this.Is_Admin = Is_Admin;
+            this.isDeleted = isDeleted;
+            this.isSync = isSync;
         }
     }
 
@@ -140,13 +160,19 @@ namespace EmployeeService
         public bool Is_Fixed { get; set; }
         [DataMember]
         public int Employee_Id { get; set; }
-        public IAttendance_Transaction(int Id, DateTime Transaction_Date, Transaction_Type Transaction_Type, bool Is_Fixed, int Employee_Id)
+        [DataMember]
+        public bool? isDeleted { get; set; }
+        [DataMember]
+        public bool? isSync { get; set; }
+        public IAttendance_Transaction(int Id, DateTime Transaction_Date, Transaction_Type Transaction_Type, bool Is_Fixed, int Employee_Id, bool? isDeleted, bool? isSync)
         {
             this.Id = Id;
             this.Transaction_Date = Transaction_Date;
             this.Transaction_Type = Transaction_Type;
             this.Is_Fixed = Is_Fixed;
             this.Employee_Id = Employee_Id;
+            this.isDeleted = isDeleted;
+            this.isSync = isSync;
         }
     }
 
@@ -167,7 +193,11 @@ namespace EmployeeService
         public Schedule_Type Type { get; set; }
         [DataMember]
         public int Employee_Id { get; set; }
-        public IMonthly_Schedule(int Id, DateTime Start_Date, DateTime End_Date, Nullable<System.TimeSpan> Attend_Start_Time, Nullable<System.TimeSpan> Attend_End_Time, Schedule_Type Type, int Employee_Id)
+        [DataMember]
+        public bool? isDeleted { get; set; }
+        [DataMember]
+        public bool? isSync { get; set; }
+        public IMonthly_Schedule(int Id, DateTime Start_Date, DateTime End_Date, Nullable<System.TimeSpan> Attend_Start_Time, Nullable<System.TimeSpan> Attend_End_Time, Schedule_Type Type, int Employee_Id, bool? isDeleted, bool? isSync)
         {
             this.Id = Id;
             this.Start_Date = Start_Date;
@@ -176,6 +206,8 @@ namespace EmployeeService
             this.Attend_End_Time = Attend_End_Time;
             this.Type = Type;
             this.Employee_Id = Employee_Id;
+            this.isDeleted = isDeleted;
+            this.isSync = isSync;
         }
     }
 
@@ -188,11 +220,17 @@ namespace EmployeeService
         public DateTime date { get; set; }
         [DataMember]
         public string description { get; set; }
-        public IHolidays(int Id, DateTime date, string description)
+        [DataMember]
+        public bool? isDeleted { get; set; }
+        [DataMember]
+        public bool? isSync { get; set; }
+        public IHolidays(int Id, DateTime date, string description, bool? isDeleted, bool? isSync)
         {
             this.Id = Id;
             this.date = date;
             this.description = description;
+            this.isDeleted = isDeleted;
+            this.isSync = isSync;
         }
     }
     // Use a data contract as illustrated in the sample below to add composite types to service operations.

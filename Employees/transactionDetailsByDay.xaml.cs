@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TimeAndAttendanceReports.ServiceReference1;
 
 namespace Employees
 {
@@ -30,7 +30,7 @@ namespace Employees
         public transactionDetailsByDay(int _empID, DateTime _date)
         {
             empID = _empID;
-            date = _date;
+            date = new DateTime(_date.Year, _date.Month, _date.Day, 0, 0, 0);
             InitializeComponent();
         }
 
@@ -182,14 +182,14 @@ namespace Employees
                         message = string.Format("Adding Stepped Out at {0}", newDate);
                         if (MessageBox.Show(message, "Step Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Step_Out);
+                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Step_In);
                         }
                         break;
                     case Transaction_Type.Step_Out:
                         message = string.Format("Adding Stepped In at {0}", newDate);
                         if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Step_In);
+                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Step_Out);
                         }
                         break;
                     case Transaction_Type.Extend:

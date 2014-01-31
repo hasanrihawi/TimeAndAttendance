@@ -11,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TimeAndAttendanceReports;
 
 namespace Employees
 {
@@ -19,31 +20,10 @@ namespace Employees
     /// </summary>
     public partial class empFinalReport : Window
     {
-        TimeSpan mondatoryHours = new TimeSpan();
-        TimeSpan attendedHours = new TimeSpan();
-        TimeSpan delayshours = new TimeSpan();
-        int numberOfFiexedRows = 0;
-        int workDays = 0;
-        int attendedDays = 0;
-        int holidayDays = 0;
-        int vacationDays = 0;
-        int weekendDays = 0;
-        TimeSpan? leavesNum = new TimeSpan();
         BitmapImage image = null;
         string name;
-        public empFinalReport(BitmapImage image,string name,TimeSpan mondatoryHours, TimeSpan attendedHours, TimeSpan delayshours, int numberOfFiexedRows, int workDays,
-                                int attendedDays, int holidayDays, int vacationDays, int weekendDays, TimeSpan? leavesNum)
+        public empFinalReport(BitmapImage image,string name)
         {
-            this.mondatoryHours = mondatoryHours;
-            this.attendedHours = attendedHours;
-            this.delayshours = delayshours;
-            this.numberOfFiexedRows = numberOfFiexedRows;
-            this.workDays = workDays;
-            this.attendedDays = attendedDays;
-            this.holidayDays = holidayDays;
-            this.vacationDays = vacationDays;
-            this.weekendDays = weekendDays;
-            this.leavesNum = leavesNum;
             this.image = image;
             this.name = name;
             InitializeComponent();
@@ -52,16 +32,26 @@ namespace Employees
         {
             txtName.Text = name;
             imgPic.Source = image;
-            txtMandatoryHours.Text = string.Format("{0} Hours {1} minutes", (int)mondatoryHours.TotalHours, mondatoryHours.Minutes);
-            txtAttendedHours.Text = string.Format("{0} Hours {1} minutes", (int)attendedHours.TotalHours, attendedHours.Minutes);
-            txtDelaySums.Text = string.Format("{0} Hours {1} minutes", (int)delayshours.TotalHours, delayshours.Minutes);
-            txtFixedActions.Text = numberOfFiexedRows.ToString();
-            txtWorkDays.Text = workDays.ToString();
-            txtAttendedDays.Text = attendedDays.ToString();
-            txtHolidayDays.Text = holidayDays.ToString();
-            txtVacationDays.Text = vacationDays.ToString();
-            txtWeekend.Text = weekendDays.ToString();
-            txtLeavesNum.Text = leavesNum.Value.TotalHours.ToString();
+            txtMandatoryHours.Text = string.Format("{0} Hours {1} minutes", (int)FinalReport.mondatoryHours.TotalHours, FinalReport.mondatoryHours.Minutes);
+            txtAttendedHours.Text = string.Format("{0} Hours {1} minutes", (int)FinalReport.attendedHours.TotalHours, FinalReport.attendedHours.Minutes);
+            txtDelaySums.Text = string.Format("{0} Hours {1} minutes", (int)FinalReport.totalDelayshours.TotalHours, FinalReport.totalDelayshours.Minutes);
+            txtFixedActions.Text = FinalReport.numberOfFiexedRows.ToString();
+            txtWorkDays.Text = FinalReport.workDays.ToString();
+            txtAttendedDays.Text = FinalReport.attendedDays.ToString();
+            txtHolidayDays.Text = FinalReport.holidayDays.ToString();
+            txtVacationDays.Text = FinalReport.vacationDays.ToString();
+            txtWeekend.Text = FinalReport.weekendDays.ToString();
+            txtLeavesNum.Text = FinalReport.leavesHours.Value.TotalHours.ToString();
+            txtOvertimeSums.Text = ToHMString(FinalReport.totalOverTimeshours);
+            txtCutSums.Text = ToHMString(FinalReport.totalCuthours);
+            txtBalanceTime.Text = ToHMString(FinalReport.Balancehours);
+
+        }
+        static string ToHMString(TimeSpan timespan)
+        {
+            if (timespan.Ticks < 0) return "-" + ToHMString(timespan.Negate());
+
+            return timespan.Hours.ToString("#0") + " Hours " + timespan.Minutes.ToString("00") + " minutes ";
         }
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {

@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -18,6 +17,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TimeAndAttendanceReports;
+using TimeAndAttendanceReports.ServiceReference1;
 using WpfAnimatedGif;
 
 namespace Employees
@@ -35,18 +36,18 @@ namespace Employees
         TimeSpan breakHours = new TimeSpan();
         List<ReportItem> report = new List<ReportItem>();
         System.Windows.Threading.DispatcherTimer dispatcherTimer = new System.Windows.Threading.DispatcherTimer();
-        #region final report items
-        TimeSpan mondatoryHours = new TimeSpan();
-        TimeSpan attendedHours = new TimeSpan();
-        TimeSpan delayshours = new TimeSpan();
-        int numberOfFiexedRows = 0;
-        int workDays = 0;
-        int attendedDays = 0;
-        int holidayDays = 0;
-        int vacationDays = 0;
-        int weekendDays = 0;
-        TimeSpan? leavesNum = new TimeSpan();
-        #endregion
+        //#region final report items
+        //TimeSpan mondatoryHours = new TimeSpan();
+        //TimeSpan attendedHours = new TimeSpan();
+        //TimeSpan delayshours = new TimeSpan();
+        //int numberOfFiexedRows = 0;
+        //int workDays = 0;
+        //int attendedDays = 0;
+        //int holidayDays = 0;
+        //int vacationDays = 0;
+        //int weekendDays = 0;
+        //TimeSpan? leavesNum = new TimeSpan();
+        //#endregion
 
         private void dispatcherTimer_Tick(object sender, EventArgs e)
         {
@@ -556,6 +557,7 @@ namespace Employees
         {
             try
             {
+                
                 Service1Client empService = new Service1Client();
                 empService.checkIn(FingerprintCapturer.CurrEmployee.Id);
                 Vertify();
@@ -801,7 +803,7 @@ namespace Employees
 
         private void MenuItem_Click_5(object sender, RoutedEventArgs e)
         {
-            employeeDetails emd = new employeeDetails(FingerprintCapturer.CurrEmployee);
+            employeeDetails emd = new employeeDetails(FingerprintCapturer.CurrEmployee.Id);
             emd.ShowDialog();
             Vertify();
         }
@@ -841,8 +843,10 @@ namespace Employees
             {
                 MessageBox.Show("check your email to view the monthly report");
                 Mouse.OverrideCursor = Cursors.Wait;
-                FingerprintCapturer.getSelectedEmployeeReport(FingerprintCapturer.CurrEmployee,DateTime.Now.Year,DateTime.Now.Month);
-                StringBuilder message = FingerprintCapturer.htmlMessageBody(FingerprintCapturer.CurrEmployee);
+                DateTime startD = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                DateTime endD = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month));
+                ReportManager.getSelectedEmployeeReport(FingerprintCapturer.CurrEmployee, startD, endD);
+                StringBuilder message = ReportManager.htmlMessageBody(FingerprintCapturer.CurrEmployee, startD, endD);
                 System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
                 MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, "Monthly Report", "your monthly report is in Attachments");
                 //NetworkCredential auth = new NetworkCredential("REDACTED",secur

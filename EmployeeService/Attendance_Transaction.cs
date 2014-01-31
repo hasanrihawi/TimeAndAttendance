@@ -20,6 +20,8 @@ namespace EmployeeService
         public bool Is_Fixed { get; set; }
         public int EmployeeId { get; set; }
         public string remarks { get; set; }
+        public Nullable<bool> isDeleted { get; set; }
+        public Nullable<bool> isSync { get; set; }
     
         public virtual Employee Employee { get; set; }
     }

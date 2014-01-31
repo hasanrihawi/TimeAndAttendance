@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="clr-namespace:Employees"
         Title="empMonthlyReport"
-        Height="925.725" Width="1809" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" FontSize="18" WindowState="Maximized" WindowStyle="None" >
+        Height="925.725" Width="2011" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" FontSize="18" WindowState="Maximized" WindowStyle="None" >
     <Window.Resources>
         <Style TargetType="DataGridRow">
             <Style.Triggers>
@@ -32,12 +32,14 @@
                 <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
             </WrapPanel>
             <WrapPanel>
-                <TextBlock Margin="5">Year:</TextBlock>
-                <ComboBox Name="cbYears" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>
+                <TextBlock Margin="5">Start Date:</TextBlock>
+                <DatePicker Name="dpStart"/>
+                <!--<ComboBox Name="cbYears" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>-->
             </WrapPanel>
             <WrapPanel>
-                <TextBlock Margin="5">Month:</TextBlock>
-                <ComboBox Name="cbMonths" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>
+                <TextBlock Margin="5">End Date:</TextBlock>
+                <DatePicker Name="dpEnd"/>
+                <!--<ComboBox Name="cbMonths" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>-->
             </WrapPanel>
 
         </WrapPanel>
@@ -136,16 +138,18 @@
                                 </Style>
                             </DataGridTextColumn.ElementStyle>-->
                         </DataGridTextColumn>
-                        <DataGridTextColumn Header="Type" Width="120" Binding="{Binding type}" IsReadOnly="True">
-                        </DataGridTextColumn>
-                        <DataGridTextColumn Header="Start" Width="100" Binding="{Binding start_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="End" Width="100" Binding="{Binding end_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Attend" Width="100" Binding="{Binding actual_attend, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Leave" Width="100" Binding="{Binding actual_leave, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Type" Width="120" Binding="{Binding type}" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Schedule Start" Width="130" Binding="{Binding start_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Actual Start" Width="110" Binding="{Binding actual_attend, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Schedule End" Width="130" Binding="{Binding end_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Actual End" Width="100" Binding="{Binding actual_leave, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="Delay" Width="100" Binding="{Binding Delay, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Over Time" Width="100" Binding="{Binding overTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Cut Time" Width="100" Binding="{Binding cutTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Balance Time" Width="100" Binding="{Binding balanceTimeString, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Schedule Attendance" Binding="{Binding mondatory_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Actual Attendance" Binding="{Binding attendance_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="breaks" Width="100" Binding="{Binding break_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Attendance" Width="100" Binding="{Binding attendance_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Mandatory" Width="100" Binding="{Binding mondatory_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="Extended" Width="100" Binding="{Binding extended}" />
                         <DataGridTextColumn Header="Partial leave" Width="120" Binding="{Binding leave_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="State" Width="100" Binding="{Binding transResult}" />

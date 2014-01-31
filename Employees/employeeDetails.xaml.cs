@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TimeAndAttendanceReports.ServiceReference1;
 
 namespace Employees
 {
@@ -24,10 +24,11 @@ namespace Employees
     {
         IEmployee emp;
         public string imagefileName = string.Empty;
-        public employeeDetails(IEmployee ss)
+        public employeeDetails(int empID)
         {
             InitializeComponent();
-            emp = ss;
+            Service1Client empService = new Service1Client();
+            emp = empService.getEmployee(empID);
         }
 
         public byte[] getByteArrayFromImage(BitmapImage imageC)

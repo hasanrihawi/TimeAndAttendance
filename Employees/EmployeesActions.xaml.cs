@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TimeAndAttendanceReports.ServiceReference1;
 
 namespace Employees
 {
@@ -53,7 +53,7 @@ namespace Employees
         private async void MenuItem_Click_1(object sender, RoutedEventArgs e)
         {
             IEmployee ss = (IEmployee)employeeLB.SelectedItem;
-            employeeDetails emd = new employeeDetails(ss);
+            employeeDetails emd = new employeeDetails(ss.Id);
             emd.ShowDialog();
             await getEmployeesAsync();
         }

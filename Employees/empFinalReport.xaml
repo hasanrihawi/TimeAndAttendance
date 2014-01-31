@@ -23,13 +23,13 @@
                 <Image Name="imgPic" Width="256" Height="263" Stretch="UniformToFill"></Image>
             </GroupBox>
         </StackPanel>
-        <StackPanel DockPanel.Dock="Top">
+        <!--<StackPanel DockPanel.Dock="Top">
             <GroupBox Header="State">
                 <WrapPanel>
                     <Image Width="50" Height="50" Margin="5"></Image>
                 </WrapPanel>
             </GroupBox>
-        </StackPanel>
+        </StackPanel>-->
         <StackPanel DockPanel.Dock="Left">
             <GroupBox Header="Month Days">
                 <StackPanel>
@@ -66,7 +66,7 @@
             </GroupBox>
         </StackPanel>
         <StackPanel DockPanel.Dock="Left">
-            <GroupBox Header="Month Hours" Height="324">
+            <GroupBox Header="Month Hours">
                 <StackPanel>
                     <WrapPanel>
                         <TextBlock Text="Mandatory Hours:" Margin="10"></TextBlock>
@@ -77,21 +77,30 @@
                         <TextBlock Name="txtAttendedHours" Text="198" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
-                        <TextBlock Text="Delays Hours:" Margin="10"></TextBlock>
+                        <TextBlock Text="Total Delays Hours:" Margin="10"></TextBlock>
                         <TextBlock Name="txtDelaySums" Text="02:09" Margin="10"></TextBlock>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <TextBlock Text="Total Cut Hours:" Margin="10"></TextBlock>
+                        <TextBlock Name="txtCutSums" Text="02:09" Margin="10"></TextBlock>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <TextBlock Text="Total Over Time Hours:"  Margin="10"></TextBlock>
+                        <TextBlock Name="txtOvertimeSums"  Margin="10"></TextBlock>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <TextBlock Text="Total Time Balance:" Margin="10"></TextBlock>
+                        <TextBlock Name="txtBalanceTime" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
                         <TextBlock Text="Number of fixed Actions:" Margin="10"></TextBlock>
                         <TextBlock Name="txtFixedActions" Text="1" Margin="10"></TextBlock>
                     </WrapPanel>
-                    <WrapPanel>
-                        <TextBlock  Margin="10"></TextBlock>
-                        <TextBlock  Margin="10"></TextBlock>
-                    </WrapPanel>
-                    <WrapPanel>
-                        <TextBlock  Margin="10"></TextBlock>
-                        <TextBlock  Margin="10"></TextBlock>
-                    </WrapPanel>
+                    <!--<WrapPanel>
+                        <TextBlock Text="Number of Deleted Actions:" Margin="10"></TextBlock>
+                        <TextBlock Name="txtdeletedActions" Text="1" Margin="10"></TextBlock>
+                    </WrapPanel>-->
+
                 </StackPanel>
             </GroupBox>
         </StackPanel>

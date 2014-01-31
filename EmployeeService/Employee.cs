@@ -32,6 +32,8 @@ namespace EmployeeService
         public Employee_Type Employee_Type { get; set; }
         public int Salary { get; set; }
         public bool Is_Admin { get; set; }
+        public Nullable<bool> isDeleted { get; set; }
+        public Nullable<bool> isSync { get; set; }
     
         public virtual ICollection<Attendance_Transaction> Attendance_Transaction { get; set; }
         public virtual ICollection<Monthly_Schedule> Monthly_Schedule { get; set; }
