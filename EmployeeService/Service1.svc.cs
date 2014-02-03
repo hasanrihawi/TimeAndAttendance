@@ -413,7 +413,7 @@ namespace EmployeeService
                     .Where(c => c.Start_Date < lastDayOfYear).Where(c => c.isDeleted ==null ||  c.isDeleted != true).ToList();
                 foreach (var item in list)
                 {
-                    for (DateTime day = item.Start_Date; day < item.End_Date; day.AddDays(1))
+                    for (DateTime day = item.Start_Date; day <= item.End_Date; day = day.AddDays(1))
                     {
                         counter++;
                     }
@@ -484,28 +484,37 @@ namespace EmployeeService
             }
         }
 
-        public int getFixedRowsCount(int empID, int year, int month)
+        public int getFixedRowsCount(int empID, DateTime startDate, DateTime endDate)
         {
             using (var ctx = new Model1Container())
             {
-                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID).Where(c => c.Transaction_Date.Year == year)
-                    .Where(c => c.Transaction_Date.Month == month).Where(c => c.Is_Fixed == true).Where(c => c.isDeleted ==null ||  c.isDeleted != true).Count();
+                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
+                    .Where(c=> c.Transaction_Date >= startDate && c.Transaction_Date<= endDate)
+                    .Where(c => c.Is_Fixed == true).Where(c => c.isDeleted ==null ||  c.isDeleted ==false).Count();
             }
         }
 
+
+        public int getDeletedActionsCount(int empID, DateTime startDate, DateTime endDate)
+        {
+            using (var ctx = new Model1Container())
+            {
+                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
+                    .Where(c => c.Transaction_Date >= startDate && c.Transaction_Date <= endDate)
+                    .Where(c => c.isDeleted == true).Count();
+            }
+        }
 
         public List<IEmployee> getUnSyncEmployees()
         {
             using (var ctx = new Model1Container())
             {
                 List<IEmployee> emps = new List<IEmployee>();
-                foreach (var item in ctx.Employees.ToList())
+                var tmp = ctx.Employees.Where(c => c.isSync == null || c.isSync == false).ToList();
+                foreach (var item in tmp)
                 {
-                    if (item.isSync == null || item.isSync == false)
-                    {
-                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin,item.isDeleted,item.isSync);
-                        emps.Add(emp);
-                    }
+                    IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin, item.isDeleted, item.isSync);
+                    emps.Add(emp);
                 }
                 return emps;
             }
@@ -516,13 +525,11 @@ namespace EmployeeService
             using (var ctx = new Model1Container())
             {
                 List<IAttendance_Transaction> trans = new List<IAttendance_Transaction>();
-                foreach (var item in ctx.Attendance_Transaction.ToList())
+                var tmp = ctx.Attendance_Transaction.Where(c => c.isSync == null || c.isSync == false).ToList();
+                foreach (var item in tmp)
                 {
-                    if (item.isSync == null || item.isSync == false)
-                    {
-                        IAttendance_Transaction emp = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId, item.isDeleted, item.isSync);
-                        trans.Add(emp);
-                    }
+                    IAttendance_Transaction emp = new IAttendance_Transaction(item.Id, item.Transaction_Date, item.Transaction_Type, item.Is_Fixed, item.EmployeeId, item.isDeleted, item.isSync);
+                    trans.Add(emp);
                 }
                 return trans;
             }
@@ -533,13 +540,11 @@ namespace EmployeeService
             using (var ctx = new Model1Container())
             {
                 List<IMonthly_Schedule> sched = new List<IMonthly_Schedule>();
-                foreach (var item in ctx.Monthly_Schedule.ToList())
+                var tmp = ctx.Monthly_Schedule.Where(c => c.isSync == null || c.isSync == false).ToList();
+                foreach (var item in tmp)
                 {
-                    if (item.isSync == null || item.isSync == false)
-                    {
-                        IMonthly_Schedule emp = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time, 0, 0), new TimeSpan(item.Attend_End_Time, 0, 0), item.Schedule_Type, item.EmployeeId, item.isDeleted, item.isSync);
-                        sched.Add(emp);
-                    }
+                    IMonthly_Schedule emp = new IMonthly_Schedule(item.Id, item.Start_Date, item.End_Date, new TimeSpan(item.Attend_Start_Time, 0, 0), new TimeSpan(item.Attend_End_Time, 0, 0), item.Schedule_Type, item.EmployeeId, item.isDeleted, item.isSync);
+                    sched.Add(emp);
                 }
                 return sched;
             }
@@ -550,20 +555,15 @@ namespace EmployeeService
             using (var ctx = new Model1Container())
             {
                 List<IHolidays> holid = new List<IHolidays>();
-                foreach (var item in ctx.Holidays.ToList())
+                var tmp = ctx.Holidays.Where(c => c.isSync == null || c.isSync == false).ToList();
+                foreach (var item in tmp)
                 {
-                    if (item.isSync == null || item.isSync == false)
-                    {
-                        IHolidays emp = new IHolidays(item.id, item.date, item.remarks, item.isDeleted, item.isSync);
-                        holid.Add(emp);
-                    }
+                    IHolidays emp = new IHolidays(item.id, item.date, item.remarks, item.isDeleted, item.isSync);
+                    holid.Add(emp);
                 }
                 return holid;
             }
         }
-
-
-
 
         public void syncEmployees(List<IEmployee> EmployeeToSync)
         {
@@ -616,5 +616,7 @@ namespace EmployeeService
                 ctx.SaveChanges();
             }
         }
+
+
     }
 }

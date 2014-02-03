@@ -41,7 +41,27 @@
                 <DatePicker Name="dpEnd"/>
                 <!--<ComboBox Name="cbMonths" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>-->
             </WrapPanel>
-
+            <WrapPanel VerticalAlignment="Center" Margin="5">
+                <Button Background="White" BorderBrush="White" Click="Button_Click_6" FontSize="14">
+                    <WrapPanel>
+                        <Image Margin="3" Source="/images/previous.png" Width="20" Stretch="Uniform"></Image>
+                        <TextBlock VerticalAlignment="Center">Previous Month</TextBlock>
+                    </WrapPanel>
+                </Button>
+            </WrapPanel>
+            <WrapPanel VerticalAlignment="Center" Margin="5"> 
+                <Button Background="White" BorderBrush="White" Click="Button_Click_7" FontSize="14">
+                    <WrapPanel>
+                        <TextBlock VerticalAlignment="Center">Next Month</TextBlock>
+                        <Image Margin="3" Source="/images/next.png" Width="20" Stretch="Uniform"></Image>
+                    </WrapPanel>
+                </Button>
+            </WrapPanel>
+            <WrapPanel >
+                <Button Name="btnColumns" Background="White" BorderBrush="White" Click="Button_Click_4">
+                    <Image Source="/images/columns.png" Width="30" Stretch="Uniform"></Image>
+                </Button>
+            </WrapPanel>
         </WrapPanel>
         <StackPanel Name="ss1" DockPanel.Dock="Left" Margin="10,0,10,0">
             <GroupBox Padding="10" Height="{Binding ActualHeight, ElementName=ss1}">
@@ -113,9 +133,9 @@
         </StackPanel>
         <StackPanel Name="ss2" DockPanel.Dock="Right" Margin="10,0,10,0">
             <GroupBox Padding="10" Height="{Binding ActualHeight, ElementName=ss2}">
-                <DataGrid Name="ststusDG" AutoGenerateColumns="False" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Visible" ScrollViewer.VerticalScrollBarVisibility="Visible" GridLinesVisibility="None" SelectionMode="Single" MouseDoubleClick="ststusDG_MouseDoubleClick" >
+                <DataGrid Name="ststusDG" AutoGenerateColumns="False" FrozenColumnCount="2"  ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Visible" ScrollViewer.VerticalScrollBarVisibility="Visible" GridLinesVisibility="None" SelectionMode="Single" MouseDoubleClick="ststusDG_MouseDoubleClick" >
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Day" Width="130" Binding="{Binding dayAsString}" IsReadOnly="True" >
+                        <DataGridTextColumn Header="Day" Width="130" Binding="{Binding dayAsString}" IsReadOnly="True">
                             <!--<DataGridTextColumn.ElementStyle>
                                 <Style TargetType="{x:Type TextBlock}">
                                     <Style.Triggers>
@@ -146,7 +166,7 @@
                         <DataGridTextColumn Header="Delay" Width="100" Binding="{Binding Delay, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="Over Time" Width="100" Binding="{Binding overTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="Cut Time" Width="100" Binding="{Binding cutTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Balance Time" Width="100" Binding="{Binding balanceTimeString, TargetNullValue=' --- '}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Balance Time" Width="120" Binding="{Binding balanceTimeString, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="Schedule Attendance" Binding="{Binding mondatory_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="Actual Attendance" Binding="{Binding attendance_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
                         <DataGridTextColumn Header="breaks" Width="100" Binding="{Binding break_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />

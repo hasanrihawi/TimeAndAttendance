@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using Employees.ServiceReference1;
+using Microsoft.Win32;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,8 +19,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using TimeAndAttendanceReports;
-using TimeAndAttendanceReports.ServiceReference1;
 
 namespace Employees
 {
@@ -32,7 +31,7 @@ namespace Employees
         {
             InitializeComponent();
         }
-
+        static bool isFullColumns = true;
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
             this.Close();
@@ -45,14 +44,6 @@ namespace Employees
             var months = System.Globalization.DateTimeFormatInfo.InvariantInfo.MonthNames;
             dpStart.SelectedDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
             dpEnd.SelectedDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year,DateTime.Now.Month));
-            //cbMonths.ItemsSource = months;
-            //cbMonths.SelectedItem = DateTime.Now.ToString("MMMM");
-            //int currentYear = DateTime.Now.Year;
-            //for (int i = currentYear - 5; i <= currentYear; i++)
-            //{
-            //    cbYears.Items.Add(i);
-            //}
-            //cbYears.SelectedItem = currentYear;
             try
             {
                 Service1Client empService = new Service1Client();
@@ -212,28 +203,6 @@ namespace Employees
             return saveFileDialog1.FileName;
         }
 
-        private void cbYears_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if ((IEmployee)emplist.SelectedItem != null)
-            {
-                Mouse.OverrideCursor = Cursors.Wait;
-                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
-                Mouse.OverrideCursor = null;
-            }
-            ststusDG.ItemsSource = ReportManager.report;
-        }
-
-        private void cbMonths_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if ((IEmployee)emplist.SelectedItem != null)
-            {
-                Mouse.OverrideCursor = Cursors.Wait;
-                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
-                Mouse.OverrideCursor = null;
-            }
-            ststusDG.ItemsSource = ReportManager.report;
-        }
-
         private void Button_Click_3(object sender, RoutedEventArgs e)
         {
             IEmployee emp = (IEmployee)emplist.SelectedItem;
@@ -252,6 +221,65 @@ namespace Employees
                 System.IO.File.WriteAllText(fileName, ReportManager.finalReportAsHTML((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value).ToString());
                 System.Diagnostics.Process.Start(fileName);
             }
+        }
+
+        private void Button_Click_4(object sender, RoutedEventArgs e)
+        {
+            if (isFullColumns)
+            {
+                ststusDG.Columns[2].Visibility = Visibility.Hidden;
+                ststusDG.Columns[4].Visibility = Visibility.Hidden;
+                ststusDG.Columns[6].Visibility = Visibility.Hidden;
+                ststusDG.Columns[7].Visibility = Visibility.Hidden;
+                ststusDG.Columns[8].Visibility = Visibility.Hidden;
+                ststusDG.Columns[10].Visibility = Visibility.Hidden;
+                ststusDG.Columns[14].Visibility = Visibility.Hidden;
+                isFullColumns = false;
+                btnColumns.Background = Brushes.Chartreuse;
+            }
+            else
+            {
+                ststusDG.Columns[2].Visibility = Visibility.Visible;
+                ststusDG.Columns[4].Visibility = Visibility.Visible;
+                ststusDG.Columns[6].Visibility = Visibility.Visible;
+                ststusDG.Columns[7].Visibility = Visibility.Visible;
+                ststusDG.Columns[8].Visibility = Visibility.Visible;
+                ststusDG.Columns[10].Visibility = Visibility.Visible;
+                ststusDG.Columns[14].Visibility = Visibility.Visible;
+                isFullColumns = true;
+                btnColumns.Background = Brushes.White;
+            }
+            //
+        }
+
+        private void Button_Click_6(object sender, RoutedEventArgs e)
+        {
+            DateTime date = dpStart.SelectedDate.Value;
+            date= date.AddMonths(-1);
+            dpStart.SelectedDate = new DateTime(date.Year, date.Month, 1);
+            dpEnd.SelectedDate = new DateTime(date.Year, date.Month, DateTime.DaysInMonth(date.Year, date.Month));
+            if ((IEmployee)emplist.SelectedItem != null)
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
+                Mouse.OverrideCursor = null;
+            }
+            ststusDG.ItemsSource = ReportManager.report;
+        }
+
+        private void Button_Click_7(object sender, RoutedEventArgs e)
+        {
+            DateTime date = dpStart.SelectedDate.Value;
+            date=date.AddMonths(1);
+            dpStart.SelectedDate = new DateTime(date.Year, date.Month, 1);
+            dpEnd.SelectedDate = new DateTime(date.Year, date.Month, DateTime.DaysInMonth(date.Year, date.Month));
+            if ((IEmployee)emplist.SelectedItem != null)
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
+                Mouse.OverrideCursor = null;
+            }
+            ststusDG.ItemsSource = ReportManager.report;
         }
     }
 }

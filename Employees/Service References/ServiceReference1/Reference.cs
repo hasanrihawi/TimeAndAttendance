@@ -8,3 +8,1342 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
+namespace Employees.ServiceReference1 {
+    using System.Runtime.Serialization;
+    using System;
+    
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IEmployee", Namespace="http://schemas.datacontract.org/2004/07/EmployeeService")]
+    [System.SerializableAttribute()]
+    public partial class IEmployee : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime Deactivate_DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private Employees.ServiceReference1.Employee_Type Employee_TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] FingurePrintField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string First_NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] ImageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool Is_ActiveField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool Is_AdminField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Last_NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SalaryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime Start_DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> isDeletedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> isSyncField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Deactivate_Date {
+            get {
+                return this.Deactivate_DateField;
+            }
+            set {
+                if ((this.Deactivate_DateField.Equals(value) != true)) {
+                    this.Deactivate_DateField = value;
+                    this.RaisePropertyChanged("Deactivate_Date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public Employees.ServiceReference1.Employee_Type Employee_Type {
+            get {
+                return this.Employee_TypeField;
+            }
+            set {
+                if ((this.Employee_TypeField.Equals(value) != true)) {
+                    this.Employee_TypeField = value;
+                    this.RaisePropertyChanged("Employee_Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] FingurePrint {
+            get {
+                return this.FingurePrintField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FingurePrintField, value) != true)) {
+                    this.FingurePrintField = value;
+                    this.RaisePropertyChanged("FingurePrint");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string First_Name {
+            get {
+                return this.First_NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.First_NameField, value) != true)) {
+                    this.First_NameField = value;
+                    this.RaisePropertyChanged("First_Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] Image {
+            get {
+                return this.ImageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ImageField, value) != true)) {
+                    this.ImageField = value;
+                    this.RaisePropertyChanged("Image");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool Is_Active {
+            get {
+                return this.Is_ActiveField;
+            }
+            set {
+                if ((this.Is_ActiveField.Equals(value) != true)) {
+                    this.Is_ActiveField = value;
+                    this.RaisePropertyChanged("Is_Active");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool Is_Admin {
+            get {
+                return this.Is_AdminField;
+            }
+            set {
+                if ((this.Is_AdminField.Equals(value) != true)) {
+                    this.Is_AdminField = value;
+                    this.RaisePropertyChanged("Is_Admin");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Last_Name {
+            get {
+                return this.Last_NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Last_NameField, value) != true)) {
+                    this.Last_NameField = value;
+                    this.RaisePropertyChanged("Last_Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Salary {
+            get {
+                return this.SalaryField;
+            }
+            set {
+                if ((this.SalaryField.Equals(value) != true)) {
+                    this.SalaryField = value;
+                    this.RaisePropertyChanged("Salary");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Start_Date {
+            get {
+                return this.Start_DateField;
+            }
+            set {
+                if ((this.Start_DateField.Equals(value) != true)) {
+                    this.Start_DateField = value;
+                    this.RaisePropertyChanged("Start_Date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> isDeleted {
+            get {
+                return this.isDeletedField;
+            }
+            set {
+                if ((this.isDeletedField.Equals(value) != true)) {
+                    this.isDeletedField = value;
+                    this.RaisePropertyChanged("isDeleted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> isSync {
+            get {
+                return this.isSyncField;
+            }
+            set {
+                if ((this.isSyncField.Equals(value) != true)) {
+                    this.isSyncField = value;
+                    this.RaisePropertyChanged("isSync");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Employee_Type", Namespace="http://schemas.datacontract.org/2004/07/EmployeeService")]
+    public enum Employee_Type : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Developer = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Technical_Support = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IAttendance_Transaction", Namespace="http://schemas.datacontract.org/2004/07/EmployeeService")]
+    [System.SerializableAttribute()]
+    public partial class IAttendance_Transaction : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int Employee_IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool Is_FixedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime Transaction_DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private Employees.ServiceReference1.Transaction_Type Transaction_TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> isDeletedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> isSyncField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Employee_Id {
+            get {
+                return this.Employee_IdField;
+            }
+            set {
+                if ((this.Employee_IdField.Equals(value) != true)) {
+                    this.Employee_IdField = value;
+                    this.RaisePropertyChanged("Employee_Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool Is_Fixed {
+            get {
+                return this.Is_FixedField;
+            }
+            set {
+                if ((this.Is_FixedField.Equals(value) != true)) {
+                    this.Is_FixedField = value;
+                    this.RaisePropertyChanged("Is_Fixed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Transaction_Date {
+            get {
+                return this.Transaction_DateField;
+            }
+            set {
+                if ((this.Transaction_DateField.Equals(value) != true)) {
+                    this.Transaction_DateField = value;
+                    this.RaisePropertyChanged("Transaction_Date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public Employees.ServiceReference1.Transaction_Type Transaction_Type {
+            get {
+                return this.Transaction_TypeField;
+            }
+            set {
+                if ((this.Transaction_TypeField.Equals(value) != true)) {
+                    this.Transaction_TypeField = value;
+                    this.RaisePropertyChanged("Transaction_Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> isDeleted {
+            get {
+                return this.isDeletedField;
+            }
+            set {
+                if ((this.isDeletedField.Equals(value) != true)) {
+                    this.isDeletedField = value;
+                    this.RaisePropertyChanged("isDeleted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> isSync {
+            get {
+                return this.isSyncField;
+            }
+            set {
+                if ((this.isSyncField.Equals(value) != true)) {
+                    this.isSyncField = value;
+                    this.RaisePropertyChanged("isSync");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Transaction_Type", Namespace="http://schemas.datacontract.org/2004/07/EmployeeService")]
+    public enum Transaction_Type : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Check_In = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Check_Out = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Step_In = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Step_Out = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Extend = 5,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IMonthly_Schedule", Namespace="http://schemas.datacontract.org/2004/07/EmployeeService")]
+    [System.SerializableAttribute()]
+    public partial class IMonthly_Schedule : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.TimeSpan> Attend_End_TimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.TimeSpan> Attend_Start_TimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int Employee_IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime End_DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime Start_DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private Employees.ServiceReference1.Schedule_Type TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> isDeletedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> isSyncField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.TimeSpan> Attend_End_Time {
+            get {
+                return this.Attend_End_TimeField;
+            }
+            set {
+                if ((this.Attend_End_TimeField.Equals(value) != true)) {
+                    this.Attend_End_TimeField = value;
+                    this.RaisePropertyChanged("Attend_End_Time");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.TimeSpan> Attend_Start_Time {
+            get {
+                return this.Attend_Start_TimeField;
+            }
+            set {
+                if ((this.Attend_Start_TimeField.Equals(value) != true)) {
+                    this.Attend_Start_TimeField = value;
+                    this.RaisePropertyChanged("Attend_Start_Time");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Employee_Id {
+            get {
+                return this.Employee_IdField;
+            }
+            set {
+                if ((this.Employee_IdField.Equals(value) != true)) {
+                    this.Employee_IdField = value;
+                    this.RaisePropertyChanged("Employee_Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime End_Date {
+            get {
+                return this.End_DateField;
+            }
+            set {
+                if ((this.End_DateField.Equals(value) != true)) {
+                    this.End_DateField = value;
+                    this.RaisePropertyChanged("End_Date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Start_Date {
+            get {
+                return this.Start_DateField;
+            }
+            set {
+                if ((this.Start_DateField.Equals(value) != true)) {
+                    this.Start_DateField = value;
+                    this.RaisePropertyChanged("Start_Date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public Employees.ServiceReference1.Schedule_Type Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((this.TypeField.Equals(value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> isDeleted {
+            get {
+                return this.isDeletedField;
+            }
+            set {
+                if ((this.isDeletedField.Equals(value) != true)) {
+                    this.isDeletedField = value;
+                    this.RaisePropertyChanged("isDeleted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> isSync {
+            get {
+                return this.isSyncField;
+            }
+            set {
+                if ((this.isSyncField.Equals(value) != true)) {
+                    this.isSyncField = value;
+                    this.RaisePropertyChanged("isSync");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Schedule_Type", Namespace="http://schemas.datacontract.org/2004/07/EmployeeService")]
+    public enum Schedule_Type : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Attendance = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Weekend = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        holiday = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Vacation = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        leave = 5,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IHolidays", Namespace="http://schemas.datacontract.org/2004/07/EmployeeService")]
+    [System.SerializableAttribute()]
+    public partial class IHolidays : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime dateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string descriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> isDeletedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> isSyncField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime date {
+            get {
+                return this.dateField;
+            }
+            set {
+                if ((this.dateField.Equals(value) != true)) {
+                    this.dateField = value;
+                    this.RaisePropertyChanged("date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string description {
+            get {
+                return this.descriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.descriptionField, value) != true)) {
+                    this.descriptionField = value;
+                    this.RaisePropertyChanged("description");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> isDeleted {
+            get {
+                return this.isDeletedField;
+            }
+            set {
+                if ((this.isDeletedField.Equals(value) != true)) {
+                    this.isDeletedField = value;
+                    this.RaisePropertyChanged("isDeleted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> isSync {
+            get {
+                return this.isSyncField;
+            }
+            set {
+                if ((this.isSyncField.Equals(value) != true)) {
+                    this.isSyncField = value;
+                    this.RaisePropertyChanged("isSync");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="ServiceReference1.IService1")]
+    public interface IService1 {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getEmployees", ReplyAction="http://tempuri.org/IService1/getEmployeesResponse")]
+        Employees.ServiceReference1.IEmployee[] getEmployees();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getEmployees", ReplyAction="http://tempuri.org/IService1/getEmployeesResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee[]> getEmployeesAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getUnSyncEmployees", ReplyAction="http://tempuri.org/IService1/getUnSyncEmployeesResponse")]
+        Employees.ServiceReference1.IEmployee[] getUnSyncEmployees();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getUnSyncEmployees", ReplyAction="http://tempuri.org/IService1/getUnSyncEmployeesResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee[]> getUnSyncEmployeesAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getUnSyncAttendance_Trans", ReplyAction="http://tempuri.org/IService1/getUnSyncAttendance_TransResponse")]
+        Employees.ServiceReference1.IAttendance_Transaction[] getUnSyncAttendance_Trans();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getUnSyncAttendance_Trans", ReplyAction="http://tempuri.org/IService1/getUnSyncAttendance_TransResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getUnSyncAttendance_TransAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getUnSyncMonthly_Sched", ReplyAction="http://tempuri.org/IService1/getUnSyncMonthly_SchedResponse")]
+        Employees.ServiceReference1.IMonthly_Schedule[] getUnSyncMonthly_Sched();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getUnSyncMonthly_Sched", ReplyAction="http://tempuri.org/IService1/getUnSyncMonthly_SchedResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getUnSyncMonthly_SchedAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getUnSyncHolidays", ReplyAction="http://tempuri.org/IService1/getUnSyncHolidaysResponse")]
+        Employees.ServiceReference1.IHolidays[] getUnSyncHolidays();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getUnSyncHolidays", ReplyAction="http://tempuri.org/IService1/getUnSyncHolidaysResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IHolidays[]> getUnSyncHolidaysAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/syncEmployees", ReplyAction="http://tempuri.org/IService1/syncEmployeesResponse")]
+        void syncEmployees(Employees.ServiceReference1.IEmployee[] EmployeeToSync);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/syncEmployees", ReplyAction="http://tempuri.org/IService1/syncEmployeesResponse")]
+        System.Threading.Tasks.Task syncEmployeesAsync(Employees.ServiceReference1.IEmployee[] EmployeeToSync);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/syncAttendance_Trans", ReplyAction="http://tempuri.org/IService1/syncAttendance_TransResponse")]
+        void syncAttendance_Trans(Employees.ServiceReference1.IAttendance_Transaction[] Attendance_TransactionToSync);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/syncAttendance_Trans", ReplyAction="http://tempuri.org/IService1/syncAttendance_TransResponse")]
+        System.Threading.Tasks.Task syncAttendance_TransAsync(Employees.ServiceReference1.IAttendance_Transaction[] Attendance_TransactionToSync);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/syncMonthly_Sched", ReplyAction="http://tempuri.org/IService1/syncMonthly_SchedResponse")]
+        void syncMonthly_Sched(Employees.ServiceReference1.IMonthly_Schedule[] Monthly_SchedToSync);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/syncMonthly_Sched", ReplyAction="http://tempuri.org/IService1/syncMonthly_SchedResponse")]
+        System.Threading.Tasks.Task syncMonthly_SchedAsync(Employees.ServiceReference1.IMonthly_Schedule[] Monthly_SchedToSync);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/syncHolidays", ReplyAction="http://tempuri.org/IService1/syncHolidaysResponse")]
+        void syncHolidays(Employees.ServiceReference1.IHolidays[] HolidaysToSync);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/syncHolidays", ReplyAction="http://tempuri.org/IService1/syncHolidaysResponse")]
+        System.Threading.Tasks.Task syncHolidaysAsync(Employees.ServiceReference1.IHolidays[] HolidaysToSync);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAttendance_TransactionByNameDate", ReplyAction="http://tempuri.org/IService1/getAttendance_TransactionByNameDateResponse")]
+        Employees.ServiceReference1.IAttendance_Transaction[] getAttendance_TransactionByNameDate(int empID, System.DateTime date);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAttendance_TransactionByNameDate", ReplyAction="http://tempuri.org/IService1/getAttendance_TransactionByNameDateResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAttendance_TransactionByNameDateAsync(int empID, System.DateTime date);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAttendTransByIDDate", ReplyAction="http://tempuri.org/IService1/getAttendTransByIDDateResponse")]
+        Employees.ServiceReference1.IAttendance_Transaction[] getAttendTransByIDDate(int empID, int year, int month, int day);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAttendTransByIDDate", ReplyAction="http://tempuri.org/IService1/getAttendTransByIDDateResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAttendTransByIDDateAsync(int empID, int year, int month, int day);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getDaySechedByIDDate", ReplyAction="http://tempuri.org/IService1/getDaySechedByIDDateResponse")]
+        Employees.ServiceReference1.IMonthly_Schedule[] getDaySechedByIDDate(int empID, int year, int month, int day);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getDaySechedByIDDate", ReplyAction="http://tempuri.org/IService1/getDaySechedByIDDateResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getDaySechedByIDDateAsync(int empID, int year, int month, int day);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAtt_TransByTwoDays", ReplyAction="http://tempuri.org/IService1/getAtt_TransByTwoDaysResponse")]
+        Employees.ServiceReference1.IAttendance_Transaction[] getAtt_TransByTwoDays(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getAtt_TransByTwoDays", ReplyAction="http://tempuri.org/IService1/getAtt_TransByTwoDaysResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAtt_TransByTwoDaysAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getMonthly_Schedule", ReplyAction="http://tempuri.org/IService1/getMonthly_ScheduleResponse")]
+        Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule(int empID, int year, int month);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getMonthly_Schedule", ReplyAction="http://tempuri.org/IService1/getMonthly_ScheduleResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync(int empID, int year, int month);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/Enroll", ReplyAction="http://tempuri.org/IService1/EnrollResponse")]
+        bool Enroll(byte[] Template, string firstName, string lastName, string email, System.DateTime startDate, bool isActive, System.DateTime deactiveDate, Employees.ServiceReference1.Employee_Type empType, int salary, bool isAmin, byte[] image);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/Enroll", ReplyAction="http://tempuri.org/IService1/EnrollResponse")]
+        System.Threading.Tasks.Task<bool> EnrollAsync(byte[] Template, string firstName, string lastName, string email, System.DateTime startDate, bool isActive, System.DateTime deactiveDate, Employees.ServiceReference1.Employee_Type empType, int salary, bool isAmin, byte[] image);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getEmployee", ReplyAction="http://tempuri.org/IService1/getEmployeeResponse")]
+        Employees.ServiceReference1.IEmployee getEmployee(int id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getEmployee", ReplyAction="http://tempuri.org/IService1/getEmployeeResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee> getEmployeeAsync(int id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getDeveloperEmployees", ReplyAction="http://tempuri.org/IService1/getDeveloperEmployeesResponse")]
+        Employees.ServiceReference1.IEmployee[] getDeveloperEmployees();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getDeveloperEmployees", ReplyAction="http://tempuri.org/IService1/getDeveloperEmployeesResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee[]> getDeveloperEmployeesAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getTechnical_SupportEmployees", ReplyAction="http://tempuri.org/IService1/getTechnical_SupportEmployeesResponse")]
+        Employees.ServiceReference1.IEmployee[] getTechnical_SupportEmployees();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getTechnical_SupportEmployees", ReplyAction="http://tempuri.org/IService1/getTechnical_SupportEmployeesResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee[]> getTechnical_SupportEmployeesAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getCheckedIN", ReplyAction="http://tempuri.org/IService1/getCheckedINResponse")]
+        int getCheckedIN(int CurrEmployeeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getCheckedIN", ReplyAction="http://tempuri.org/IService1/getCheckedINResponse")]
+        System.Threading.Tasks.Task<int> getCheckedINAsync(int CurrEmployeeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getCheckedOUT", ReplyAction="http://tempuri.org/IService1/getCheckedOUTResponse")]
+        int getCheckedOUT(int CurrEmployeeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getCheckedOUT", ReplyAction="http://tempuri.org/IService1/getCheckedOUTResponse")]
+        System.Threading.Tasks.Task<int> getCheckedOUTAsync(int CurrEmployeeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getStepedINCount", ReplyAction="http://tempuri.org/IService1/getStepedINCountResponse")]
+        int getStepedINCount(int CurrEmployeeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getStepedINCount", ReplyAction="http://tempuri.org/IService1/getStepedINCountResponse")]
+        System.Threading.Tasks.Task<int> getStepedINCountAsync(int CurrEmployeeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getStepedOUTCount", ReplyAction="http://tempuri.org/IService1/getStepedOUTCountResponse")]
+        int getStepedOUTCount(int CurrEmployeeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getStepedOUTCount", ReplyAction="http://tempuri.org/IService1/getStepedOUTCountResponse")]
+        System.Threading.Tasks.Task<int> getStepedOUTCountAsync(int CurrEmployeeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getExtendOrNot", ReplyAction="http://tempuri.org/IService1/getExtendOrNotResponse")]
+        bool getExtendOrNot(int empID, System.DateTime currenteDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getExtendOrNot", ReplyAction="http://tempuri.org/IService1/getExtendOrNotResponse")]
+        System.Threading.Tasks.Task<bool> getExtendOrNotAsync(int empID, System.DateTime currenteDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/checkIn", ReplyAction="http://tempuri.org/IService1/checkInResponse")]
+        void checkIn(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/checkIn", ReplyAction="http://tempuri.org/IService1/checkInResponse")]
+        System.Threading.Tasks.Task checkInAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/checkOut", ReplyAction="http://tempuri.org/IService1/checkOutResponse")]
+        void checkOut(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/checkOut", ReplyAction="http://tempuri.org/IService1/checkOutResponse")]
+        System.Threading.Tasks.Task checkOutAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/stepIn", ReplyAction="http://tempuri.org/IService1/stepInResponse")]
+        void stepIn(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/stepIn", ReplyAction="http://tempuri.org/IService1/stepInResponse")]
+        System.Threading.Tasks.Task stepInAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/stepOut", ReplyAction="http://tempuri.org/IService1/stepOutResponse")]
+        void stepOut(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/stepOut", ReplyAction="http://tempuri.org/IService1/stepOutResponse")]
+        System.Threading.Tasks.Task stepOutAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/newAttend", ReplyAction="http://tempuri.org/IService1/newAttendResponse")]
+        void newAttend(int empID, System.DateTime startDate, System.DateTime endDate, int startHour, int endHour, Employees.ServiceReference1.Schedule_Type type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/newAttend", ReplyAction="http://tempuri.org/IService1/newAttendResponse")]
+        System.Threading.Tasks.Task newAttendAsync(int empID, System.DateTime startDate, System.DateTime endDate, int startHour, int endHour, Employees.ServiceReference1.Schedule_Type type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/doSpecifiedAction", ReplyAction="http://tempuri.org/IService1/doSpecifiedActionResponse")]
+        void doSpecifiedAction(int empID, System.DateTime date, Employees.ServiceReference1.Transaction_Type type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/doSpecifiedAction", ReplyAction="http://tempuri.org/IService1/doSpecifiedActionResponse")]
+        System.Threading.Tasks.Task doSpecifiedActionAsync(int empID, System.DateTime date, Employees.ServiceReference1.Transaction_Type type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLastAction", ReplyAction="http://tempuri.org/IService1/getLastActionResponse")]
+        Employees.ServiceReference1.IAttendance_Transaction getLastAction(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLastAction", ReplyAction="http://tempuri.org/IService1/getLastActionResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction> getLastActionAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/updateEmployeeInformation", ReplyAction="http://tempuri.org/IService1/updateEmployeeInformationResponse")]
+        void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/updateEmployeeInformation", ReplyAction="http://tempuri.org/IService1/updateEmployeeInformationResponse")]
+        System.Threading.Tasks.Task updateEmployeeInformationAsync(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteLastAction", ReplyAction="http://tempuri.org/IService1/deleteLastActionResponse")]
+        void deleteLastAction(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteLastAction", ReplyAction="http://tempuri.org/IService1/deleteLastActionResponse")]
+        System.Threading.Tasks.Task deleteLastActionAsync(int empID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedAction", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedActionResponse")]
+        void deleteSpecifiedAction(int actionID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedAction", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedActionResponse")]
+        System.Threading.Tasks.Task deleteSpecifiedActionAsync(int actionID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedSchedule", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedScheduleResponse")]
+        void deleteSpecifiedSchedule(int scheduleID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteSpecifiedSchedule", ReplyAction="http://tempuri.org/IService1/deleteSpecifiedScheduleResponse")]
+        System.Threading.Tasks.Task deleteSpecifiedScheduleAsync(int scheduleID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getVacationsThisYear", ReplyAction="http://tempuri.org/IService1/getVacationsThisYearResponse")]
+        int getVacationsThisYear(int empID, int year);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getVacationsThisYear", ReplyAction="http://tempuri.org/IService1/getVacationsThisYearResponse")]
+        System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID, int year);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisYear", ReplyAction="http://tempuri.org/IService1/getLeavesThisYearResponse")]
+        System.Nullable<System.TimeSpan> getLeavesThisYear(int empID, int year);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getLeavesThisYear", ReplyAction="http://tempuri.org/IService1/getLeavesThisYearResponse")]
+        System.Threading.Tasks.Task<System.Nullable<System.TimeSpan>> getLeavesThisYearAsync(int empID, int year);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getHolidays", ReplyAction="http://tempuri.org/IService1/getHolidaysResponse")]
+        Employees.ServiceReference1.IHolidays[] getHolidays();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getHolidays", ReplyAction="http://tempuri.org/IService1/getHolidaysResponse")]
+        System.Threading.Tasks.Task<Employees.ServiceReference1.IHolidays[]> getHolidaysAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteHoliday", ReplyAction="http://tempuri.org/IService1/deleteHolidayResponse")]
+        void deleteHoliday(int holdayID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/deleteHoliday", ReplyAction="http://tempuri.org/IService1/deleteHolidayResponse")]
+        System.Threading.Tasks.Task deleteHolidayAsync(int holdayID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/addHoliday", ReplyAction="http://tempuri.org/IService1/addHolidayResponse")]
+        void addHoliday(System.DateTime date, string description);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/addHoliday", ReplyAction="http://tempuri.org/IService1/addHolidayResponse")]
+        System.Threading.Tasks.Task addHolidayAsync(System.DateTime date, string description);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/isDayHoliday", ReplyAction="http://tempuri.org/IService1/isDayHolidayResponse")]
+        bool isDayHoliday(int month, int day);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/isDayHoliday", ReplyAction="http://tempuri.org/IService1/isDayHolidayResponse")]
+        System.Threading.Tasks.Task<bool> isDayHolidayAsync(int month, int day);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getFixedRowsCount", ReplyAction="http://tempuri.org/IService1/getFixedRowsCountResponse")]
+        int getFixedRowsCount(int empID, int year, int month);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IService1/getFixedRowsCount", ReplyAction="http://tempuri.org/IService1/getFixedRowsCountResponse")]
+        System.Threading.Tasks.Task<int> getFixedRowsCountAsync(int empID, int year, int month);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IService1Channel : Employees.ServiceReference1.IService1, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class Service1Client : System.ServiceModel.ClientBase<Employees.ServiceReference1.IService1>, Employees.ServiceReference1.IService1 {
+        
+        public Service1Client() {
+        }
+        
+        public Service1Client(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public Service1Client(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public Service1Client(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public Service1Client(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public Employees.ServiceReference1.IEmployee[] getEmployees() {
+            return base.Channel.getEmployees();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee[]> getEmployeesAsync() {
+            return base.Channel.getEmployeesAsync();
+        }
+        
+        public Employees.ServiceReference1.IEmployee[] getUnSyncEmployees() {
+            return base.Channel.getUnSyncEmployees();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee[]> getUnSyncEmployeesAsync() {
+            return base.Channel.getUnSyncEmployeesAsync();
+        }
+        
+        public Employees.ServiceReference1.IAttendance_Transaction[] getUnSyncAttendance_Trans() {
+            return base.Channel.getUnSyncAttendance_Trans();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getUnSyncAttendance_TransAsync() {
+            return base.Channel.getUnSyncAttendance_TransAsync();
+        }
+        
+        public Employees.ServiceReference1.IMonthly_Schedule[] getUnSyncMonthly_Sched() {
+            return base.Channel.getUnSyncMonthly_Sched();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getUnSyncMonthly_SchedAsync() {
+            return base.Channel.getUnSyncMonthly_SchedAsync();
+        }
+        
+        public Employees.ServiceReference1.IHolidays[] getUnSyncHolidays() {
+            return base.Channel.getUnSyncHolidays();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IHolidays[]> getUnSyncHolidaysAsync() {
+            return base.Channel.getUnSyncHolidaysAsync();
+        }
+        
+        public void syncEmployees(Employees.ServiceReference1.IEmployee[] EmployeeToSync) {
+            base.Channel.syncEmployees(EmployeeToSync);
+        }
+        
+        public System.Threading.Tasks.Task syncEmployeesAsync(Employees.ServiceReference1.IEmployee[] EmployeeToSync) {
+            return base.Channel.syncEmployeesAsync(EmployeeToSync);
+        }
+        
+        public void syncAttendance_Trans(Employees.ServiceReference1.IAttendance_Transaction[] Attendance_TransactionToSync) {
+            base.Channel.syncAttendance_Trans(Attendance_TransactionToSync);
+        }
+        
+        public System.Threading.Tasks.Task syncAttendance_TransAsync(Employees.ServiceReference1.IAttendance_Transaction[] Attendance_TransactionToSync) {
+            return base.Channel.syncAttendance_TransAsync(Attendance_TransactionToSync);
+        }
+        
+        public void syncMonthly_Sched(Employees.ServiceReference1.IMonthly_Schedule[] Monthly_SchedToSync) {
+            base.Channel.syncMonthly_Sched(Monthly_SchedToSync);
+        }
+        
+        public System.Threading.Tasks.Task syncMonthly_SchedAsync(Employees.ServiceReference1.IMonthly_Schedule[] Monthly_SchedToSync) {
+            return base.Channel.syncMonthly_SchedAsync(Monthly_SchedToSync);
+        }
+        
+        public void syncHolidays(Employees.ServiceReference1.IHolidays[] HolidaysToSync) {
+            base.Channel.syncHolidays(HolidaysToSync);
+        }
+        
+        public System.Threading.Tasks.Task syncHolidaysAsync(Employees.ServiceReference1.IHolidays[] HolidaysToSync) {
+            return base.Channel.syncHolidaysAsync(HolidaysToSync);
+        }
+        
+        public Employees.ServiceReference1.IAttendance_Transaction[] getAttendance_TransactionByNameDate(int empID, System.DateTime date) {
+            return base.Channel.getAttendance_TransactionByNameDate(empID, date);
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAttendance_TransactionByNameDateAsync(int empID, System.DateTime date) {
+            return base.Channel.getAttendance_TransactionByNameDateAsync(empID, date);
+        }
+        
+        public Employees.ServiceReference1.IAttendance_Transaction[] getAttendTransByIDDate(int empID, int year, int month, int day) {
+            return base.Channel.getAttendTransByIDDate(empID, year, month, day);
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAttendTransByIDDateAsync(int empID, int year, int month, int day) {
+            return base.Channel.getAttendTransByIDDateAsync(empID, year, month, day);
+        }
+        
+        public Employees.ServiceReference1.IMonthly_Schedule[] getDaySechedByIDDate(int empID, int year, int month, int day) {
+            return base.Channel.getDaySechedByIDDate(empID, year, month, day);
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getDaySechedByIDDateAsync(int empID, int year, int month, int day) {
+            return base.Channel.getDaySechedByIDDateAsync(empID, year, month, day);
+        }
+        
+        public Employees.ServiceReference1.IAttendance_Transaction[] getAtt_TransByTwoDays(int empID) {
+            return base.Channel.getAtt_TransByTwoDays(empID);
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction[]> getAtt_TransByTwoDaysAsync(int empID) {
+            return base.Channel.getAtt_TransByTwoDaysAsync(empID);
+        }
+        
+        public Employees.ServiceReference1.IMonthly_Schedule[] getMonthly_Schedule(int empID, int year, int month) {
+            return base.Channel.getMonthly_Schedule(empID, year, month);
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IMonthly_Schedule[]> getMonthly_ScheduleAsync(int empID, int year, int month) {
+            return base.Channel.getMonthly_ScheduleAsync(empID, year, month);
+        }
+        
+        public bool Enroll(byte[] Template, string firstName, string lastName, string email, System.DateTime startDate, bool isActive, System.DateTime deactiveDate, Employees.ServiceReference1.Employee_Type empType, int salary, bool isAmin, byte[] image) {
+            return base.Channel.Enroll(Template, firstName, lastName, email, startDate, isActive, deactiveDate, empType, salary, isAmin, image);
+        }
+        
+        public System.Threading.Tasks.Task<bool> EnrollAsync(byte[] Template, string firstName, string lastName, string email, System.DateTime startDate, bool isActive, System.DateTime deactiveDate, Employees.ServiceReference1.Employee_Type empType, int salary, bool isAmin, byte[] image) {
+            return base.Channel.EnrollAsync(Template, firstName, lastName, email, startDate, isActive, deactiveDate, empType, salary, isAmin, image);
+        }
+        
+        public Employees.ServiceReference1.IEmployee getEmployee(int id) {
+            return base.Channel.getEmployee(id);
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee> getEmployeeAsync(int id) {
+            return base.Channel.getEmployeeAsync(id);
+        }
+        
+        public Employees.ServiceReference1.IEmployee[] getDeveloperEmployees() {
+            return base.Channel.getDeveloperEmployees();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee[]> getDeveloperEmployeesAsync() {
+            return base.Channel.getDeveloperEmployeesAsync();
+        }
+        
+        public Employees.ServiceReference1.IEmployee[] getTechnical_SupportEmployees() {
+            return base.Channel.getTechnical_SupportEmployees();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IEmployee[]> getTechnical_SupportEmployeesAsync() {
+            return base.Channel.getTechnical_SupportEmployeesAsync();
+        }
+        
+        public int getCheckedIN(int CurrEmployeeId) {
+            return base.Channel.getCheckedIN(CurrEmployeeId);
+        }
+        
+        public System.Threading.Tasks.Task<int> getCheckedINAsync(int CurrEmployeeId) {
+            return base.Channel.getCheckedINAsync(CurrEmployeeId);
+        }
+        
+        public int getCheckedOUT(int CurrEmployeeId) {
+            return base.Channel.getCheckedOUT(CurrEmployeeId);
+        }
+        
+        public System.Threading.Tasks.Task<int> getCheckedOUTAsync(int CurrEmployeeId) {
+            return base.Channel.getCheckedOUTAsync(CurrEmployeeId);
+        }
+        
+        public int getStepedINCount(int CurrEmployeeId) {
+            return base.Channel.getStepedINCount(CurrEmployeeId);
+        }
+        
+        public System.Threading.Tasks.Task<int> getStepedINCountAsync(int CurrEmployeeId) {
+            return base.Channel.getStepedINCountAsync(CurrEmployeeId);
+        }
+        
+        public int getStepedOUTCount(int CurrEmployeeId) {
+            return base.Channel.getStepedOUTCount(CurrEmployeeId);
+        }
+        
+        public System.Threading.Tasks.Task<int> getStepedOUTCountAsync(int CurrEmployeeId) {
+            return base.Channel.getStepedOUTCountAsync(CurrEmployeeId);
+        }
+        
+        public bool getExtendOrNot(int empID, System.DateTime currenteDate) {
+            return base.Channel.getExtendOrNot(empID, currenteDate);
+        }
+        
+        public System.Threading.Tasks.Task<bool> getExtendOrNotAsync(int empID, System.DateTime currenteDate) {
+            return base.Channel.getExtendOrNotAsync(empID, currenteDate);
+        }
+        
+        public void checkIn(int empID) {
+            base.Channel.checkIn(empID);
+        }
+        
+        public System.Threading.Tasks.Task checkInAsync(int empID) {
+            return base.Channel.checkInAsync(empID);
+        }
+        
+        public void checkOut(int empID) {
+            base.Channel.checkOut(empID);
+        }
+        
+        public System.Threading.Tasks.Task checkOutAsync(int empID) {
+            return base.Channel.checkOutAsync(empID);
+        }
+        
+        public void stepIn(int empID) {
+            base.Channel.stepIn(empID);
+        }
+        
+        public System.Threading.Tasks.Task stepInAsync(int empID) {
+            return base.Channel.stepInAsync(empID);
+        }
+        
+        public void stepOut(int empID) {
+            base.Channel.stepOut(empID);
+        }
+        
+        public System.Threading.Tasks.Task stepOutAsync(int empID) {
+            return base.Channel.stepOutAsync(empID);
+        }
+        
+        public void newAttend(int empID, System.DateTime startDate, System.DateTime endDate, int startHour, int endHour, Employees.ServiceReference1.Schedule_Type type) {
+            base.Channel.newAttend(empID, startDate, endDate, startHour, endHour, type);
+        }
+        
+        public System.Threading.Tasks.Task newAttendAsync(int empID, System.DateTime startDate, System.DateTime endDate, int startHour, int endHour, Employees.ServiceReference1.Schedule_Type type) {
+            return base.Channel.newAttendAsync(empID, startDate, endDate, startHour, endHour, type);
+        }
+        
+        public void doSpecifiedAction(int empID, System.DateTime date, Employees.ServiceReference1.Transaction_Type type) {
+            base.Channel.doSpecifiedAction(empID, date, type);
+        }
+        
+        public System.Threading.Tasks.Task doSpecifiedActionAsync(int empID, System.DateTime date, Employees.ServiceReference1.Transaction_Type type) {
+            return base.Channel.doSpecifiedActionAsync(empID, date, type);
+        }
+        
+        public Employees.ServiceReference1.IAttendance_Transaction getLastAction(int empID) {
+            return base.Channel.getLastAction(empID);
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IAttendance_Transaction> getLastActionAsync(int empID) {
+            return base.Channel.getLastActionAsync(empID);
+        }
+        
+        public void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin) {
+            base.Channel.updateEmployeeInformation(empID, First_Name, Last_Name, Email, Start_Date, Is_Active, Deactivate_Date, Image, Employee_Type, Salary, Is_Admin);
+        }
+        
+        public System.Threading.Tasks.Task updateEmployeeInformationAsync(int empID, string First_Name, string Last_Name, string Email, System.DateTime Start_Date, bool Is_Active, System.DateTime Deactivate_Date, byte[] Image, Employees.ServiceReference1.Employee_Type Employee_Type, int Salary, bool Is_Admin) {
+            return base.Channel.updateEmployeeInformationAsync(empID, First_Name, Last_Name, Email, Start_Date, Is_Active, Deactivate_Date, Image, Employee_Type, Salary, Is_Admin);
+        }
+        
+        public void deleteLastAction(int empID) {
+            base.Channel.deleteLastAction(empID);
+        }
+        
+        public System.Threading.Tasks.Task deleteLastActionAsync(int empID) {
+            return base.Channel.deleteLastActionAsync(empID);
+        }
+        
+        public void deleteSpecifiedAction(int actionID) {
+            base.Channel.deleteSpecifiedAction(actionID);
+        }
+        
+        public System.Threading.Tasks.Task deleteSpecifiedActionAsync(int actionID) {
+            return base.Channel.deleteSpecifiedActionAsync(actionID);
+        }
+        
+        public void deleteSpecifiedSchedule(int scheduleID) {
+            base.Channel.deleteSpecifiedSchedule(scheduleID);
+        }
+        
+        public System.Threading.Tasks.Task deleteSpecifiedScheduleAsync(int scheduleID) {
+            return base.Channel.deleteSpecifiedScheduleAsync(scheduleID);
+        }
+        
+        public int getVacationsThisYear(int empID, int year) {
+            return base.Channel.getVacationsThisYear(empID, year);
+        }
+        
+        public System.Threading.Tasks.Task<int> getVacationsThisYearAsync(int empID, int year) {
+            return base.Channel.getVacationsThisYearAsync(empID, year);
+        }
+        
+        public System.Nullable<System.TimeSpan> getLeavesThisYear(int empID, int year) {
+            return base.Channel.getLeavesThisYear(empID, year);
+        }
+        
+        public System.Threading.Tasks.Task<System.Nullable<System.TimeSpan>> getLeavesThisYearAsync(int empID, int year) {
+            return base.Channel.getLeavesThisYearAsync(empID, year);
+        }
+        
+        public Employees.ServiceReference1.IHolidays[] getHolidays() {
+            return base.Channel.getHolidays();
+        }
+        
+        public System.Threading.Tasks.Task<Employees.ServiceReference1.IHolidays[]> getHolidaysAsync() {
+            return base.Channel.getHolidaysAsync();
+        }
+        
+        public void deleteHoliday(int holdayID) {
+            base.Channel.deleteHoliday(holdayID);
+        }
+        
+        public System.Threading.Tasks.Task deleteHolidayAsync(int holdayID) {
+            return base.Channel.deleteHolidayAsync(holdayID);
+        }
+        
+        public void addHoliday(System.DateTime date, string description) {
+            base.Channel.addHoliday(date, description);
+        }
+        
+        public System.Threading.Tasks.Task addHolidayAsync(System.DateTime date, string description) {
+            return base.Channel.addHolidayAsync(date, description);
+        }
+        
+        public bool isDayHoliday(int month, int day) {
+            return base.Channel.isDayHoliday(month, day);
+        }
+        
+        public System.Threading.Tasks.Task<bool> isDayHolidayAsync(int month, int day) {
+            return base.Channel.isDayHolidayAsync(month, day);
+        }
+        
+        public int getFixedRowsCount(int empID, int year, int month) {
+            return base.Channel.getFixedRowsCount(empID, year, month);
+        }
+        
+        public System.Threading.Tasks.Task<int> getFixedRowsCountAsync(int empID, int year, int month) {
+            return base.Channel.getFixedRowsCountAsync(empID, year, month);
+        }
+    }
+}

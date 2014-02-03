@@ -56,7 +56,7 @@ namespace TimeAndAttendanceReports
                         if (checkedIn != null)
                         {
                             reportItem.actual_attend = checkedIn.Transaction_Date;
-                            #region get all trans after first check in and sort them and if today transactions not completed, trying to complete it from next days actions
+                            #region if today transactions not completed, trying to complete it from next days actions
                             if (trans.LastOrDefault().Transaction_Type != Transaction_Type.Check_Out)
                             {
                                 DateTime nextDate = date.AddDays(1);
@@ -106,7 +106,7 @@ namespace TimeAndAttendanceReports
                             }
                             empService.Close();
                             #endregion
-                            #region handle all today actions
+                            #region get all trans after first check in and sort them and handle all today actions
                             List<IAttendance_Transaction> nowtrans = trans.Where(s => s.Transaction_Date > checkedIn.Transaction_Date).ToList();
                             nowtrans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                             foreach (var item in nowtrans)
@@ -262,15 +262,15 @@ namespace TimeAndAttendanceReports
                         else if (attendance != null)
                         {
                             todayType = attendance;
-                            reportItem.start_time = DateTime.Today.Add(attendance.Attend_Start_Time.Value);
+                            reportItem.start_time = date.Add(attendance.Attend_Start_Time.Value);
                             //reportItem.end_time = DateTime.Today.Add(attendance.Attend_End_Time.Value);
                             if (attendance.Attend_Start_Time.Value.Hours >= 12 && attendance.Attend_End_Time.Value.Hours <= 12)
                             {
-                                reportItem.end_time = DateTime.Today.AddDays(1).Add(attendance.Attend_End_Time.Value);
+                                reportItem.end_time = date.AddDays(1).Add(attendance.Attend_End_Time.Value);
                             }
                             else
                             {
-                                reportItem.end_time = DateTime.Today.Add(attendance.Attend_End_Time.Value);
+                                reportItem.end_time = date.Add(attendance.Attend_End_Time.Value);
                             }
                             if (reportItem.end_time - reportItem.start_time > new TimeSpan(6, 0, 0))
                             {
@@ -425,9 +425,9 @@ namespace TimeAndAttendanceReports
                     {
                         FinalReport.weekendDays += 1;
                     }
-                    FinalReport.leavesHours = empService.getLeavesThisYear(selected.Id, DateTime.Now.Year);
+                    FinalReport.leavesHours = empService.getLeavesThisYear(selected.Id, startDate.Year);
                 }
-                FinalReport.numberOfFiexedRows = empService.getFixedRowsCount(selected.Id, DateTime.Now.Year, DateTime.Now.Month);
+                FinalReport.numberOfFiexedRows = empService.getFixedRowsCount(selected.Id, startDate.Year, startDate.Month);
                 empService.Close();
             }
             catch (Exception)
@@ -617,7 +617,7 @@ namespace TimeAndAttendanceReports
                 strB.AppendLine("<table width='800' border= '0' align= 'center' cellpadding= '5' cellspacing= '0' style= 'border-collapse:collapse;table-layout: fixed;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
                 strB.AppendLine("<tbody>");
                 strB.AppendLine("<tr>");
-                strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + string.Format("{0} {1}", selected.First_Name, selected.Last_Name) + " Report For " + string.Format("{0} {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year) + "</td>");
+                strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + string.Format("{0} {1}", selected.First_Name, selected.Last_Name) + " Report For " + string.Format("{0} {1}", startDate.ToString("MMMM"), startDate.Year) + "</td>");
                 strB.AppendLine("</tr>");
 
                 strB.AppendLine("<tr>");
@@ -689,6 +689,7 @@ namespace TimeAndAttendanceReports
                 strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + FinalReport.numberOfFiexedRows + "</td>");
                 strB.AppendLine("</tr>");
                 #endregion
+
                 #region year
                 strB.AppendLine("<tr>");
                 strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + "This Year" + "</td>");

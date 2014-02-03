@@ -94,7 +94,9 @@ namespace EmployeeService
         [OperationContract]
         bool isDayHoliday(int month, int day);
         [OperationContract]
-        int getFixedRowsCount(int empID,int year, int month);
+        int getFixedRowsCount(int empID,DateTime startDate, DateTime endDate);
+        [OperationContract]
+        int getDeletedActionsCount(int empID, DateTime startDate, DateTime endDate);
     }
 
     [DataContract]

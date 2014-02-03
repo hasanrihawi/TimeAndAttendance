@@ -21,6 +21,8 @@
       <xs:element minOccurs="0" name="Last_Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Salary" type="xs:int" />
       <xs:element minOccurs="0" name="Start_Date" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="isDeleted" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="isSync" nillable="true" type="xs:boolean" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="IEmployee" nillable="true" type="tns:IEmployee" />
@@ -56,6 +58,8 @@
       <xs:element minOccurs="0" name="Is_Fixed" type="xs:boolean" />
       <xs:element minOccurs="0" name="Transaction_Date" type="xs:dateTime" />
       <xs:element minOccurs="0" name="Transaction_Type" type="tns:Transaction_Type" />
+      <xs:element minOccurs="0" name="isDeleted" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="isSync" nillable="true" type="xs:boolean" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="IAttendance_Transaction" nillable="true" type="tns:IAttendance_Transaction" />
@@ -114,6 +118,8 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="Start_Date" type="xs:dateTime" />
       <xs:element minOccurs="0" name="Type" type="tns:Schedule_Type" />
+      <xs:element minOccurs="0" name="isDeleted" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="isSync" nillable="true" type="xs:boolean" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="IMonthly_Schedule" nillable="true" type="tns:IMonthly_Schedule" />
@@ -168,6 +174,8 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="date" type="xs:dateTime" />
       <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="isDeleted" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="isSync" nillable="true" type="xs:boolean" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="IHolidays" nillable="true" type="tns:IHolidays" />

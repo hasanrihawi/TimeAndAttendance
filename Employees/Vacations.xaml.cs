@@ -12,7 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.IO;
-using TimeAndAttendanceReports.ServiceReference1;
+using Employees.ServiceReference1;
 
 namespace Employees
 {
@@ -246,8 +246,12 @@ namespace Employees
             try
             {
                 Service1Client empService = new Service1Client();
-                txtVacations.Text = empService.getVacationsThisYear(employee.Id,DateTime.Now.Year).ToString() + " Days";
-                txtLeaves.Text = empService.getLeavesThisYear(employee.Id, DateTime.Now.Year).Value.TotalHours.ToString() + " Hours";
+                int days = empService.getVacationsThisYear(employee.Id,DateTime.Now.Year);
+                int hours = (int)empService.getLeavesThisYear(employee.Id, DateTime.Now.Year).Value.TotalHours;
+                int addToDays = hours / 9;
+                hours -= addToDays * 9;
+                txtVacations.Text = days + " Days";
+                txtLeaves.Text = addToDays + " Days and " + hours + " Hours";
                 empService.Close();
             }
             catch (Exception)

@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using Employees.ServiceReference1;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,7 +14,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using TimeAndAttendanceReports.ServiceReference1;
 
 namespace Employees
 {

@@ -21,7 +21,7 @@
                                 <TextBlock Name="txtVacations" Text="5" Margin="5"></TextBlock>
                             </WrapPanel>
                             <WrapPanel>
-                                <TextBlock Text="Leaves hours taked this Year:" Margin="5"></TextBlock>
+                                <TextBlock Text="Leaves taked this Year:" Margin="5"></TextBlock>
                                 <TextBlock Name="txtLeaves" Text="6" Margin="5"></TextBlock>
                             </WrapPanel>
                         </StackPanel>
@@ -112,7 +112,7 @@
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom">
             <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
-                <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" BorderBrush="White" Click="btnaddAttend_Click" >
+                <Button Name="btnaddAttend" Margin="10" Padding="5" Background="White" BorderBrush="White" Click="btnaddAttend_Click" >
                     <WrapPanel Margin="5">
                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Save Changes</TextBlock>
                         <Image Source="/images/apply-md.png" Width="30"></Image>

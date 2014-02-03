@@ -34,7 +34,7 @@
             <GroupBox Header="Month Days">
                 <StackPanel>
                     <WrapPanel>
-                        <TextBlock Text="Work Days:" Margin="10"></TextBlock>
+                        <TextBlock Text="Mandatory Days:" Margin="10"></TextBlock>
                         <TextBlock Name="txtWorkDays" Text="25" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>

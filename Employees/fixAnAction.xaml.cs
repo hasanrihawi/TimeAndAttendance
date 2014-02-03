@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Employees.ServiceReference1;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,7 +12,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using TimeAndAttendanceReports.ServiceReference1;
 
 namespace Employees
 {
@@ -38,13 +38,12 @@ namespace Employees
             {
                 hour = 0;
             }
-            DateTime day = DateTime.Now;
-            DateTime newDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, day.Day, hour, min, 0);
+            DateTime newDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, hour, min, 0);
             if (cbDay.SelectedItem != null)
             {
                 if (cbDay.SelectedIndex == 1)
                 {
-                    day = day.AddDays(-1);
+                    newDate = newDate.AddDays(-1);
                 }
                 #region do specifed action
 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Employees.ServiceReference1;
+using System;
 using System.Collections.Generic;
 using System.Drawing.Imaging;
 using System.IO;
@@ -6,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
-using TimeAndAttendanceReports.ServiceReference1;
+
 //using System.Windows.Media.Imaging;
 
 namespace Employees
