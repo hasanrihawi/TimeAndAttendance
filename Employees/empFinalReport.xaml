@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Employees.empFinalReport"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="empFinalReport" Height="545" Width="910" FontSize="18" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen">
+        Title="empFinalReport" Height="569.2" Width="1091" FontSize="18" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen">
     <DockPanel>
         <StackPanel DockPanel.Dock="Bottom">
             <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
@@ -31,14 +31,14 @@
             </GroupBox>
         </StackPanel>-->
         <StackPanel DockPanel.Dock="Left">
-            <GroupBox Header="Month Days">
+            <GroupBox Header="Days Details">
                 <StackPanel>
                     <WrapPanel>
-                        <TextBlock Text="Mandatory Days:" Margin="10"></TextBlock>
+                        <TextBlock Text="Regular Days:" Margin="10"></TextBlock>
                         <TextBlock Name="txtWorkDays" Text="25" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
-                        <TextBlock Text="Attended Days:" Margin="10"></TextBlock>
+                        <TextBlock Text="Work Days:" Margin="10"></TextBlock>
                         <TextBlock Name="txtAttendedDays" Text="23" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
@@ -52,7 +52,7 @@
 
                 </StackPanel>
             </GroupBox>
-            <GroupBox Header="ThisYear">
+            <GroupBox Header="This Year">
                 <StackPanel>
                     <WrapPanel>
                         <TextBlock Text="Vacation Days:" Margin="10"></TextBlock>
@@ -66,41 +66,44 @@
             </GroupBox>
         </StackPanel>
         <StackPanel DockPanel.Dock="Left">
-            <GroupBox Header="Month Hours">
+            <GroupBox Header="Hours Details">
                 <StackPanel>
                     <WrapPanel>
-                        <TextBlock Text="Mandatory Hours:" Margin="10"></TextBlock>
+                        <TextBlock Text="Regular Hours:" Margin="10"></TextBlock>
                         <TextBlock Name="txtMandatoryHours" Text="200" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
-                        <TextBlock Text="Attended Hours:" Margin="10"></TextBlock>
+                        <TextBlock Text="Work Hours:" Margin="10"></TextBlock>
                         <TextBlock Name="txtAttendedHours" Text="198" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
-                        <TextBlock Text="Total Delays Hours:" Margin="10"></TextBlock>
+                        <TextBlock Text="Late Hours:" Margin="10"></TextBlock>
                         <TextBlock Name="txtDelaySums" Text="02:09" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
-                        <TextBlock Text="Total Cut Hours:" Margin="10"></TextBlock>
+                        <TextBlock Text="Early Out:" Margin="10"></TextBlock>
                         <TextBlock Name="txtCutSums" Text="02:09" Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
-                        <TextBlock Text="Total Over Time Hours:"  Margin="10"></TextBlock>
+                        <TextBlock Text="Over Time Hours:"  Margin="10"></TextBlock>
                         <TextBlock Name="txtOvertimeSums"  Margin="10"></TextBlock>
                     </WrapPanel>
                     <WrapPanel>
-                        <TextBlock Text="Total Time Balance:" Margin="10"></TextBlock>
+                        <TextBlock Text="Time Balance:" Margin="10"></TextBlock>
                         <TextBlock Name="txtBalanceTime" Margin="10"></TextBlock>
                     </WrapPanel>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Daily Actions Details">
+                <StackPanel>
                     <WrapPanel>
                         <TextBlock Text="Number of fixed Actions:" Margin="10"></TextBlock>
                         <TextBlock Name="txtFixedActions" Text="1" Margin="10"></TextBlock>
                     </WrapPanel>
-                    <!--<WrapPanel>
+                    <WrapPanel>
                         <TextBlock Text="Number of Deleted Actions:" Margin="10"></TextBlock>
                         <TextBlock Name="txtdeletedActions" Text="1" Margin="10"></TextBlock>
-                    </WrapPanel>-->
-
+                    </WrapPanel>
                 </StackPanel>
             </GroupBox>
         </StackPanel>

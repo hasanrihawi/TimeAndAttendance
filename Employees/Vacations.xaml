@@ -52,6 +52,9 @@
                         </WrapPanel>
                     </StackPanel>
                 </GroupBox>
+                <GroupBox Header="Remarks" Padding="5">
+                    <TextBox Name="txtRemarks"></TextBox>
+                </GroupBox>
             </DockPanel>
             <GroupBox Name="gbTimes" Header="Start and end Time">
                 <StackPanel>

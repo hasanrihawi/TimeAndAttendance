@@ -1,11 +1,62 @@
-﻿<Window x:Class="Employees.empMonthlyReport"
+﻿<Window xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"  x:Class="Employees.empMonthlyReport"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
         xmlns:d="clr-namespace:Employees"
         Title="empMonthlyReport"
-        Height="925.725" Width="2011" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" FontSize="18" WindowState="Maximized" WindowStyle="None" >
+        Height="925.725" Width="2011" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" FontSize="18" WindowState="Maximized" WindowStyle="None" Name="empMonthlyWindow">
     <Window.Resources>
-        <Style TargetType="DataGridRow">
+        <Style x:Key="defulat1Style" TargetType="telerik:GridViewRow">
+            <Setter Property="Background" Value="#DFE2DB" />
+            <!--<Setter Property="Foreground" Value="#3B3738" />-->
+        </Style>
+        <Style x:Key="defulat2Style" TargetType="telerik:GridViewRow">
+            <Setter Property="Background" Value="#F6F7F5" />
+            <!--<Setter Property="Foreground" Value="#005A31" />-->
+        </Style>
+        <Style x:Key="holidayStyle" TargetType="telerik:GridViewRow">
+            <Setter Property="Background" Value="#74AFAD" />
+            <!--<Setter Property="Foreground" Value="#005A31" />-->
+        </Style>
+        <Style x:Key="vacationStyle" TargetType="telerik:GridViewRow">
+            <Setter Property="Background" Value="#F3FAB6" />
+            <!--<Setter Property="Foreground" Value="#005A31" />-->
+        </Style>
+        <Style x:Key="weekendStyle" TargetType="telerik:GridViewRow">
+            <Setter Property="Background" Value="#84978F" />
+            <!--<Setter Property="Foreground" Value="#005A31" />-->
+        </Style>
+        <d:UnitConverter x:Key="converter" />
+        <d:ConditionalStyleSelector x:Key="selector" ConditionConverter="{StaticResource converter}">
+            <d:ConditionalStyleSelector.Rules>
+                <d:ConditionalStyleRule Style="{StaticResource defulat1Style}">
+                    <d:ConditionalStyleRule.Value>
+                        <sys:Int32>1</sys:Int32>
+                    </d:ConditionalStyleRule.Value>
+                </d:ConditionalStyleRule>
+                <d:ConditionalStyleRule Style="{StaticResource defulat2Style}">
+                    <d:ConditionalStyleRule.Value>
+                        <sys:Int32>2</sys:Int32>
+                    </d:ConditionalStyleRule.Value>
+                </d:ConditionalStyleRule>
+                <d:ConditionalStyleRule Style="{StaticResource holidayStyle}">
+                    <d:ConditionalStyleRule.Value>
+                        <sys:Int32>3</sys:Int32>
+                    </d:ConditionalStyleRule.Value>
+                </d:ConditionalStyleRule>
+                <d:ConditionalStyleRule Style="{StaticResource vacationStyle}">
+                    <d:ConditionalStyleRule.Value>
+                        <sys:Int32>4</sys:Int32>
+                    </d:ConditionalStyleRule.Value>
+                </d:ConditionalStyleRule>
+                <d:ConditionalStyleRule Style="{StaticResource weekendStyle}">
+                    <d:ConditionalStyleRule.Value>
+                        <sys:Int32>5</sys:Int32>
+                    </d:ConditionalStyleRule.Value>
+                </d:ConditionalStyleRule>
+            </d:ConditionalStyleSelector.Rules>
+        </d:ConditionalStyleSelector>
+        <!--<Style TargetType="DataGridRow">
             <Style.Triggers>
                 <DataTrigger Binding="{Binding type}" Value="leave">
                     <Setter Property="Background" Value="#9E1F1A" />
@@ -20,162 +71,143 @@
                     <Setter Property="Background" Value="#EDF7DF" />
                 </DataTrigger>
             </Style.Triggers>
-        </Style>
+        </Style>-->
     </Window.Resources>
-    <DockPanel LastChildFill="True">
-        <StackPanel DockPanel.Dock="Top" Margin="0">
-            <d:mainHeader></d:mainHeader>
-        </StackPanel>
-        <WrapPanel DockPanel.Dock="Top" Margin="10,0,10,0">
-            <WrapPanel>
-                <TextBlock Margin="5">Employees type:</TextBlock>
-                <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
-            </WrapPanel>
-            <WrapPanel>
-                <TextBlock Margin="5">Start Date:</TextBlock>
-                <DatePicker Name="dpStart"/>
-                <!--<ComboBox Name="cbYears" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>-->
-            </WrapPanel>
-            <WrapPanel>
-                <TextBlock Margin="5">End Date:</TextBlock>
-                <DatePicker Name="dpEnd"/>
-                <!--<ComboBox Name="cbMonths" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>-->
-            </WrapPanel>
-            <WrapPanel VerticalAlignment="Center" Margin="5">
-                <Button Background="White" BorderBrush="White" Click="Button_Click_6" FontSize="14">
+    <telerik:RadBusyIndicator x:Name="busyIND" IsEnabled="True" IsIndeterminate="True">
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Top" Margin="0">
+                <d:mainHeader></d:mainHeader>
+            </StackPanel>
+            <Grid Name="grid" Margin="10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="275"></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0">
                     <WrapPanel>
-                        <Image Margin="3" Source="/images/previous.png" Width="20" Stretch="Uniform"></Image>
-                        <TextBlock VerticalAlignment="Center">Previous Month</TextBlock>
+                        <Button Name="btnColumns" Background="White" BorderBrush="White" Click="Button_Click_4">
+                            <WrapPanel>
+                                <Image Source="/images/columns.png" Width="30" Stretch="Uniform"></Image>
+                                <TextBlock VerticalAlignment="Center">Choose Columns</TextBlock>
+                            </WrapPanel>
+                        </Button>
                     </WrapPanel>
-                </Button>
-            </WrapPanel>
-            <WrapPanel VerticalAlignment="Center" Margin="5"> 
-                <Button Background="White" BorderBrush="White" Click="Button_Click_7" FontSize="14">
+                    <TextBlock Margin="5">Employees type:</TextBlock>
+                    <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
+                    <TextBlock Margin="5">Start Date:</TextBlock>
+                    <DatePicker Name="dpStart"/>
+                    <!--<ComboBox Name="cbYears" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>-->
+                    <TextBlock Margin="5">End Date:</TextBlock>
+                    <DatePicker Name="dpEnd"/>
+                    <!--<ComboBox Name="cbMonths" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>-->
                     <WrapPanel>
-                        <TextBlock VerticalAlignment="Center">Next Month</TextBlock>
-                        <Image Margin="3" Source="/images/next.png" Width="20" Stretch="Uniform"></Image>
+                        <WrapPanel VerticalAlignment="Center" Margin="5">
+                            <Button Background="White" BorderBrush="White" Click="Button_Click_6" FontSize="14">
+                                <WrapPanel>
+                                    <Image Margin="3" Source="/images/previous.png" Width="20" Stretch="Uniform"></Image>
+                                    <TextBlock VerticalAlignment="Center">Previous Month</TextBlock>
+                                </WrapPanel>
+                            </Button>
+                        </WrapPanel>
+                        <WrapPanel VerticalAlignment="Center" Margin="5">
+                            <Button Background="White" BorderBrush="White" Click="Button_Click_7" FontSize="14">
+                                <WrapPanel>
+                                    <TextBlock VerticalAlignment="Center">Next Month</TextBlock>
+                                    <Image Margin="3" Source="/images/next.png" Width="20" Stretch="Uniform"></Image>
+                                </WrapPanel>
+                            </Button>
+                        </WrapPanel>
                     </WrapPanel>
-                </Button>
-            </WrapPanel>
-            <WrapPanel >
-                <Button Name="btnColumns" Background="White" BorderBrush="White" Click="Button_Click_4">
-                    <Image Source="/images/columns.png" Width="30" Stretch="Uniform"></Image>
-                </Button>
-            </WrapPanel>
-        </WrapPanel>
-        <StackPanel Name="ss1" DockPanel.Dock="Left" Margin="10,0,10,0">
-            <GroupBox Padding="10" Height="{Binding ActualHeight, ElementName=ss1}">
-                <WrapPanel Name="sppp" Width="300">
-                    <ListBox Name="emplist" Margin="5" Padding="5" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" SelectionChanged="emplistS_SelectionChanged">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="15"/>
-                                        <ColumnDefinition Width="60"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="1" Margin="5" BorderBrush="Black" BorderThickness="1">
-                                        <Image Source="{Binding Path=Image}" Stretch="Fill" Width="50" Height="50" />
-                                    </Border>
-                                    <StackPanel Grid.Column="2" Margin="5">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Path=First_Name}" />
-                                            <TextBlock Text="{Binding Path=Last_Name}" Padding="3,0,0,0"/>
-                                        </StackPanel>
+                </StackPanel>
+                <telerik:RadListBox Name="emplist" SelectionChanged="emplistS_SelectionChanged" Grid.Row="1" Margin="0,0,0,10">
+                    <telerik:RadListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="1" Margin="5" BorderBrush="Black" BorderThickness="1">
+                                    <Image Source="{Binding Path=Image}" Stretch="Fill" Width="50" Height="50" />
+                                </Border>
+                                <StackPanel Grid.Column="2" Margin="5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Path=First_Name}" />
+                                        <TextBlock Text="{Binding Path=Last_Name}" Padding="3,0,0,0"/>
                                     </StackPanel>
-                                </Grid>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </telerik:RadListBox.ItemTemplate>
+                </telerik:RadListBox>
+            </Grid>
+
+
+            <StackPanel DockPanel.Dock="Bottom">
+                <WrapPanel HorizontalAlignment="Right">
+                    <Button Click="Button_Click" Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left"  >
+                        <StackPanel Margin="5">
+                            <Image Source="/images/email.png"  Width="40"  Stretch="Uniform"></Image>
+                            <TextBlock HorizontalAlignment="Center">Send to Employee</TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="btnFinalReport" Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left"  Click="btnFinalReport_Click">
+                        <StackPanel Margin="5">
+                            <Image Source="/images/reportCustom.ico" Width="40" Stretch="Uniform"></Image>
+                            <TextBlock HorizontalAlignment="Center">Show Final Report</TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_1">
+                        <StackPanel Margin="5">
+                            <Image Source="/images/SaveFull.png" Width="40" Stretch="Uniform"></Image>
+                            <TextBlock HorizontalAlignment="Center">Save Full Report</TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_3">
+                        <StackPanel Margin="5">
+                            <Image Source="/images/savefile.png" Width="40" Stretch="Uniform"></Image>
+                            <TextBlock HorizontalAlignment="Center">Save Final Report</TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_5" Width="90">
+                        <StackPanel Margin="5">
+                            <Image Source="/images/print-icon.png" Width="40" Stretch="Uniform"></Image>
+                            <TextBlock HorizontalAlignment="Center">Print</TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_2" IsCancel="true" Width="90">
+                        <StackPanel Margin="5">
+                            <Image Source="/images/cancel-md.png" Width="40" Stretch="Uniform"></Image>
+                            <TextBlock HorizontalAlignment="Center">Exit</TextBlock>
+                        </StackPanel>
+                    </Button>
                 </WrapPanel>
-            </GroupBox>
-        </StackPanel>
-        <StackPanel DockPanel.Dock="Bottom">
-            <WrapPanel HorizontalAlignment="Right">
-                <Button Click="Button_Click" Margin="5" Padding="5" Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left"  >
-                    <StackPanel Margin="5">
-                        <Image Source="/images/email.png"  Width="60"  Stretch="Uniform"></Image>
-                        <TextBlock HorizontalAlignment="Center">Send to Employee</TextBlock>
-                    </StackPanel>
-                </Button>
-                <Button Name="btnFinalReport" Margin="5" Padding="5" Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left"  Click="btnFinalReport_Click">
-                    <StackPanel Margin="5">
-                        <Image Source="/images/reportCustom.ico" Width="60" Stretch="Uniform"></Image>
-                        <TextBlock HorizontalAlignment="Center">Show Final Report</TextBlock>
-                    </StackPanel>
-                </Button>
-                <Button Margin="5" Padding="5"  Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_1">
-                    <StackPanel Margin="5">
-                        <Image Source="/images/SaveFull.png" Width="60" Stretch="Uniform"></Image>
-                        <TextBlock HorizontalAlignment="Center">Save Full Report</TextBlock>
-                    </StackPanel>
-                </Button>
-                <Button Margin="5" Padding="5"  Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_3">
-                    <StackPanel Margin="5">
-                        <Image Source="/images/savefile.png" Width="60" Stretch="Uniform"></Image>
-                        <TextBlock HorizontalAlignment="Center">Save Final Report</TextBlock>
-                    </StackPanel>
-                </Button>
-                <Button Margin="5" Padding="5"  Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_5">
-                    <StackPanel Margin="5">
-                        <Image Source="/images/print-icon.png" Width="60" Stretch="Uniform"></Image>
-                        <TextBlock HorizontalAlignment="Center">Print</TextBlock>
-                    </StackPanel>
-                </Button>
-                <Button Margin="5" Padding="5"  Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_2" IsCancel="true">
-                    <StackPanel Margin="5">
-                        <Image Source="/images/cancel-md.png" Width="60" Stretch="Uniform"></Image>
-                        <TextBlock HorizontalAlignment="Center">Exit</TextBlock>
-                    </StackPanel>
-                </Button>
-            </WrapPanel>
-        </StackPanel>
-        <StackPanel Name="ss2" DockPanel.Dock="Right" Margin="10,0,10,0">
-            <GroupBox Padding="10" Height="{Binding ActualHeight, ElementName=ss2}">
-                <DataGrid Name="ststusDG" AutoGenerateColumns="False" FrozenColumnCount="2"  ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Visible" ScrollViewer.VerticalScrollBarVisibility="Visible" GridLinesVisibility="None" SelectionMode="Single" MouseDoubleClick="ststusDG_MouseDoubleClick" >
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Day" Width="130" Binding="{Binding dayAsString}" IsReadOnly="True">
-                            <!--<DataGridTextColumn.ElementStyle>
-                                <Style TargetType="{x:Type TextBlock}">
-                                    <Style.Triggers>
-                                        <Trigger Property="Text" Value="Attendance">
-                                            <Setter Property="Background" Value="#50AB30"/>
-                                        </Trigger>
-                                        <Trigger Property="Text" Value="leave">
-                                            <Setter Property="Background" Value="#9E1F1A"/>
-                                        </Trigger>
-                                        <Trigger Property="Text" Value="Vacation">
-                                            <Setter Property="Background" Value="#D85D00"/>
-                                        </Trigger>
-                                        <Trigger Property="Text" Value="holiday">
-                                            <Setter Property="Background" Value="#D9A200"/>
-                                        </Trigger>
-                                        <Trigger Property="Text" Value="Weekend">
-                                            <Setter Property="Background" Value="#B1CA00"/>
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </DataGridTextColumn.ElementStyle>-->
-                        </DataGridTextColumn>
-                        <DataGridTextColumn Header="Type" Width="120" Binding="{Binding type}" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="Schedule Start" Width="130" Binding="{Binding start_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Actual Start" Width="110" Binding="{Binding actual_attend, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Schedule End" Width="130" Binding="{Binding end_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Actual End" Width="100" Binding="{Binding actual_leave, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Delay" Width="100" Binding="{Binding Delay, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Over Time" Width="100" Binding="{Binding overTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Cut Time" Width="100" Binding="{Binding cutTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Balance Time" Width="120" Binding="{Binding balanceTimeString, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Schedule Attendance" Binding="{Binding mondatory_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Actual Attendance" Binding="{Binding attendance_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="breaks" Width="100" Binding="{Binding break_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Extended" Width="100" Binding="{Binding extended}" />
-                        <DataGridTextColumn Header="Partial leave" Width="120" Binding="{Binding leave_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="State" Width="100" Binding="{Binding transResult}" />
-                    </DataGrid.Columns>
-                </DataGrid>
-            </GroupBox>
-        </StackPanel>
-    </DockPanel>
+            </StackPanel>
+            <StackPanel Name="ss2" DockPanel.Dock="Right" Margin="10,0,10,0">
+                <GroupBox Height="{Binding ActualHeight, ElementName=ss2}">
+                    <telerik:RadGridView Name="ststusDG" AutoGenerateColumns="False" SelectionMode="Single" MouseDoubleClick="ststusDG_MouseDoubleClick" GroupRenderMode="Flat" RowStyleSelector="{StaticResource selector}">
+                        <telerik:RadGridView.Columns>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding dayAsString}" Header="Date" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding type}" Header="Type" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding start_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Schedule In" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding actual_attend, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="In Time" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding end_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Schedule Out" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding actual_leave, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Out Time" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding Delay, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Late" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding overTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Over Time" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding cutTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Early Out" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding balanceTimeString, TargetNullValue=' --- '}" Header="Balance Time" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding mondatory_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Regular Hrs" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding attendance_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Work Hrs" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding break_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="breaks" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding extended}" Header="Extend" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding leave_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="leave" Width="120" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding transResult}" Header="State" IsReadOnly="True"/>
+                        </telerik:RadGridView.Columns>
+                    </telerik:RadGridView>
+                </GroupBox>
+            </StackPanel>
+        </DockPanel>
+    </telerik:RadBusyIndicator>
 </Window>

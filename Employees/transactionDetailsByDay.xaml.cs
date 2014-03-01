@@ -20,17 +20,19 @@ namespace Employees
     /// </summary>
     public partial class transactionDetailsByDay : Window
     {
-        int empID;
-        DateTime date;
+        IEmployee empID;
+        ReportItem item;
+        //DateTime date;
         bool isedited = false;
         public bool edited
         {
             get { return isedited; }
         }
-        public transactionDetailsByDay(int _empID, DateTime _date)
+        public transactionDetailsByDay(IEmployee _emp, ReportItem _item)
         {
-            empID = _empID;
-            date = new DateTime(_date.Year, _date.Month, _date.Day, 0, 0, 0);
+            empID = _emp;
+            item = _item;
+            //date = new DateTime(_date.Year, _date.Month, _date.Day, 0, 0, 0);
             InitializeComponent();
         }
 
@@ -38,9 +40,9 @@ namespace Employees
         {
             try
             {
-                transByDay.Title = string.Format("Transactions Details in {0}", date.Date.ToLongDateString());
+                transByDay.Title = string.Format("Transactions Details in {0}", item.date.ToLongDateString());
                 Service1Client empService = new Service1Client();
-                ststusDG.ItemsSource = empService.getAttendance_TransactionByNameDate(empID, date);
+                ststusDG.ItemsSource = empService.getAttendance_TransactionByNameDate(empID.Id, item.date);
                 empService.Close();
                 actiontypeCB.ItemsSource = Enum.GetValues(typeof(Transaction_Type));
                 actiontypeCB.SelectedIndex = 0;
@@ -158,7 +160,7 @@ namespace Employees
                     hour = 0;
                 }
                 Transaction_Type actionType = (Transaction_Type)actiontypeCB.SelectedItem;
-                DateTime newDate = new DateTime(date.Year, date.Month, date.Day, hour, min, 0);
+                DateTime newDate = new DateTime(item.date.Year, item.date.Month, item.date.Day, hour, min, 0);
 
                 Service1Client empService = new Service1Client();
 
@@ -168,41 +170,41 @@ namespace Employees
                         string message = string.Format("Adding Checked In at {0}", newDate);
                         if (MessageBox.Show(message, "Check In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Check_In);
+                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Check_In);
                         }
                         break;
                     case Transaction_Type.Check_Out:
                         message = string.Format("Adding Checked Out at {0}", newDate);
                         if (MessageBox.Show(message, "Check Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Check_Out);
+                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Check_Out);
                         }
                         break;
                     case Transaction_Type.Step_In:
                         message = string.Format("Adding Stepped Out at {0}", newDate);
                         if (MessageBox.Show(message, "Step Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Step_In);
+                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Step_In);
                         }
                         break;
                     case Transaction_Type.Step_Out:
                         message = string.Format("Adding Stepped In at {0}", newDate);
                         if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Step_Out);
+                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Step_Out);
                         }
                         break;
                     case Transaction_Type.Extend:
                         message = string.Format("Adding Extended In at {0}", newDate);
                         if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID, newDate, Transaction_Type.Extend);
+                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Extend);
                         }
                         break;
                     default:
                         break;
                 }
-                ststusDG.ItemsSource = empService.getAttendance_TransactionByNameDate(empID, date);
+                ststusDG.ItemsSource = empService.getAttendance_TransactionByNameDate(empID.Id, item.date);
                 isedited = true;
                 empService.Close();
             }
@@ -213,14 +215,14 @@ namespace Employees
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
-            IAttendance_Transaction item = (IAttendance_Transaction)ststusDG.SelectedItem;
+            IAttendance_Transaction itemAttend = (IAttendance_Transaction)ststusDG.SelectedItem;
             try
             {
                 if (MessageBox.Show("Selected item will be deleted, Are you sure ?", "Delete Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                 {
                     Service1Client empService = new Service1Client();
-                    empService.deleteSpecifiedAction(item.Id);
-                    ststusDG.ItemsSource = empService.getAttendance_TransactionByNameDate(empID, date);
+                    empService.deleteSpecifiedAction(itemAttend.Id);
+                    ststusDG.ItemsSource = empService.getAttendance_TransactionByNameDate(empID.Id, item.date);
                     empService.Close();
                     isedited = true;
                 }

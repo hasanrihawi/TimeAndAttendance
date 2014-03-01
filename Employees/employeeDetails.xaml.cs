@@ -24,12 +24,13 @@ namespace Employees
     {
         IEmployee emp;
         public string imagefileName = string.Empty;
-        public employeeDetails(int empID)
+        public employeeDetails(Guid empID)
         {
             InitializeComponent();
             Service1Client empService = new Service1Client();
             emp = empService.getEmployee(empID);
         }
+        
 
         public byte[] getByteArrayFromImage(BitmapImage imageC)
         {

@@ -8,42 +8,44 @@
             <StackPanel DockPanel.Dock="Top" Margin="0">
                 <d:mainHeader></d:mainHeader>
             </StackPanel>
-            <StackPanel DockPanel.Dock="Top" Margin="20,0">
-                <WrapPanel>
+            <Grid Name="grid" Margin="10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="140"></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+
+                <StackPanel DockPanel.Dock="Top" Margin="20,0">
+                    <TextBlock Margin="5">Employees type:</TextBlock>
                     <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="10" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
-                    <Button Content="Check All" Margin="10" Padding="5" Click="Button_Click"></Button>
-                    <Button Content="UnCheck All" Margin="10" Padding="5" Click="Button_Click_1"></Button>
-                </WrapPanel>
-            </StackPanel>
-            <StackPanel Name="ss1" HorizontalAlignment="Left" Margin="10,0,10,10" MinWidth="300">
-                <GroupBox Padding="10" Height="{Binding ActualHeight, ElementName=ss1}">
                     <WrapPanel>
-                        <ListBox Name="emplist" Margin="5" Padding="5" ScrollViewer.VerticalScrollBarVisibility="Visible">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="15"/>
-                                            <ColumnDefinition Width="60"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <CheckBox Name="ckbEmp" Padding="4" Grid.Column="0"  />
-                                        <Border Grid.Column="1" Margin="5" BorderBrush="Black" BorderThickness="1">
-                                            <Image Source="{Binding Path=Image}" Stretch="Fill" Width="50" Height="50" />
-                                        </Border>
-                                        <StackPanel Grid.Column="2" Margin="5">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{Binding Path=First_Name}" />
-                                                <TextBlock Text="{Binding Path=Last_Name}" Padding="3,0,0,0"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Grid>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                        <Button Content="Check All" Margin="5" Padding="5" Click="Button_Click"></Button>
+                        <Button Content="UnCheck All" Margin="5" Padding="5" Click="Button_Click_1"></Button>
                     </WrapPanel>
-                </GroupBox>
-            </StackPanel>
+                </StackPanel>
+                <ListBox Name="emplist" Margin="5" Padding="5" Grid.Row="1">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Name="ckbEmp" Padding="4" Grid.Column="0"  />
+                                <Border Grid.Column="1" Margin="5" BorderBrush="Black" BorderThickness="1">
+                                    <Image Source="{Binding Path=Image}" Stretch="Fill" Width="50" Height="50" />
+                                </Border>
+                                <StackPanel Grid.Column="2" Margin="5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Path=First_Name}" />
+                                        <TextBlock Text="{Binding Path=Last_Name}" Padding="3,0,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
             <StackPanel DockPanel.Dock="Bottom">
                 <Button Margin="5" Padding="5"  Background="White" BorderBrush="White" VerticalAlignment="Bottom" HorizontalAlignment="Right" Click="Button_Click_3" IsCancel="true">
                     <WrapPanel Margin="5">
@@ -55,9 +57,9 @@
             <StackPanel Name="ss2" DockPanel.Dock="Left" Margin="0,0,10,0">
                 <GroupBox Padding="10" Height="{Binding ActualHeight, ElementName=ss2}" Header="you can select multiple ranges of dates to determine schedules (use CTRL key):">
                     <WrapPanel>
-                        <Calendar Name="calender" SelectionMode="MultipleRange"  HorizontalAlignment="Left" Margin="10,10,110,100">
+                        <Calendar Name="calender" SelectionMode="MultipleRange"  HorizontalAlignment="Left" Margin="10,10,210,100">
                             <Calendar.RenderTransform>
-                                <ScaleTransform ScaleX="1.5" ScaleY="1.5" />
+                                <ScaleTransform ScaleX="2" ScaleY="2" />
                             </Calendar.RenderTransform>
                         </Calendar>
                         <StackPanel>

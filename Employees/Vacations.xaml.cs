@@ -298,15 +298,15 @@ namespace Employees
                 #endregion
                 if (rbFullDay.IsChecked == true)
                 {
-                    empService.newAttend(employee.Id, dpStart.SelectedDate.Value, dpStart.SelectedDate.Value, 0, 24, Schedule_Type.Vacation);
+                    empService.newAttend(employee.Id, dpStart.SelectedDate.Value, dpStart.SelectedDate.Value, 0, 24, Schedule_Type.Vacation,txtRemarks.Text);
                 }
                 else if (rbMultiplt.IsChecked == true)
                 {
-                    empService.newAttend(employee.Id, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value, 0, 24, Schedule_Type.Vacation);
+                    empService.newAttend(employee.Id, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value, 0, 24, Schedule_Type.Vacation, txtRemarks.Text);
                 }
                 else if (rbPartialDay.IsChecked == true)
                 {
-                    empService.newAttend(employee.Id, dpStart.SelectedDate.Value, dpStart.SelectedDate.Value, hour, hourE, Schedule_Type.leave);
+                    empService.newAttend(employee.Id, dpStart.SelectedDate.Value, dpStart.SelectedDate.Value, hour, hourE, Schedule_Type.leave, txtRemarks.Text);
                 }
                 empService.Close();
                 MessageBox.Show("saved");

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Employees
@@ -19,6 +20,8 @@ namespace Employees
 
         public static List<ReportItem> getSelectedEmployeeReport(IEmployee selected, DateTime startDate, DateTime endDate)
         {
+            endDate = endDate.AddHours(24);
+            #region Defintions
             FinalReport.mondatoryHours = new TimeSpan();
             FinalReport.attendedHours = new TimeSpan();
             FinalReport.totalDelayshours = new TimeSpan();
@@ -32,20 +35,28 @@ namespace Employees
             FinalReport.vacationDays = 0;
             FinalReport.weekendDays = 0;
             FinalReport.leavesHours = new TimeSpan();
+            #endregion
             try
             {
                 report = new List<ReportItem>();
                 if (selected != null)
                 {
+                    Service1Client empService = new Service1Client();
+                    List<IAttendance_Transaction> rangeTrans = empService.getAttendTransByIDDate(selected.Id, startDate,endDate).ToList();
+                    List<IMonthly_Schedule> rangeSchedules = empService.getDaySechedByIDDate(selected.Id, startDate, endDate).ToList();
+                    bool[] holidays = empService.isDayHoliday(startDate, endDate);
+                    bool[] extends = empService.getExtendOrNot(selected.Id,startDate, endDate);
+                    empService.Close();
+                    int i = 0;
                     for (DateTime date = startDate; date.Date <= endDate.Date; date = date.AddDays(1))
                     {
+                        #region defintions
                         ReportItem reportItem = new ReportItem();
                         reportItem.transResult = TransactionsResult.Ok;
                         reportItem.type = Schedule_Type.holiday;
                         reportItem.day = date.Day;
+                        reportItem.date = date;
                         reportItem.dayAsString = string.Format("{0} {1} {2}", date.DayOfWeek.ToString(), Environment.NewLine, date.ToString("dd/MM/yyyy"));
-                        #region calculate Work and Break Hours
-                        #region defintions
                         TimeSpan workedHours = new TimeSpan();
                         TimeSpan breakHours = new TimeSpan();
                         IAttendance_Transaction checkedIn;
@@ -53,18 +64,15 @@ namespace Employees
                         IAttendance_Transaction stepIn = new IAttendance_Transaction();
                         IAttendance_Transaction stepOut = new IAttendance_Transaction();
                         IAttendance_Transaction lastItem = new IAttendance_Transaction();
-
                         #endregion
+                        #region calculate Work and Break Hours
                         #region get the first checkIn in current day
-
-                        Service1Client empService = new Service1Client();
-                        List<IAttendance_Transaction> trans = empService.getAttendTransByIDDate(selected.Id, date.Year, date.Month, date.Day).ToList();
+                        List<IAttendance_Transaction> trans = rangeTrans.Where(c => c.Transaction_Date.Year == date.Year && c.Transaction_Date.Month == date.Month && c.Transaction_Date.Day == date.Day).ToList();
                         trans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                         List<IAttendance_Transaction> temp = trans.Where(s => s.Transaction_Type == Transaction_Type.Check_In).ToList();
                         temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                         checkedIn = temp.FirstOrDefault();
                         lastItem = checkedIn;
-
                         #endregion
                         if (checkedIn != null)
                         {
@@ -74,7 +82,7 @@ namespace Employees
                             {
                                 DateTime nextDate = date.AddDays(1);
                                 //nextDate = nextDate.AddDays(1);
-                                List<IAttendance_Transaction> nextDayTrans = empService.getAttendTransByIDDate(selected.Id, nextDate.Year, nextDate.Month, nextDate.Day).ToList();
+                                List<IAttendance_Transaction> nextDayTrans = rangeTrans.Where(c => c.Transaction_Date.Year == nextDate.Year && c.Transaction_Date.Month == nextDate.Month && c.Transaction_Date.Day == nextDate.Day).ToList();
                                 nextDayTrans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                                 foreach (var item in nextDayTrans)
                                 {
@@ -117,7 +125,6 @@ namespace Employees
                                     }
                                 }
                             }
-                            empService.Close();
                             #endregion
                             #region get all trans after first check in and sort them and handle all today actions
                             List<IAttendance_Transaction> nowtrans = trans.Where(s => s.Transaction_Date > checkedIn.Transaction_Date).ToList();
@@ -228,14 +235,10 @@ namespace Employees
                         }
 
                         #endregion
-                        #region calculate Schedule time on that day
-
-                        empService = new Service1Client();
-                        List<IMonthly_Schedule> schedulesByDay = empService.getDaySechedByIDDate(selected.Id, date.Year, date.Month, date.Day).ToList();
+                        #region calculate Schedule time on that day, get the day type with make priority with holiday has the max priority and so can overrite any other types
+                        List<IMonthly_Schedule> schedulesByDay = rangeSchedules.Where(c => (date >= c.Start_Date && date <= c.End_Date)).ToList();
                         IMonthly_Schedule todayType;
-                        #endregion
-                        #region get the day type with make priority with holiday has the max priority and so can overriten any other types
-                        bool holid = empService.isDayHoliday(date.Month, date.Day);
+                        bool holid = holidays[i];
                         IMonthly_Schedule holiday = null;
                         if (holid == true)
                         {
@@ -243,7 +246,6 @@ namespace Employees
                             holiday.Start_Date = date;
                             holiday.End_Date = date;
                         }
-                        //= schedulesByDay.Where(c => c.Type == Schedule_Type.holiday).ToList().LastOrDefault();
                         IMonthly_Schedule weekend = schedulesByDay.Where(c => c.Type == Schedule_Type.Weekend).ToList().LastOrDefault();
                         IMonthly_Schedule vacation = schedulesByDay.Where(c => c.Type == Schedule_Type.Vacation).ToList().LastOrDefault();
                         IMonthly_Schedule leave = schedulesByDay.Where(c => c.Type == Schedule_Type.leave).ToList().LastOrDefault();
@@ -276,7 +278,6 @@ namespace Employees
                         {
                             todayType = attendance;
                             reportItem.start_time = date.Add(attendance.Attend_Start_Time.Value);
-                            //reportItem.end_time = DateTime.Today.Add(attendance.Attend_End_Time.Value);
                             if (attendance.Attend_Start_Time.Value.Hours >= 12 && attendance.Attend_End_Time.Value.Hours <= 12)
                             {
                                 reportItem.end_time = date.AddDays(1).Add(attendance.Attend_End_Time.Value);
@@ -306,6 +307,7 @@ namespace Employees
                         }
 
                         #endregion
+                        #region Calculate schedStart, schedEnd, Delay, overTime, cutTime
                         if (reportItem.actual_attend != null && reportItem.start_time != null)
                         {
                             reportItem.cutTime = new TimeSpan();
@@ -322,6 +324,7 @@ namespace Employees
                                 reportItem.overTime = schedStart - reportItem.actual_attend;
                             }
                         }
+
                         if (reportItem.actual_leave != null && reportItem.end_time != null)
                         {
                             DateTime schedEnd = new DateTime(reportItem.actual_leave.Value.Year, reportItem.actual_leave.Value.Month, reportItem.actual_leave.Value.Day,
@@ -335,15 +338,34 @@ namespace Employees
                                 reportItem.cutTime = schedEnd - reportItem.actual_leave;
                             }
                         }
+                        #endregion
+                        #region if there is a partial leave it must be subtracted from mondatory_hours and cutTime
 
                         if (reportItem.mondatory_hours != null && reportItem.leave_hours != null)
                         {
                             reportItem.mondatory_hours = reportItem.mondatory_hours.Value - reportItem.leave_hours.Value;
+                            if (leave.Attend_Start_Time.Value.Hours == 9)
+                            {
+                                reportItem.Delay -= reportItem.leave_hours.Value;
+                                if (reportItem.Delay.Value.Ticks <0)
+                                {
+                                    reportItem.overTime = reportItem.overTime + reportItem.Delay.Value.Negate();
+                                    reportItem.Delay = new TimeSpan();
+                                }
+                            }
+                            else if (leave.Attend_End_Time.Value.Hours == 7)
+                            {
+                                reportItem.cutTime -= reportItem.leave_hours.Value;
+                                if (reportItem.cutTime.Value.Ticks < 0)
+                                {
+                                    reportItem.overTime = reportItem.overTime + reportItem.cutTime.Value.Negate();
+                                    reportItem.cutTime = new TimeSpan();
+                                }
+                            }
                         }
-                        if (reportItem.leave_hours != null && reportItem.cutTime >= reportItem.leave_hours)
-                        {
-                            reportItem.cutTime -= reportItem.leave_hours.Value;
-                        }
+                        #endregion
+                        #region Calculate the balance time and if its value very big reset it to zero
+                        
                         reportItem.balanceTime = reportItem.overTime - reportItem.Delay - reportItem.cutTime;
                         if (reportItem.cutTime != null && reportItem.Delay != null && reportItem.overTime != null && reportItem.balanceTime != null && Math.Abs(reportItem.balanceTime.Value.TotalHours) > 4)
                         {
@@ -352,7 +374,9 @@ namespace Employees
                             reportItem.overTime = reportItem.attendance_hours - reportItem.attendance_hours;
                             reportItem.balanceTime = new TimeSpan(0, 0, 0);
                         }
-                        if (empService.getExtendOrNot(selected.Id, date))
+                        #endregion
+                        #region is extended, final transResult
+                        if (extends[i])
                         {
                             reportItem.extended = IsExtended.Yes;
                         }
@@ -360,7 +384,6 @@ namespace Employees
                         {
                             reportItem.extended = IsExtended.No;
                         }
-                        empService.Close();
                         if (reportItem.attendance_hours != null)
                         {
                             if (reportItem.attendance_hours.Value > new TimeSpan(12, 0, 0) && reportItem.extended != IsExtended.Yes && reportItem.transResult != TransactionsResult.ActionsError)
@@ -368,8 +391,9 @@ namespace Employees
                                 reportItem.transResult = TransactionsResult.TimeError;
                             }
                         }
-
+                        #endregion
                         report.Add(reportItem);
+                        i++;
                     }
                 }
             }
@@ -380,7 +404,7 @@ namespace Employees
         }
         public static void getFinalReport(IEmployee selected, DateTime startDate, DateTime endDate)
         {
-            //List<AttendanceReportItem> reportItems = new List<AttendanceReportItem>();
+            #region defintions
             FinalReport.mondatoryHours = new TimeSpan();
             FinalReport.attendedHours = new TimeSpan();
             FinalReport.totalDelayshours = new TimeSpan();
@@ -388,16 +412,17 @@ namespace Employees
             FinalReport.totalCuthours = new TimeSpan();
             FinalReport.Balancehours = new TimeSpan();
             FinalReport.numberOfFiexedRows = 0;
+            FinalReport.numberOfDeletedRows = 0;
             FinalReport.workDays = 0;
             FinalReport.attendedDays = 0;
             FinalReport.holidayDays = 0;
             FinalReport.vacationDays = 0;
             FinalReport.weekendDays = 0;
             FinalReport.leavesHours = new TimeSpan();
+            #endregion
             #region Calculations
             try
             {
-                Service1Client empService = new Service1Client();
                 foreach (var item in report)
                 {
                     if (item.attendance_hours != null)
@@ -430,18 +455,16 @@ namespace Employees
                     {
                         FinalReport.holidayDays += 1;
                     }
-                    else if (item.type == Schedule_Type.Vacation)
-                    {
-                        FinalReport.vacationDays += 1;
-                    }
                     else if (item.type == Schedule_Type.Weekend)
                     {
                         FinalReport.weekendDays += 1;
                     }
-                    FinalReport.leavesHours = empService.getLeavesThisYear(selected.Id, startDate.Year);
                 }
-
-                FinalReport.numberOfFiexedRows = empService.getFixedRowsCount(selected.Id, startDate.Year, startDate.Month);
+                Service1Client empService = new Service1Client();
+                FinalReport.vacationDays = empService.getVacationsThisYear(selected.Id, DateTime.Now.Year);
+                FinalReport.leavesHours = empService.getLeavesThisYear(selected.Id, startDate.Year);
+                FinalReport.numberOfFiexedRows = empService.getFixedRowsCount(selected.Id, startDate, endDate);
+                FinalReport.numberOfDeletedRows = empService.getDeletedActionsCount(selected.Id, startDate, endDate);
                 empService.Close();
             }
             catch (Exception)
@@ -470,21 +493,21 @@ namespace Employees
 
                 //cteate table header
                 strB.AppendLine("<tr>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Day" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Date" + "</td>");
                 strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Type" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Schedule Start" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Actual Start" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Schedule End" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Actual End" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Delay" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Schedule In" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "In Time" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Schedule Out" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Out Time" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Late" + "</td>");
                 strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Over Time" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Cut Time" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Early Out" + "</td>");
                 strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Balance Time" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Schedule Attendance" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Actual Attendance" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Regular Hrs" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Work Hrs" + "</td>");
                 strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Breaks" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Is Extended" + "</td>");
-                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Partial leave" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Is Extend" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "leave" + "</td>");
                 strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "State" + "</td>");
                 strB.AppendLine("</tr>");
 
@@ -644,11 +667,11 @@ namespace Employees
                 strB.AppendLine("</tr>");
                 //create table body
                 strB.AppendLine("<tr>");
-                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Work Days" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Regular Days" + "</td>");
                 strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + FinalReport.workDays + "</td>");
                 strB.AppendLine("</tr>");
                 strB.AppendLine("<tr>");
-                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Attended Days" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Work Days" + "</td>");
                 strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + FinalReport.attendedDays + "</td>");
                 strB.AppendLine("</tr>");
                 strB.AppendLine("<tr>");
@@ -701,6 +724,10 @@ namespace Employees
                 strB.AppendLine("<tr>");
                 strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Number of fixed actions" + "</td>");
                 strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + FinalReport.numberOfFiexedRows + "</td>");
+                strB.AppendLine("</tr>");
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Number of deleted actions" + "</td>");
+                strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + FinalReport.numberOfDeletedRows + "</td>");
                 strB.AppendLine("</tr>");
                 #endregion
 

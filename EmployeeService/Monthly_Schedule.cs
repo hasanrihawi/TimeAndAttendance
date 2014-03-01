@@ -14,17 +14,15 @@ namespace EmployeeService
     
     public partial class Monthly_Schedule
     {
-        public int Id { get; set; }
+        public System.Guid Id { get; set; }
         public System.DateTime Start_Date { get; set; }
         public System.DateTime End_Date { get; set; }
         public int Attend_Start_Time { get; set; }
         public int Attend_End_Time { get; set; }
         public Schedule_Type Schedule_Type { get; set; }
-        public int EmployeeId { get; set; }
         public string remarks { get; set; }
         public Nullable<bool> isDeleted { get; set; }
         public Nullable<bool> isSync { get; set; }
-    
-        public virtual Employee Employee { get; set; }
+        public System.Guid EmployeeId { get; set; }
     }
 }

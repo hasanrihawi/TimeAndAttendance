@@ -10,6 +10,7 @@ using System.Linq;
 using System.Net.Mail;
 using System.Security;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,6 +20,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Windows.Threading;
+using Telerik.Windows.Controls;
 
 namespace Employees
 {
@@ -31,7 +34,7 @@ namespace Employees
         {
             InitializeComponent();
         }
-        static bool isFullColumns = true;
+        static bool[] columnsState = null;
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
             this.Close();
@@ -39,6 +42,7 @@ namespace Employees
 
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            ReportManager.report = new List<ReportItem>();
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
             empTypeCB.SelectedItem = Employee_Type.Developer;
             var months = System.Globalization.DateTimeFormatInfo.InvariantInfo.MonthNames;
@@ -70,11 +74,44 @@ namespace Employees
         {
             if ((IEmployee)emplist.SelectedItem != null)
             {
-                Mouse.OverrideCursor = Cursors.Wait;
-                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
-                Mouse.OverrideCursor = null;
+                busyIND.IsEnabled = true;
+                busyIND.IsBusy = true;
+                BackgroundWorker bw = new BackgroundWorker();
+                // this allows our worker to report progress during work
+                bw.WorkerReportsProgress = true;
+                // what to do in the background thread
+                bw.DoWork += new DoWorkEventHandler(
+                delegate(object o, DoWorkEventArgs args)
+                {
+                    IEmployee thEmp = null;
+                    DateTime sDate = new DateTime();
+                    DateTime eDate = new DateTime();
+                    Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        thEmp = (IEmployee)emplist.SelectedItem;
+                        sDate = dpStart.SelectedDate.Value;
+                        eDate = dpEnd.SelectedDate.Value;
+                    }));
+                    Thread.Sleep(50);
+                    ReportManager.getSelectedEmployeeReport(thEmp, sDate, eDate);
+                });
+
+                // what to do when progress changed (update the progress bar for example)
+                bw.ProgressChanged += new ProgressChangedEventHandler(
+                delegate(object o, ProgressChangedEventArgs args)
+                {
+                });
+
+                // what to do when worker completes its task (notify the user)
+                bw.RunWorkerCompleted += new RunWorkerCompletedEventHandler(
+                delegate(object o, RunWorkerCompletedEventArgs args)
+                {
+                    busyIND.IsBusy = false;
+                    ststusDG.ItemsSource = ReportManager.report;
+                });
+
+                bw.RunWorkerAsync();
             }
-            ststusDG.ItemsSource = ReportManager.report;
         }
 
         private async void empTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -106,7 +143,7 @@ namespace Employees
         {
             try
             {
-                Mouse.OverrideCursor = Cursors.Wait;
+                busyIND.IsBusy = true;
                 StringBuilder message = ReportManager.htmlMessageBody((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
                 System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
                 //string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(), type.ToString(), DateTime.Now);
@@ -121,8 +158,7 @@ namespace Employees
                 mail.IsBodyHtml = true;
                 client.Credentials = SMTPUserInfo;
                 await client.SendMailAsync(mail);
-                Mouse.OverrideCursor = null;
-                MessageBox.Show("Email Sent");
+                busyIND.IsBusy = false;
             }
             catch (Exception)
             {
@@ -133,15 +169,16 @@ namespace Employees
         private void ststusDG_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             ReportItem item = (ReportItem)ststusDG.SelectedItem;
-            DateTime detailTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, item.day);
+            //DateTime detailTime = new DateTime(item..Year, DateTime.Now.Month, item.day);
             IEmployee selected = (IEmployee)emplist.SelectedItem;
-            transactionDetailsByDay tdbd = new transactionDetailsByDay(selected.Id, detailTime);
+            transactionDetailsByDay tdbd = new transactionDetailsByDay(selected, item);
             tdbd.ShowDialog();
             if (tdbd.edited == true)
             {
                 if ((IEmployee)emplist.SelectedItem != null)
                 {
                     Mouse.OverrideCursor = Cursors.Wait;
+                    
                     ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
                     Mouse.OverrideCursor = null;
                 }
@@ -174,7 +211,7 @@ namespace Employees
             if (selected != null)
             {
                 ReportManager.getFinalReport(selected, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
-                empFinalReport empFReport = new empFinalReport(getImageFromBytearray(selected.Image), string.Format("{0} {1}", selected.First_Name, selected.Last_Name));
+                empFinalReport empFReport = new empFinalReport(selected.Id,getImageFromBytearray(selected.Image), string.Format("{0} {1}", selected.First_Name, selected.Last_Name));
                 empFReport.ShowDialog();
             }
         }
@@ -184,16 +221,16 @@ namespace Employees
             IEmployee emp = (IEmployee)emplist.SelectedItem;
             if (emp != null)
             {
-                SaveReport(emp, ReportManager.htmlMessageBody(emp, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value));
+                SaveReport(emp, ReportManager.htmlMessageBody(emp, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value), dpEnd.SelectedDate.Value);
             }
         }
 
-        private string SaveReport(IEmployee emp, StringBuilder report)
+        private string SaveReport(IEmployee emp, StringBuilder report,DateTime dateofReport)
         {
             SaveFileDialog saveFileDialog1 = new SaveFileDialog();
             saveFileDialog1.Filter = "html file|*.html";
             saveFileDialog1.Title = "Save an html File";
-            saveFileDialog1.FileName = string.Format("{0} {1} {2}.html", emp.First_Name, emp.Last_Name, DateTime.Now.ToLongDateString());
+            saveFileDialog1.FileName = string.Format("{0} {1} {2}.html", emp.First_Name, emp.Last_Name, dateofReport.ToLongDateString());
             // If the file name is not an empty string open it for saving.
             if (saveFileDialog1.FileName != "" && saveFileDialog1.ShowDialog().Value)
             {
@@ -208,7 +245,7 @@ namespace Employees
             IEmployee emp = (IEmployee)emplist.SelectedItem;
             if (emp != null)
             {
-                SaveReport(emp, ReportManager.finalReportAsHTML(emp, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value));
+                SaveReport(emp, ReportManager.finalReportAsHTML(emp, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value), dpStart.SelectedDate.Value);
             }
         }
 
@@ -225,31 +262,38 @@ namespace Employees
 
         private void Button_Click_4(object sender, RoutedEventArgs e)
         {
-            if (isFullColumns)
+            List<string> columnsName = new List<string>();
+            if (columnsState == null)
             {
-                ststusDG.Columns[2].Visibility = Visibility.Hidden;
-                ststusDG.Columns[4].Visibility = Visibility.Hidden;
-                ststusDG.Columns[6].Visibility = Visibility.Hidden;
-                ststusDG.Columns[7].Visibility = Visibility.Hidden;
-                ststusDG.Columns[8].Visibility = Visibility.Hidden;
-                ststusDG.Columns[10].Visibility = Visibility.Hidden;
-                ststusDG.Columns[14].Visibility = Visibility.Hidden;
-                isFullColumns = false;
-                btnColumns.Background = Brushes.Chartreuse;
+                columnsState = new bool[ststusDG.Columns.Count];
+                int counter = 0;
+                foreach (var item in ststusDG.Columns)
+                {
+                    columnsState[counter] = true;
+                    counter++;
+                }
             }
-            else
+            int i = 0;
+            foreach (var item in ststusDG.Columns)
             {
-                ststusDG.Columns[2].Visibility = Visibility.Visible;
-                ststusDG.Columns[4].Visibility = Visibility.Visible;
-                ststusDG.Columns[6].Visibility = Visibility.Visible;
-                ststusDG.Columns[7].Visibility = Visibility.Visible;
-                ststusDG.Columns[8].Visibility = Visibility.Visible;
-                ststusDG.Columns[10].Visibility = Visibility.Visible;
-                ststusDG.Columns[14].Visibility = Visibility.Visible;
-                isFullColumns = true;
-                btnColumns.Background = Brushes.White;
+                columnsName.Add(item.Header.ToString());
+                //columnsState[i] = true;
+                i++;
             }
-            //
+            columnsSelect cs = new columnsSelect(columnsName.ToArray(),columnsState);
+            Point relativePoint = btnColumns.TransformToAncestor(empMonthlyWindow)
+                          .Transform(new Point(0, 0));
+
+            cs.Left = relativePoint.X +15;
+            cs.Top = relativePoint.Y +15;
+            if (cs.ShowDialog() == true)
+            {
+                columnsState = cs.columnsState;
+                for (int k = 0; k < columnsState.Count(); k++)
+                {
+                    ststusDG.Columns[k].IsVisible = columnsState[k] == true ? true : false;
+                }
+            }
         }
 
         private void Button_Click_6(object sender, RoutedEventArgs e)
@@ -260,11 +304,38 @@ namespace Employees
             dpEnd.SelectedDate = new DateTime(date.Year, date.Month, DateTime.DaysInMonth(date.Year, date.Month));
             if ((IEmployee)emplist.SelectedItem != null)
             {
-                Mouse.OverrideCursor = Cursors.Wait;
-                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
-                Mouse.OverrideCursor = null;
+                busyIND.IsEnabled = true;
+                busyIND.IsBusy = true;
+                BackgroundWorker bw = new BackgroundWorker();
+                // this allows our worker to report progress during work
+                bw.WorkerReportsProgress = true;
+                // what to do in the background thread
+                bw.DoWork += new DoWorkEventHandler(
+                delegate(object o, DoWorkEventArgs args)
+                {
+                    IEmployee thEmp = null;
+                    DateTime sDate = new DateTime();
+                    DateTime eDate = new DateTime();
+                    Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        thEmp = (IEmployee)emplist.SelectedItem;
+                        sDate = dpStart.SelectedDate.Value;
+                        eDate = dpEnd.SelectedDate.Value;
+                    }));
+                    Thread.Sleep(50);
+                    ReportManager.getSelectedEmployeeReport(thEmp, sDate, eDate);
+                });
+
+                // what to do when worker completes its task (notify the user)
+                bw.RunWorkerCompleted += new RunWorkerCompletedEventHandler(
+                delegate(object o, RunWorkerCompletedEventArgs args)
+                {
+                    busyIND.IsBusy = false;
+                    ststusDG.ItemsSource = ReportManager.report;
+                });
+
+                bw.RunWorkerAsync();
             }
-            ststusDG.ItemsSource = ReportManager.report;
         }
 
         private void Button_Click_7(object sender, RoutedEventArgs e)
@@ -273,13 +344,46 @@ namespace Employees
             date=date.AddMonths(1);
             dpStart.SelectedDate = new DateTime(date.Year, date.Month, 1);
             dpEnd.SelectedDate = new DateTime(date.Year, date.Month, DateTime.DaysInMonth(date.Year, date.Month));
+            busyIND.IsEnabled = true;
             if ((IEmployee)emplist.SelectedItem != null)
             {
-                Mouse.OverrideCursor = Cursors.Wait;
-                ReportManager.getSelectedEmployeeReport((IEmployee)emplist.SelectedItem, dpStart.SelectedDate.Value, dpEnd.SelectedDate.Value);
-                Mouse.OverrideCursor = null;
+                busyIND.IsBusy = true;
+                BackgroundWorker bw = new BackgroundWorker();
+                // this allows our worker to report progress during work
+                bw.WorkerReportsProgress = true;
+                // what to do in the background thread
+                bw.DoWork += new DoWorkEventHandler(
+                delegate(object o, DoWorkEventArgs args)
+                {
+                    IEmployee thEmp = null;
+                    DateTime sDate = new DateTime();
+                    DateTime eDate = new DateTime();
+                    Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        thEmp = (IEmployee)emplist.SelectedItem;
+                        sDate = dpStart.SelectedDate.Value;
+                        eDate = dpEnd.SelectedDate.Value;
+                    }));
+                    Thread.Sleep(50);
+                    ReportManager.getSelectedEmployeeReport(thEmp, sDate, eDate);
+                });
+
+                // what to do when progress changed (update the progress bar for example)
+                bw.ProgressChanged += new ProgressChangedEventHandler(
+                delegate(object o, ProgressChangedEventArgs args)
+                {
+                });
+
+                // what to do when worker completes its task (notify the user)
+                bw.RunWorkerCompleted += new RunWorkerCompletedEventHandler(
+                delegate(object o, RunWorkerCompletedEventArgs args)
+                {
+                    busyIND.IsBusy = false;
+                    ststusDG.ItemsSource = ReportManager.report;
+                });
+
+                bw.RunWorkerAsync();
             }
-            ststusDG.ItemsSource = ReportManager.report;
         }
     }
 }

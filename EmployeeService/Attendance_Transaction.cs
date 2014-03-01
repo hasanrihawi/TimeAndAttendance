@@ -14,15 +14,13 @@ namespace EmployeeService
     
     public partial class Attendance_Transaction
     {
-        public int Id { get; set; }
+        public System.Guid Id { get; set; }
         public System.DateTime Transaction_Date { get; set; }
         public Transaction_Type Transaction_Type { get; set; }
         public bool Is_Fixed { get; set; }
-        public int EmployeeId { get; set; }
         public string remarks { get; set; }
         public Nullable<bool> isDeleted { get; set; }
         public Nullable<bool> isSync { get; set; }
-    
-        public virtual Employee Employee { get; set; }
+        public System.Guid EmployeeId { get; set; }
     }
 }

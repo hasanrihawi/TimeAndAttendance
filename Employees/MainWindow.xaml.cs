@@ -38,9 +38,20 @@ namespace Employees
 
         private void dispatcherTimer_Tick(object sender, EventArgs e)
         {
-            // code goes here
             btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             dispatcherTimer.Stop();
+        }
+        private void startTimer(int sec)
+        {
+            try
+            {
+                dispatcherTimer.Tick += new EventHandler(dispatcherTimer_Tick);
+                dispatcherTimer.Interval = new TimeSpan(0, 0, sec);
+                dispatcherTimer.Start();
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private DPFP.Capture.Capture Capturer;
@@ -67,15 +78,19 @@ namespace Employees
             {
                 Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    startTimer(3*60);
-                    //BitmapSource ss = FingerprintCapturer.Process();
+                    startTimer(3 * 60);
                     if (FingerprintCapturer.Vertified)
                     {
                         Vertify();
                     }
                     else if (FingerprintCapturer.ConnectionError == true)
                     {
-                        MessageBox.Show("There is a problem with connection to the server please check it and try again.");
+                        //MessageBox.Show("There is a problem with connection to the server please check it and try again.");
+                        mainLabel.Text = string.Format("There is a problem with connection to the server please check it and try again.");
+                        var uri = new Uri("pack://application:,,,/images/finger_reader.gif");
+                        var bitmap = new BitmapImage(uri);
+                        ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
+                        UnVertify();
                     }
                     else
                     {
@@ -88,11 +103,11 @@ namespace Employees
                             UnVertify();
                         }));
                     }
-                    //Check if this fingerpring is not existed in the db
                 }));
             }
             catch (Exception)
             {
+                UnVertify();
             }
         }
 
@@ -103,122 +118,123 @@ namespace Employees
 
         private void Vertify()
         {
-            ClaculateWorkHours();
-            #region get last action
-
-            IAttendance_Transaction lastAction = null;
-            try
+            if (FingerprintCapturer.CurrEmployee != null)
             {
-                Service1Client empService = new Service1Client();
-                lastAction = empService.getLastAction(FingerprintCapturer.CurrEmployee.Id);
-                empService.Close();
-            }
-            catch (Exception)
-            {
-                MessageBox.Show("There is a problem in connection to the server...");
-            }
-            #endregion
-            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
-            {
-                #region UI actions and setting work and break hours
-                DockPanel.SetDock(spScanFingre, Dock.Left);
-                spActions.Visibility = Visibility.Visible;
-                infoSP.Visibility = Visibility.Visible;
-                mainLabel.Text = string.Format("{0} {1}", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
-                txtWorkH.Text = string.Format("{0} Hours {1} Minutes {2} Seconds", workedHours.Hours, workedHours.Minutes, workedHours.Seconds);
-                txtBreakH.Text = string.Format("{0} Hours {1} Minutes {2} Seconds", breakHours.Hours, breakHours.Minutes, breakHours.Seconds);
-                #endregion
                 try
                 {
-                    #region get Today transactions
+                    ClaculateWorkHours();
+                    #region get last action
+                    IAttendance_Transaction lastAction = null;
                     Service1Client empService = new Service1Client();
-                    List<IAttendance_Transaction> todayTrans = empService.getAttendance_TransactionByNameDate(FingerprintCapturer.CurrEmployee.Id, DateTime.Now).ToList();
-                    ststusDG.ItemsSource = todayTrans;
+                    lastAction = empService.getLastAction(FingerprintCapturer.CurrEmployee.Id);
                     empService.Close();
                     #endregion
-                    #region undo button enabled?
-                    if (todayTrans.Count() >0)
+                    Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                     {
-                        undoBtn.IsEnabled = true;
-                    }
-                    else
-                    {
-                        undoBtn.IsEnabled = false;
-                    }
-                    #endregion
-                    #region set the user image
-                    if (FingerprintCapturer.CurrEmployee.Image != null)
-                    {
-                        ImageBehavior.SetAnimatedSource(fingurePrint, getImageFromBytearray(FingerprintCapturer.CurrEmployee.Image));
-                    }
-                    else
-                    {
-                        var uri = new Uri("pack://application:,,,/images/unknown-person.jpg");
-                        var bitmap = new BitmapImage(uri);
-                        ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
-                    }
-                    #endregion
-                    #region set the admin button visibility
-                    if (FingerprintCapturer.CurrEmployee.Is_Admin == true)
-                    {
-                        adminMI.IsEnabled = true;
-                        btnEmps.IsEnabled = true;
-                    }
-                    else
-                    {
-                        adminMI.IsEnabled = false;
-                        btnEmps.IsEnabled = true;
-                    }
-                    #endregion
-                    #region logic for check in && check out && step in && step out && extend
-                    empService = new Service1Client();
-                    if (empService.getExtendOrNot(FingerprintCapturer.CurrEmployee.Id, DateTime.Now))
-                    {
-                        btnExtend.Visibility = Visibility.Hidden;
-                    }
-                    else
-                    {
-                        btnExtend.Visibility = Visibility.Visible;
-                    }
-                    empService.Close();
-                    if (lastAction == null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
-                    {
-                        btnCheckIn.Visibility = Visibility.Visible;
-                        btnCheckOut.Visibility = Visibility.Hidden;
-                        btnStepOut.Visibility = Visibility.Hidden;
-                        btnStepIn.Visibility = Visibility.Hidden;
-                        btnExtend.Visibility = Visibility.Hidden;
-                    }
-                    else if (lastAction.Transaction_Type == Transaction_Type.Check_In)
-                    {
-                        btnCheckIn.Visibility = Visibility.Hidden;
-                        btnCheckOut.Visibility = Visibility.Visible;
-                        btnStepOut.Visibility = Visibility.Visible;
-                        btnStepIn.Visibility = Visibility.Hidden;
-                        btnExtend.Visibility = Visibility.Visible;
-                    }
-                    else if (lastAction.Transaction_Type == Transaction_Type.Step_Out)
-                    {
-                        btnCheckIn.Visibility = Visibility.Hidden;
-                        btnCheckOut.Visibility = Visibility.Hidden;
-                        btnStepOut.Visibility = Visibility.Hidden;
-                        btnStepIn.Visibility = Visibility.Visible;
-                        btnExtend.Visibility = Visibility.Visible;
-                    }
-                    else if (lastAction.Transaction_Type == Transaction_Type.Step_In)
-                    {
-                        btnCheckIn.Visibility = Visibility.Hidden;
-                        btnCheckOut.Visibility = Visibility.Visible;
-                        btnStepOut.Visibility = Visibility.Visible;
-                        btnStepIn.Visibility = Visibility.Hidden;
-                        btnExtend.Visibility = Visibility.Visible;
-                    }
-                    #endregion
+                        #region UI actions and setting work and break hours
+                        DockPanel.SetDock(spScanFingre, Dock.Left);
+                        spActions.Visibility = Visibility.Visible;
+                        infoSP.Visibility = Visibility.Visible;
+                        mainLabel.Text = string.Format("{0} {1}", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name);
+                        txtWorkH.Text = string.Format("{0} Hours {1} Minutes {2} Seconds", workedHours.Hours, workedHours.Minutes, workedHours.Seconds);
+                        txtBreakH.Text = string.Format("{0} Hours {1} Minutes {2} Seconds", breakHours.Hours, breakHours.Minutes, breakHours.Seconds);
+                        #endregion
+                        #region get Today transactions
+                        empService = new Service1Client();
+                        List<IAttendance_Transaction> todayTrans = empService.getAttendance_TransactionByNameDate(FingerprintCapturer.CurrEmployee.Id, DateTime.Now).ToList();
+                        ststusDG.ItemsSource = todayTrans;
+                        empService.Close();
+                        #endregion
+                        #region undo button enabled?
+                        if (todayTrans.Count() > 0)
+                        {
+                            undoBtn.IsEnabled = true;
+                        }
+                        else
+                        {
+                            undoBtn.IsEnabled = false;
+                        }
+                        #endregion
+                        #region set the user image
+                        if (FingerprintCapturer.CurrEmployee.Image != null)
+                        {
+                            ImageBehavior.SetAnimatedSource(fingurePrint, getImageFromBytearray(FingerprintCapturer.CurrEmployee.Image));
+                        }
+                        else
+                        {
+                            var uri = new Uri("pack://application:,,,/images/unknown-person.jpg");
+                            var bitmap = new BitmapImage(uri);
+                            ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
+                        }
+                        #endregion
+                        #region set the admin button visibility
+                        if (FingerprintCapturer.CurrEmployee.Is_Admin == true)
+                        {
+                            adminMI.IsEnabled = true;
+                            btnEmps.IsEnabled = true;
+                        }
+                        else
+                        {
+                            adminMI.IsEnabled = false;
+                            btnEmps.IsEnabled = true;
+                        }
+                        #endregion
+                        #region logic for check in && check out && step in && step out && extend
+                        empService = new Service1Client();
+                        bool[] extend = empService.getExtendOrNot(FingerprintCapturer.CurrEmployee.Id, DateTime.Now, DateTime.Now.AddHours(24));
+                        if (extend.Count() > 0)
+                        {
+                            btnExtend.Visibility = Visibility.Hidden;
+                        }
+                        else
+                        {
+                            btnExtend.Visibility = Visibility.Visible;
+                        }
+                        empService.Close();
+                        if (lastAction == null || lastAction.Transaction_Type == Transaction_Type.Check_Out)
+                        {
+                            btnCheckIn.Visibility = Visibility.Visible;
+                            btnCheckOut.Visibility = Visibility.Hidden;
+                            btnStepOut.Visibility = Visibility.Hidden;
+                            btnStepIn.Visibility = Visibility.Hidden;
+                            btnExtend.Visibility = Visibility.Hidden;
+                        }
+                        else if (lastAction.Transaction_Type == Transaction_Type.Check_In)
+                        {
+                            btnCheckIn.Visibility = Visibility.Hidden;
+                            btnCheckOut.Visibility = Visibility.Visible;
+                            btnStepOut.Visibility = Visibility.Visible;
+                            btnStepIn.Visibility = Visibility.Hidden;
+                            btnExtend.Visibility = Visibility.Visible;
+                        }
+                        else if (lastAction.Transaction_Type == Transaction_Type.Step_Out)
+                        {
+                            btnCheckIn.Visibility = Visibility.Hidden;
+                            btnCheckOut.Visibility = Visibility.Hidden;
+                            btnStepOut.Visibility = Visibility.Hidden;
+                            btnStepIn.Visibility = Visibility.Visible;
+                            btnExtend.Visibility = Visibility.Visible;
+                        }
+                        else if (lastAction.Transaction_Type == Transaction_Type.Step_In)
+                        {
+                            btnCheckIn.Visibility = Visibility.Hidden;
+                            btnCheckOut.Visibility = Visibility.Visible;
+                            btnStepOut.Visibility = Visibility.Visible;
+                            btnStepIn.Visibility = Visibility.Hidden;
+                            btnExtend.Visibility = Visibility.Visible;
+                        }
+                        #endregion
+                    }));
                 }
                 catch (Exception)
                 {
+                    UnVertify();
                 }
-            }));
+            }
+            else
+            {
+                UnVertify();
+            }
         }
 
         private void ClaculateWorkHours()
@@ -371,7 +387,7 @@ namespace Employees
                     #region get the first checkIn today
 
                     empService = new Service1Client();
-                    trans = empService.getAttendTransByIDDate(FingerprintCapturer.CurrEmployee.Id, currYear, currMonth, day).ToList();
+                    trans = empService.getAttendTransByIDDate(FingerprintCapturer.CurrEmployee.Id, date, date.AddHours(24)).ToList();
                     trans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                     temp = trans.Where(s => s.Transaction_Type == Transaction_Type.Check_In).ToList();
                     temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
@@ -386,7 +402,7 @@ namespace Employees
                         {
                             DateTime nextDate = new DateTime(currYear, currMonth, day);
                             nextDate = nextDate.AddDays(1);
-                            List<IAttendance_Transaction> nextDayTrans = empService.getAttendTransByIDDate(FingerprintCapturer.CurrEmployee.Id, currYear, currMonth, nextDate.Day).ToList();
+                            List<IAttendance_Transaction> nextDayTrans = empService.getAttendTransByIDDate(FingerprintCapturer.CurrEmployee.Id, nextDate, nextDate.AddHours(24)).ToList();
                             nextDayTrans.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                             foreach (var item in nextDayTrans)
                             {
@@ -576,12 +592,16 @@ namespace Employees
             }
             catch (Exception)
             {
-                MessageBox.Show("There is a problem with connection to the server please check it and try again.");
+                //MessageBox.Show("There is a problem with connection to the server please check it and try again.");
+                mainLabel.Text = string.Format("There is a problem with connection to the server please check it and try again.");
             }
         }
 
         private void UnVertify()
         {
+            workedHours = new TimeSpan();
+            breakHours = new TimeSpan();
+            report = new List<ReportItem>();
             infoSP.Visibility = Visibility.Hidden;
             spActions.Visibility = Visibility.Hidden;
             //spProfile.Visibility = Visibility.Hidden;
@@ -597,7 +617,7 @@ namespace Employees
                 dispatcherTimer.Stop();
                 NewEmployee ne = new NewEmployee();
                 ne.ShowDialog();
-                startTimer(60);
+                startTimer(3 * 60);
             }
             catch (Exception)
             {
@@ -608,12 +628,10 @@ namespace Employees
         {
             try
             {
-                
                 Service1Client empService = new Service1Client();
                 empService.checkIn(FingerprintCapturer.CurrEmployee.Id);
                 Vertify();
                 empService.Close();
-                //startTimer(1);
                 btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 sendEmail(Transaction_Type.Check_In);
             }
@@ -632,18 +650,7 @@ namespace Employees
             return pass;
         }
 
-        private void startTimer(int sec)
-        {
-            try
-            {
-                dispatcherTimer.Tick += new EventHandler(dispatcherTimer_Tick);
-                dispatcherTimer.Interval = new TimeSpan(0, 0, sec);
-                dispatcherTimer.Start();
-            }
-            catch (Exception)
-            {
-            }
-        }
+
 
         private void btnCheckOut_Click(object sender, RoutedEventArgs e)
         {
@@ -653,7 +660,6 @@ namespace Employees
                 empService.checkOut(FingerprintCapturer.CurrEmployee.Id);
                 Vertify();
                 empService.Close();
-                //startTimer(1);
                 btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 sendEmail(Transaction_Type.Check_Out);
             }
@@ -670,7 +676,6 @@ namespace Employees
                 empService.stepOut(FingerprintCapturer.CurrEmployee.Id);
                 Vertify();
                 empService.Close();
-                //startTimer(1);
                 btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 sendEmail(Transaction_Type.Step_Out);
             }
@@ -687,7 +692,6 @@ namespace Employees
                 empService.stepIn(FingerprintCapturer.CurrEmployee.Id);
                 Vertify();
                 empService.Close();
-                //startTimer(1);
                 btnClose.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 sendEmail(Transaction_Type.Step_In);
             }
@@ -702,7 +706,7 @@ namespace Employees
             {
                 Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    mainLabel.Text = string.Format("Please Scan your fingure ...");
+                    mainLabel.Text = string.Format("Please Scan your finger ...");
                     var uri = new Uri("pack://application:,,,/images/finger_reader.gif");
                     var bitmap = new BitmapImage(uri);
                     ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
@@ -721,7 +725,7 @@ namespace Employees
                 dispatcherTimer.Stop();
                 attendance at = new attendance();
                 at.ShowDialog();
-                startTimer(60);
+                startTimer(3 * 60);
             }
             catch (Exception)
             {
@@ -735,7 +739,7 @@ namespace Employees
                 dispatcherTimer.Stop();
                 EmployeesActions emps = new EmployeesActions();
                 emps.ShowDialog();
-                startTimer(60);
+                startTimer(3 * 60);
                 Vertify();
             }
             catch (Exception)
@@ -756,7 +760,7 @@ namespace Employees
                 fixAnAction fa = new fixAnAction();
                 fa.ShowDialog();
                 Vertify();
-                startTimer(60);
+                startTimer(3 * 60);
             }
             catch (Exception)
             {
@@ -779,23 +783,78 @@ namespace Employees
             }
         }
 
+        private StringBuilder DailyActionsMessageBody()
+        {
+            StringBuilder strB = new StringBuilder();
+            //create html & table
+            strB.AppendLine("<html><body><center><" +
+                            "table border='0' align='center' cellpadding='5' cellspacing='0' style='border-collapse:collapse;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
+            strB.AppendLine("<tbody>");
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + DateTime.Now.ToLongDateString() + "</td>");
+            strB.AppendLine("</tr>");
+
+            //cteate table header
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Work Period" + "</td>");
+            strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + workedHours.ToString(@"hh\:mm") + "</td>");
+            strB.AppendLine("</tr>");
+
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Break Period" + "</td>");
+            strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + breakHours.ToString(@"hh\:mm") + "</td>");
+            strB.AppendLine("</tr>");
+
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + "Detials" + "</td>");
+            strB.AppendLine("</tr>");
+            try
+            {
+                #region get Today transactions
+
+                Service1Client empService = new Service1Client();
+                List<IAttendance_Transaction> actions = empService.getAttendance_TransactionByNameDate(FingerprintCapturer.CurrEmployee.Id, DateTime.Now).ToList();
+                empService.Close();
+                #endregion
+                //create table body
+                strB.AppendLine("<tr>");
+                //var rows = GetDataGridRows(dg);
+                foreach (var item in actions)
+                {
+                    strB.AppendLine("<tr>");
+                    strB.AppendLine("<td style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.Transaction_Type + "</td>");
+                    strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.Transaction_Date.ToString("hh:mm tt") + "</td>");
+                    strB.AppendLine("</tr>");
+                }
+            }
+            catch (Exception)
+            {
+            }
+            strB.AppendLine("</tbody>");
+            ////table footer & end of html file
+            strB.AppendLine("</table></center></body></html>");
+            return strB;
+        }
+
         private async void sendEmail(Transaction_Type type)
         {
             try
             {
-                StringBuilder message = ReportManager.htmlMessageBody(FingerprintCapturer.CurrEmployee, new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1), new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month)));
+                StringBuilder message = DailyActionsMessageBody();
                 System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
-                //string message = string.Format("{0} {1} had {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name.ToUpper(), FingerprintCapturer.CurrEmployee.Last_Name.ToUpper(),type.ToString(), DateTime.Now);
-                MailMessage mail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, type.ToString(), message.ToString());
-                //NetworkCredential auth = new NetworkCredential("REDACTED",secur
+                MailMessage Empmail = new MailMessage("REDACTED", FingerprintCapturer.CurrEmployee.Email, type.ToString(), message.ToString());
+                MailMessage Adminmail = new MailMessage("REDACTED", "REDACTED@example.com", string.Format("{0} {1} {2} at {3}", FingerprintCapturer.CurrEmployee.First_Name, FingerprintCapturer.CurrEmployee.Last_Name, type.ToString(), DateTime.Now.ToString("f")), message.ToString());
                 SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
                 client.EnableSsl = true;
-                mail.IsBodyHtml = true;
+                Empmail.IsBodyHtml = true;
+                Adminmail.IsBodyHtml = true;
                 client.Credentials = SMTPUserInfo;
-                await client.SendMailAsync(mail);
+                await client.SendMailAsync(Empmail);
+                await client.SendMailAsync(Adminmail);
             }
             catch (Exception)
             {
+                //mainLabel.Text = string.Format("Failed to send email, internet connection problem.");
             }
         }
 
@@ -886,6 +945,23 @@ namespace Employees
             else if (point.Y > 200)
             {
                 menuMain.Visibility = Visibility.Hidden;
+            }
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if ((Keyboard.Modifiers == (ModifierKeys.Shift | ModifierKeys.Control)) && (e.Key == Key.Insert))
+            {
+                try
+                {
+                    dispatcherTimer.Stop();
+                    NewEmployee ne = new NewEmployee();
+                    ne.ShowDialog();
+                    startTimer(3 * 60);
+                }
+                catch (Exception)
+                {
+                }
             }
         }
     }

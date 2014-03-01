@@ -4,7 +4,7 @@
         xmlns:gif="http://wpfanimatedgif.codeplex.com"
         xmlns:d="clr-namespace:Employees"
         Title="MainWindow"
-        Height="1389.716" Width="1742.91" Loaded="Window_Loaded" WindowState="Maximized" WindowStyle="None" FontSize="18" MouseMove="Window_MouseMove">
+        Height="1389.716" Width="1742.91" Loaded="Window_Loaded" WindowState="Maximized" WindowStyle="None" FontSize="18" MouseMove="Window_MouseMove" KeyDown="Window_KeyDown">
     <Grid>
         <DockPanel Name="mainDockPanel" LastChildFill="True">
             <StackPanel DockPanel.Dock="Top">
@@ -38,7 +38,7 @@
             <StackPanel Name="spScanFingre" DockPanel.Dock="Top" Margin="10">
                 <GroupBox>
                     <StackPanel Margin="10">
-                        <TextBlock Name="mainLabel" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Margin="10">please scan your finger:</TextBlock>
+                        <TextBlock Name="mainLabel" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="24" Margin="10">Please Scan your finger ...</TextBlock>
                         <Image Name="fingurePrint" gif:ImageBehavior.AnimatedSource="/images/finger_reader.gif" gif:ImageBehavior.AnimationCompleted="AnimationCompleted" gif:ImageBehavior.AutoStart="False" gif:ImageBehavior.RepeatBehavior="1x" Width="320" Height="320" Stretch="Uniform"></Image>
                     </StackPanel>
                 </GroupBox>
@@ -82,7 +82,7 @@
                                     <TextBlock HorizontalAlignment="Center">Extend</TextBlock>
                                 </StackPanel>
                             </Button>
-                            <Button Name="btnClose"  Margin="5" Width="140" Background="White" BorderBrush="White" Click="btnClose_Click">
+                            <Button Name="btnClose"  Margin="5" Width="140" Background="White" BorderBrush="White" Click="btnClose_Click" IsCancel="True">
                                 <StackPanel Margin="5">
                                     <Image Source="/images/close-group.png" Width="120"></Image>
                                     <TextBlock HorizontalAlignment="Center">Close</TextBlock>

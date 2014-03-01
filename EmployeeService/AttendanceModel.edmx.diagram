@@ -8,9 +8,9 @@
         <EntityTypeShape EntityType="Model1.Employee" Width="2" PointX="4.375" PointY="2.25" IsExpanded="true" />
         <EntityTypeShape EntityType="Model1.Attendance_Transaction" Width="2" PointX="7.125" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="Model1.Monthly_Schedule" Width="1.875" PointX="7.125" PointY="4.625" IsExpanded="true" />
-        <AssociationConnector Association="Model1.EmployeeAttendance_Transaction" ></AssociationConnector>
-        <AssociationConnector Association="Model1.EmployeeMonthly_Schedule" />
         <EntityTypeShape EntityType="Model1.Holiday" Width="1.5" PointX="9.75" PointY="4.625" IsExpanded="true" />
+        <AssociationConnector Association="Model1.EmployeeAttendance_Transaction" />
+        <AssociationConnector Association="Model1.EmployeeMonthly_Schedule" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

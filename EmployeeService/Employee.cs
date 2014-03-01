@@ -14,13 +14,7 @@ namespace EmployeeService
     
     public partial class Employee
     {
-        public Employee()
-        {
-            this.Attendance_Transaction = new HashSet<Attendance_Transaction>();
-            this.Monthly_Schedule = new HashSet<Monthly_Schedule>();
-        }
-    
-        public int Id { get; set; }
+        public System.Guid Id { get; set; }
         public string First_Name { get; set; }
         public string Last_Name { get; set; }
         public string Email { get; set; }
@@ -34,8 +28,5 @@ namespace EmployeeService
         public bool Is_Admin { get; set; }
         public Nullable<bool> isDeleted { get; set; }
         public Nullable<bool> isSync { get; set; }
-    
-        public virtual ICollection<Attendance_Transaction> Attendance_Transaction { get; set; }
-        public virtual ICollection<Monthly_Schedule> Monthly_Schedule { get; set; }
     }
 }

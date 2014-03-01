@@ -1,0 +1,10 @@
+﻿<UserControl
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation" x:Class="Employees.Schedules">
+        <telerik:RadScheduleView Name="RSView" HorizontalAlignment="Left"  VerticalAlignment="Top" AppointmentCreated="RSView_AppointmentCreated" MinAppointmentHeight="32" FirstDayOfWeek="Monday" KeyDown="RSView_KeyDown">
+            <telerik:RadScheduleView.ViewDefinitions>
+                <telerik:MonthViewDefinition StretchGroupHeaders="False" VisibleDays="31"/>
+            </telerik:RadScheduleView.ViewDefinitions>
+        </telerik:RadScheduleView>
+</UserControl>

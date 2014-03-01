@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Employees.ServiceReference1;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,10 +22,12 @@ namespace Employees
     {
         BitmapImage image = null;
         string name;
-        public empFinalReport(BitmapImage image,string name)
+        Guid empID;
+        public empFinalReport(Guid empID, BitmapImage image, string name)
         {
             this.image = image;
             this.name = name;
+            this.empID = empID;
             InitializeComponent();
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -35,15 +38,24 @@ namespace Employees
             txtAttendedHours.Text = string.Format("{0} Hours {1} minutes", (int)FinalReport.attendedHours.TotalHours, FinalReport.attendedHours.Minutes);
             txtDelaySums.Text = string.Format("{0} Hours {1} minutes", (int)FinalReport.totalDelayshours.TotalHours, FinalReport.totalDelayshours.Minutes);
             txtFixedActions.Text = FinalReport.numberOfFiexedRows.ToString();
+            txtdeletedActions.Text = FinalReport.numberOfDeletedRows.ToString();
             txtWorkDays.Text = FinalReport.workDays.ToString();
             txtAttendedDays.Text = FinalReport.attendedDays.ToString();
             txtHolidayDays.Text = FinalReport.holidayDays.ToString();
-            txtVacationDays.Text = FinalReport.vacationDays.ToString();
+            //txtVacationDays.Text = FinalReport.vacationDays.ToString();
             txtWeekend.Text = FinalReport.weekendDays.ToString();
-            txtLeavesNum.Text = FinalReport.leavesHours.Value.TotalHours.ToString();
+            //txtLeavesNum.Text = FinalReport.leavesHours.Value.TotalHours.ToString();
             txtOvertimeSums.Text = ToHMString(FinalReport.totalOverTimeshours);
             txtCutSums.Text = ToHMString(FinalReport.totalCuthours);
             txtBalanceTime.Text = ToHMString(FinalReport.Balancehours);
+            Service1Client empService = new Service1Client();
+            int days = empService.getVacationsThisYear(empID, DateTime.Now.Year);
+            int hours = (int)empService.getLeavesThisYear(empID, DateTime.Now.Year).Value.TotalHours;
+            int addToDays = hours / 9;
+            hours -= addToDays * 9;
+            txtVacationDays.Text = days + " Days";
+            txtLeavesNum.Text = addToDays + " Days and " + hours + " Hours";
+            empService.Close();
 
         }
         static string ToHMString(TimeSpan timespan)

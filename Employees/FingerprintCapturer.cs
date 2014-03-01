@@ -57,7 +57,9 @@ namespace Employees
             get
             {
                 if (instance == null)
+                {
                     instance = new FingerprintCapturer();
+                }
                 return instance;
             }
         }
@@ -94,6 +96,27 @@ namespace Employees
                 return sample;
             }
         }
+        List<IEmployee> emps;
+        System.Windows.Threading.DispatcherTimer dispatcherTimer = new System.Windows.Threading.DispatcherTimer();
+
+        private void dispatcherTimer_Tick(object sender, EventArgs e)
+        {
+            Service1Client empService = new Service1Client();
+            emps = empService.getEmployees().ToList();
+            empService.Close();
+        }
+        private void startTimer(int sec)
+        {
+            try
+            {
+                dispatcherTimer.Tick += new EventHandler(dispatcherTimer_Tick);
+                dispatcherTimer.Interval = new TimeSpan(0, 0, sec);
+                dispatcherTimer.Start();
+            }
+            catch (Exception)
+            {
+            }
+        }
 
         public event EventHandler<FingerSannedEventArgs> FingerprintScanned;
 
@@ -109,7 +132,7 @@ namespace Employees
 
         public void Initialize()
         {
-            
+            startTimer(3 * 60);
         }
 
         private void Instance_FingerprintScanned(object sender, FingerSannedEventArgs e)
@@ -179,12 +202,14 @@ namespace Employees
             }
             catch (Exception)
             {
+                employee = null;
                 return null;
             }
         }
 
         public void OnComplete(object Capture, string ReaderSerialNumber, DPFP.Sample Sample)
         {
+            employee = null;
             sample = Sample;
             if (FingerprintScanned != null)
             {
@@ -193,9 +218,12 @@ namespace Employees
                 Verificator = new DPFP.Verification.Verification();
                 try
                 {
-                    Service1Client empService = new Service1Client();
-                    List<IEmployee> emps = empService.getEmployees().ToList();
-                    empService.Close();
+                    if (emps == null)
+                    {
+                        Service1Client empService = new Service1Client();
+                        emps = empService.getEmployees().ToList();
+                        empService.Close();
+                    }
                     connectionError = false;
                     foreach (var emp in emps)
                     {
@@ -214,6 +242,7 @@ namespace Employees
                         }
                         else
                         {
+                            employee = null;
                             vertfied = false;
                         }
                     }
@@ -222,6 +251,7 @@ namespace Employees
                 catch (Exception)
                 {
                     connectionError = true;
+                    employee = null;
                     FingerprintScanned(this, new FingerSannedEventArgs() { Sample = Sample });
                 }
             }
@@ -246,11 +276,6 @@ namespace Employees
         public void OnSampleQuality(object Capture, string ReaderSerialNumber, DPFP.Capture.CaptureFeedback CaptureFeedback)
         {
         }
-        
-
-
-
-        
     }
 
     public class FingerSannedEventArgs : EventArgs

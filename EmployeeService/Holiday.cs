@@ -14,7 +14,7 @@ namespace EmployeeService
     
     public partial class Holiday
     {
-        public int id { get; set; }
+        public System.Guid id { get; set; }
         public System.DateTime date { get; set; }
         public string remarks { get; set; }
         public Nullable<bool> isSync { get; set; }

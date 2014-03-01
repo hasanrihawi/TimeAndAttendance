@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="01369896-0230-4f82-8040-3d9682be2de8" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="5523232b-3506-4960-b711-9e356819505b" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <EnableDataBinding>true</EnableDataBinding>
@@ -21,11 +21,12 @@
     <MetadataSource Address="http://taa-service.example.com/Service1.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Service11.xsd" MetadataType="Schema" ID="645d3ab5-9e06-4570-a830-ff2a61a08155" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?xsd=xsd1" />
-    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="78159f58-6c50-413d-b930-7400bda10ff5" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?disco" />
-    <MetadataFile FileName="Service12.xsd" MetadataType="Schema" ID="6bfb8748-6333-41ab-b69f-f21c8374710e" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?xsd=xsd0" />
-    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="b1a995af-e7a7-4983-81e8-59b570146564" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?wsdl" />
-    <MetadataFile FileName="Service1.xsd" MetadataType="Schema" ID="2466294a-f75c-4af8-9a17-0a2cb2d119ce" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?xsd=xsd2" />
+    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="a2d09657-434b-4345-8f0b-791c42c69cb4" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?wsdl" />
+    <MetadataFile FileName="Service1.xsd" MetadataType="Schema" ID="9b855ba8-114f-46db-8f29-d2e320c904a2" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?xsd=xsd3" />
+    <MetadataFile FileName="Service11.xsd" MetadataType="Schema" ID="87ba7297-e899-4420-a9aa-c1b381586575" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?xsd=xsd2" />
+    <MetadataFile FileName="Service12.xsd" MetadataType="Schema" ID="8edb0c76-5204-436c-aa01-b495e17aaaf0" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?xsd=xsd1" />
+    <MetadataFile FileName="Service13.xsd" MetadataType="Schema" ID="6c05760f-d197-42d9-8205-762a4a3766c1" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?xsd=xsd0" />
+    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="b704b4f5-f013-436e-90b5-1d6009a349e6" SourceId="1" SourceUrl="http://taa-service.example.com/Service1.svc?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

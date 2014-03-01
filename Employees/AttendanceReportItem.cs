@@ -14,6 +14,7 @@ namespace Employees
 
         }
         public int day { get; set; }
+        public DateTime date { get; set; }
         public string dayAsString { get; set; }
         public Schedule_Type type { get; set; }
         public Nullable<DateTime> start_time { get; set; }
@@ -39,20 +40,11 @@ namespace Employees
                 }
             }
         }
-        //public string overTimeString
-        //{
-        //    get
-        //    {
-        //        return ToHMString(overTime.Value);
-        //    }
-        //}
         public Nullable<TimeSpan> mondatory_hours { get; set; }
         public Nullable<TimeSpan> attendance_hours { get; set; }
         public IsExtended extended { get; set; }
         public Nullable<TimeSpan> break_hours { get; set; }
         public Nullable<TimeSpan> leave_hours { get; set; }
-        
-
         static string ToHMString(TimeSpan timespan)
         {
             if (timespan.Ticks < 0) return "-" + ToHMString(timespan.Negate());
@@ -69,6 +61,7 @@ namespace Employees
         public static TimeSpan totalCuthours { get; set; }
         public static TimeSpan Balancehours { get; set; }
         public static int numberOfFiexedRows { get; set; }
+        public static int numberOfDeletedRows { get; set; }
         public static int workDays { get; set; }
         public static int attendedDays { get; set; }
         public static int holidayDays { get; set; }

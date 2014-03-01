@@ -210,7 +210,7 @@ namespace Employees
                             Service1Client empService = new Service1Client();
                             foreach (var rang in ranges)
                             {
-                                empService.newAttend(ss.Id, rang.Start, rang.End, Convert.ToInt32(timeSart.Value), Convert.ToInt32(timeEnd.Value), status);
+                                empService.newAttend(ss.Id, rang.Start, rang.End, Convert.ToInt32(timeSart.Value), Convert.ToInt32(timeEnd.Value), status,string.Empty);
                             }
                             empService.Close();
                         }

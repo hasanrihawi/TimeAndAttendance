@@ -31,79 +31,79 @@ namespace EmployeeService
         [OperationContract]
         void syncHolidays(List<IHolidays> HolidaysToSync);
         [OperationContract]
-        List<IAttendance_Transaction> getAttendance_TransactionByNameDate(int empID, DateTime date);
+        List<IAttendance_Transaction> getAttendance_TransactionByNameDate(Guid empID, DateTime date);
         [OperationContract]
-        List<IAttendance_Transaction> getAttendTransByIDDate(int empID, int year, int month, int day);
+        List<IAttendance_Transaction> getAttendTransByIDDate(Guid empID, DateTime start, DateTime end);
         [OperationContract]
-        List<IMonthly_Schedule> getDaySechedByIDDate(int empID, int year, int month, int day);
+        List<IMonthly_Schedule> getDaySechedByIDDate(Guid empID, DateTime start, DateTime end);
         [OperationContract]
-        List<IAttendance_Transaction> getAtt_TransByTwoDays(int empID);
+        List<IAttendance_Transaction> getAtt_TransByTwoDays(Guid empID);
         [OperationContract]
-        List<IMonthly_Schedule> getMonthly_Schedule(int empID, int year, int month);
+        List<IMonthly_Schedule> getMonthly_Schedule(Guid empID, int year, int month);
         [OperationContract]
         bool Enroll(byte[] Template, string firstName, string lastName, string email, DateTime startDate, Boolean isActive, DateTime deactiveDate, Employee_Type empType, int salary, Boolean isAmin, byte[] image);
         [OperationContract]
-        IEmployee getEmployee(int id);
+        IEmployee getEmployee(Guid id);
         [OperationContract]
         List<IEmployee> getDeveloperEmployees();
         [OperationContract]
         List<IEmployee> getTechnical_SupportEmployees();
         [OperationContract]
-        int getCheckedIN(int CurrEmployeeId);
+        int getCheckedIN(Guid CurrEmployeeId);
         [OperationContract]
-        int getCheckedOUT(int CurrEmployeeId);
+        int getCheckedOUT(Guid CurrEmployeeId);
         [OperationContract]
-        int getStepedINCount(int CurrEmployeeId);
+        int getStepedINCount(Guid CurrEmployeeId);
         [OperationContract]
-        int getStepedOUTCount(int CurrEmployeeId);
+        int getStepedOUTCount(Guid CurrEmployeeId);
         [OperationContract]
-        bool getExtendOrNot(int empID, DateTime currenteDate);
+        bool[] getExtendOrNot(Guid empID, DateTime start, DateTime end);
         [OperationContract]
-        void checkIn(int empID);
+        void checkIn(Guid empID);
         [OperationContract]
-        void checkOut(int empID);
+        void checkOut(Guid empID);
         [OperationContract]
-        void stepIn(int empID);
+        void stepIn(Guid empID);
         [OperationContract]
-        void stepOut(int empID);
+        void stepOut(Guid empID);
         [OperationContract]
-        void newAttend(int empID, DateTime startDate , DateTime endDate, int startHour, int endHour, Schedule_Type type);
+        void newAttend(Guid empID, DateTime startDate, DateTime endDate, int startHour, int endHour, Schedule_Type type, string remarks);
         [OperationContract]
-        void doSpecifiedAction(int empID, DateTime date, Transaction_Type type);
+        void doSpecifiedAction(Guid empID, DateTime date, Transaction_Type type);
         [OperationContract]
-        IAttendance_Transaction getLastAction(int empID);
+        IAttendance_Transaction getLastAction(Guid empID);
         [OperationContract]
-        void updateEmployeeInformation(int empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin);
+        void updateEmployeeInformation(Guid empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin);
         [OperationContract]
-        void deleteLastAction(int empID);
+        void deleteLastAction(Guid empID);
         [OperationContract]
-        void deleteSpecifiedAction(int actionID);
+        void deleteSpecifiedAction(Guid actionID);
         [OperationContract]
-        void deleteSpecifiedSchedule(int scheduleID);
+        void deleteSpecifiedSchedule(Guid scheduleID);
         // TODO: Add your service operations here
         [OperationContract]
-        int getVacationsThisYear(int empID, int year);
+        int getVacationsThisYear(Guid empID, int year);
         [OperationContract]
-        TimeSpan? getLeavesThisYear(int empID, int year);
+        TimeSpan? getLeavesThisYear(Guid empID, int year);
         [OperationContract]
         List<IHolidays> getHolidays();
         [OperationContract]
-        void deleteHoliday(int holdayID);
+        void deleteHoliday(Guid holdayID);
         [OperationContract]
         void addHoliday(DateTime date, string description);
         [OperationContract]
-        bool isDayHoliday(int month, int day);
+        bool[] isDayHoliday(DateTime start, DateTime end);
         [OperationContract]
-        int getFixedRowsCount(int empID,DateTime startDate, DateTime endDate);
+        int getFixedRowsCount(Guid empID, DateTime startDate, DateTime endDate);
         [OperationContract]
-        int getDeletedActionsCount(int empID, DateTime startDate, DateTime endDate);
+        int getDeletedActionsCount(Guid empID, DateTime startDate, DateTime endDate);
     }
 
     [DataContract]
     public class IEmployee
     {
         [DataMember]
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         [DataMember]
         public string First_Name { get; set; }
         [DataMember]
@@ -130,7 +130,7 @@ namespace EmployeeService
         public bool? isDeleted { get; set; }
         [DataMember]
         public bool? isSync { get; set; }
-        public IEmployee(int Id, string First_Name, string Last_Name, string Email, byte[] FingurePrint, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin, bool? isDeleted, bool? isSync)
+        public IEmployee(Guid Id, string First_Name, string Last_Name, string Email, byte[] FingurePrint, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin, bool? isDeleted, bool? isSync)
         {
             this.Id = Id;
             this.First_Name = First_Name;
@@ -153,7 +153,7 @@ namespace EmployeeService
     public class IAttendance_Transaction
     {
         [DataMember]
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         [DataMember]
         public System.DateTime Transaction_Date { get; set; }
         [DataMember]
@@ -161,18 +161,21 @@ namespace EmployeeService
         [DataMember]
         public bool Is_Fixed { get; set; }
         [DataMember]
-        public int Employee_Id { get; set; }
+        public Guid Employee_Id { get; set; }
+        [DataMember]
+        public string remarks { get; set; }
         [DataMember]
         public bool? isDeleted { get; set; }
         [DataMember]
         public bool? isSync { get; set; }
-        public IAttendance_Transaction(int Id, DateTime Transaction_Date, Transaction_Type Transaction_Type, bool Is_Fixed, int Employee_Id, bool? isDeleted, bool? isSync)
+        public IAttendance_Transaction(Guid Id, DateTime Transaction_Date, Transaction_Type Transaction_Type, bool Is_Fixed, Guid Employee_Id, string remarks, bool? isDeleted, bool? isSync)
         {
             this.Id = Id;
             this.Transaction_Date = Transaction_Date;
             this.Transaction_Type = Transaction_Type;
             this.Is_Fixed = Is_Fixed;
             this.Employee_Id = Employee_Id;
+            this.remarks = remarks;
             this.isDeleted = isDeleted;
             this.isSync = isSync;
         }
@@ -182,7 +185,7 @@ namespace EmployeeService
     public class IMonthly_Schedule
     {
         [DataMember]
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         [DataMember]
         public System.DateTime Start_Date { get; set; }
         [DataMember]
@@ -194,12 +197,14 @@ namespace EmployeeService
         [DataMember]
         public Schedule_Type Type { get; set; }
         [DataMember]
-        public int Employee_Id { get; set; }
+        public Guid Employee_Id { get; set; }
+        [DataMember]
+        public string remarks { get; set; }
         [DataMember]
         public bool? isDeleted { get; set; }
         [DataMember]
         public bool? isSync { get; set; }
-        public IMonthly_Schedule(int Id, DateTime Start_Date, DateTime End_Date, Nullable<System.TimeSpan> Attend_Start_Time, Nullable<System.TimeSpan> Attend_End_Time, Schedule_Type Type, int Employee_Id, bool? isDeleted, bool? isSync)
+        public IMonthly_Schedule(Guid Id, DateTime Start_Date, DateTime End_Date, Nullable<System.TimeSpan> Attend_Start_Time, Nullable<System.TimeSpan> Attend_End_Time, Schedule_Type Type, Guid Employee_Id, string remarks, bool? isDeleted, bool? isSync)
         {
             this.Id = Id;
             this.Start_Date = Start_Date;
@@ -208,6 +213,7 @@ namespace EmployeeService
             this.Attend_End_Time = Attend_End_Time;
             this.Type = Type;
             this.Employee_Id = Employee_Id;
+            this.remarks = remarks;
             this.isDeleted = isDeleted;
             this.isSync = isSync;
         }
@@ -217,7 +223,7 @@ namespace EmployeeService
     public class IHolidays
     {
         [DataMember]
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         [DataMember]
         public DateTime date { get; set; }
         [DataMember]
@@ -226,7 +232,7 @@ namespace EmployeeService
         public bool? isDeleted { get; set; }
         [DataMember]
         public bool? isSync { get; set; }
-        public IHolidays(int Id, DateTime date, string description, bool? isDeleted, bool? isSync)
+        public IHolidays(Guid Id, DateTime date, string description, bool? isDeleted, bool? isSync)
         {
             this.Id = Id;
             this.date = date;

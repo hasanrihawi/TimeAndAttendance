@@ -52,6 +52,7 @@ namespace Employees
 
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            rbSchedule.IsChecked = true;
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
             empTypeCB.SelectedItem = Employee_Type.Developer;
             var months = System.Globalization.DateTimeFormatInfo.InvariantInfo.MonthNames;
@@ -68,16 +69,25 @@ namespace Employees
                 Service1Client empService = new Service1Client();
                 emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
                 empService.Close();
+                emplist.SelectedItem = emplist.Items[0];
             }
             catch (Exception)
             {
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
+
         }
 
         private void emplistS_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            getSchedule();
+            if (rbSchedule.IsChecked == true)
+            {
+                getSchedule();
+            }
+            else
+            {
+                getGrid();
+            }
         }
 
         private void getSchedule()
@@ -88,7 +98,30 @@ namespace Employees
                 if (selected != null)
                 {
                     Service1Client empService = new Service1Client();
-                    ststusDG.ItemsSource = empService.getMonthly_Schedule(selected.Id, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
+                    Schedules ssss = new Schedules(selected, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
+                    ss2.Children.Clear();
+                    ss2.Children.Add(ssss);
+                    //ststusDG.ItemsSource = empService.getMonthly_Schedule(selected.Id, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
+                    empService.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void getGrid()
+        {
+            IEmployee selected = (IEmployee)emplist.SelectedItem;
+            try
+            {
+                if (selected != null)
+                {
+                    Service1Client empService = new Service1Client();
+                    Schedules2 ssss = new Schedules2(selected, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
+                    ss2.Children.Clear();
+                    ss2.Children.Add(ssss);
+                    //ststusDG.ItemsSource = empService.getMonthly_Schedule(selected.Id, (int)cbYears.SelectedValue, (int)cbMonths.SelectedIndex + 1);
                     empService.Close();
                 }
             }
@@ -102,35 +135,40 @@ namespace Employees
             this.Close();
         }
 
-        private void MenuItem_Click(object sender, RoutedEventArgs e)
-        {
-            if (MessageBox.Show("All selected rows will be deleted ?", "Delete Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-            {
-                try
-                {
-                    foreach (var item in ststusDG.SelectedItems)
-                    {
-                        IMonthly_Schedule monthSeched = (IMonthly_Schedule)item;
-                        Service1Client empService = new Service1Client();
-                        empService.deleteSpecifiedSchedule(monthSeched.Id);
-                        empService.Close();
-                    }
-                    getSchedule();
-                }
-                catch (Exception)
-                {
-                }
-            }
-        }
-
         private void cbYears_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            getSchedule();
+            if (rbSchedule.IsChecked == true)
+            {
+                getSchedule();
+            }
+            else
+            {
+                getGrid();
+            }
         }
 
         private void cbMonths_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            getSchedule();
+            if (rbSchedule.IsChecked == true)
+            {
+                getSchedule();
+            }
+            else
+            {
+                getGrid();
+            }
+        }
+
+        private void changeView_Click(object sender, RoutedEventArgs e)
+        {
+            if (rbSchedule.IsChecked == true)
+            {
+                getSchedule();
+            }
+            else
+            {
+                getGrid();
+            }
         }
     }
 }

@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="Employees.Schedules2"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d">
+    <DataGrid Name="ststusDG" AutoGenerateColumns="False" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Visible">
+        <DataGrid.ContextMenu>
+            <ContextMenu >
+                <MenuItem Header="delete selected rows" Click="MenuItem_Click"/>
+            </ContextMenu>
+        </DataGrid.ContextMenu>
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Type" Width="160" Binding="{Binding Type}" >
+                <!--<DataGridTextColumn.ElementStyle>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Style.Triggers>
+                                        <Trigger Property="Text" Value="Attendance">
+                                            <Setter Property="Background" Value="#50AB30"/>
+                                        </Trigger>
+                                        <Trigger Property="Text" Value="leave">
+                                            <Setter Property="Background" Value="#9E1F1A"/>
+                                        </Trigger>
+                                        <Trigger Property="Text" Value="Vacation">
+                                            <Setter Property="Background" Value="#D85D00"/>
+                                        </Trigger>
+                                        <Trigger Property="Text" Value="holiday">
+                                            <Setter Property="Background" Value="#D9A200"/>
+                                        </Trigger>
+                                        <Trigger Property="Text" Value="Weekend">
+                                            <Setter Property="Background" Value="#B1CA00"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>-->
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="From" Width="160" Binding="{Binding Start_Date,StringFormat={}\{0:dd/MM/yyyy \}}" IsReadOnly="True" />
+            <DataGridTextColumn Header="To" Width="160" Binding="{Binding End_Date,StringFormat={}\{0:dd/MM/yyyy \}}" IsReadOnly="True" />
+            <DataGridTextColumn Header="Start Time" Width="150" Binding="{Binding Attend_Start_Time, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" />
+            <DataGridTextColumn Header="End Time" Width="150" Binding="{Binding Attend_End_Time, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" />
+            <DataGridTextColumn Header="Remarks" Width="150" Binding="{Binding remarks}" />
+        </DataGrid.Columns>
+    </DataGrid>
+</UserControl>
