@@ -33,8 +33,9 @@ namespace Employees
                 dgHolidays.ItemsSource = empService.getHolidays();
                 empService.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("holidays", ex);  
             }
         }
 
@@ -55,8 +56,9 @@ namespace Employees
                     empService.Close();
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("holidays", ex);
             }
         }
 
@@ -76,8 +78,9 @@ namespace Employees
                     empService.Close();
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("holidays", ex);
             }
         }
     }

@@ -86,54 +86,53 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                Employee item = ctx.Employees.Where(c => c.Id == id).Where(c => c.isDeleted == null || c.isDeleted != true).FirstOrDefault();
+                Employee item = ctx.Employees.Where(c => c.Id == id && ( c.isDeleted == null || c.isDeleted != true)).FirstOrDefault();
                 return new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin, item.isDeleted, item.isSync);
             }
         }
 
-        public int getStepedINCount(Guid CurrEmployeeId)
-        {
-            using (var ctx = new Model1Container())
-            {
-                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
+        //public int getStepedINCount(Guid CurrEmployeeId)
+        //{
+        //    using (var ctx = new Model1Container())
+        //    {
+        //        DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
+        //        return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_In)
+        //            .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).Count();
+        //    }
+        //}
 
-                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_In)
-                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).Count();
-            }
-        }
+        //public int getStepedOUTCount(Guid CurrEmployeeId)
+        //{
+        //    using (var ctx = new Model1Container())
+        //    {
+        //        DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
-        public int getStepedOUTCount(Guid CurrEmployeeId)
-        {
-            using (var ctx = new Model1Container())
-            {
-                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
+        //        return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_Out)
+        //            .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).Count();
+        //    }
+        //}
 
-                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Step_Out)
-                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).Count();
-            }
-        }
+        //public int getCheckedIN(Guid CurrEmployeeId)
+        //{
+        //    using (var ctx = new Model1Container())
+        //    {
+        //        DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
-        public int getCheckedIN(Guid CurrEmployeeId)
-        {
-            using (var ctx = new Model1Container())
-            {
-                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
+        //        return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_In)
+        //            .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).Count();
+        //    }
+        //}
 
-                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_In)
-                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).Count();
-            }
-        }
+        //public int getCheckedOUT(Guid CurrEmployeeId)
+        //{
+        //    using (var ctx = new Model1Container())
+        //    {
+        //        DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
 
-        public int getCheckedOUT(Guid CurrEmployeeId)
-        {
-            using (var ctx = new Model1Container())
-            {
-                DateTime currenteDate = DateTime.Now.Date.AddDays(-2);
-
-                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_Out)
-                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).Count();
-            }
-        }
+        //        return ctx.Attendance_Transaction.Where(c => c.EmployeeId == CurrEmployeeId).Where(c => c.Transaction_Type == Transaction_Type.Check_Out)
+        //            .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).Count();
+        //    }
+        //}
 
         public bool Enroll(byte[] Template, string firstName, string lastName, string email, DateTime startDate, bool isActive, DateTime deactiveDate, Employee_Type empType, int salary, bool isAmin, byte[] image)
         {
@@ -241,9 +240,11 @@ namespace EmployeeService
             using (var ctx = new Model1Container())
             {
                 DateTime currenteDate = DateTime.Now.Date.AddDays(-1);
-                List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
-                    .Where(c => c.Transaction_Type != Transaction_Type.Extend)
-                    .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted == false).ToList();
+                List<Attendance_Transaction> temp = ctx.Attendance_Transaction
+                        .Where(c => c.EmployeeId == empID
+                        && c.Transaction_Type != Transaction_Type.Extend
+                        && c.Transaction_Date >= currenteDate 
+                        && (c.isDeleted == null || c.isDeleted == false)).ToList();
                 temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 Attendance_Transaction at = temp.LastOrDefault();
                 if (at != null)
@@ -255,7 +256,7 @@ namespace EmployeeService
             }
         }
 
-        public void updateEmployeeInformation(Guid empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin)
+        public void updateEmployeeInformation(Guid empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image,byte[] fingerPrint, Employee_Type Employee_Type, int Salary, bool Is_Admin)
         {
             using (var ctx = new Model1Container())
             {
@@ -273,6 +274,10 @@ namespace EmployeeService
                     if (Email != null)
                     {
                         emp.Email = Email;
+                    }
+                    if (fingerPrint != null)
+                    {
+                        emp.FingurePrint = fingerPrint;
                     }
 
                     emp.Start_Date = Start_Date;
@@ -294,15 +299,24 @@ namespace EmployeeService
         public bool[] getExtendOrNot(Guid empID, DateTime start, DateTime end)
         {
             TimeSpan ts = end.Subtract(start);
-            bool[] days = new bool[ts.Days];
+            bool[] days;
+            if (ts.Days>0)
+            {
+                days = new bool[ts.Days];
+            }
+            else
+            {
+                days = new bool[1];
+            }
             using (var ctx = new Model1Container())
             {
                 int i = 0;
                 for (DateTime date = start; date < end; date = date.AddDays(1))
                 {
-                    days[i] = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID && c.Transaction_Type == Transaction_Type.Extend)
-                    .Where(c => c.Transaction_Date.Day == date.Day && c.Transaction_Date.Month == date.Month && c.Transaction_Date.Year == date.Year)
-                    .Where(c => c.isDeleted == null || c.isDeleted == false).Count() > 0;
+                    days[i] = ctx.Attendance_Transaction
+                    .Where(c => c.EmployeeId == empID && c.Transaction_Type == Transaction_Type.Extend
+                    && c.Transaction_Date.Day == date.Day && c.Transaction_Date.Month == date.Month && c.Transaction_Date.Year == date.Year
+                    && ( c.isDeleted == null || c.isDeleted == false)).Count() > 0;
                     i++;
                 }
                 return days;
@@ -316,7 +330,7 @@ namespace EmployeeService
                 DateTime currenteDate = DateTime.Now.Date;
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
                     .Where(c => c.Transaction_Date >= currenteDate).Where(c => c.isDeleted == null || c.isDeleted != true).ToList();
-                //temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
+                temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 Attendance_Transaction at = temp.LastOrDefault();
                 if (at != null)
                 {
@@ -377,8 +391,9 @@ namespace EmployeeService
             DateTime lastDayOfYear = new DateTime(year + 1, 1, 1).AddDays(-1);
             using (var ctx = new Model1Container())
             {
-                List<Monthly_Schedule> list = ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.Vacation)
-                    .Where(c => c.Start_Date < lastDayOfYear).Where(c => c.isDeleted == null || c.isDeleted != true).ToList();
+                List<Monthly_Schedule> list = ctx.Monthly_Schedule
+                    .Where(c => c.EmployeeId == empID && c.Schedule_Type == Schedule_Type.Vacation
+                    && c.Start_Date < lastDayOfYear && (c.isDeleted == null || c.isDeleted != true)).ToList();
                 foreach (var item in list)
                 {
                     for (DateTime day = item.Start_Date; day <= item.End_Date; day = day.AddDays(1))
@@ -395,8 +410,11 @@ namespace EmployeeService
             TimeSpan? leaveHours = new TimeSpan();
             using (var ctx = new Model1Container())
             {
-                List<Monthly_Schedule> list = ctx.Monthly_Schedule.Where(c => c.EmployeeId == empID).Where(c => c.Schedule_Type == Schedule_Type.leave)
-                    .Where(c => c.Start_Date.Year == DateTime.Now.Year).Where(c => c.isDeleted == null || c.isDeleted != true).ToList();
+                List<Monthly_Schedule> list = ctx.Monthly_Schedule
+                    .Where(c => c.EmployeeId == empID
+                    && c.Schedule_Type == Schedule_Type.leave
+                    && c.Start_Date.Year == DateTime.Now.Year
+                    && (c.isDeleted == null || c.isDeleted != true)).ToList();
                 foreach (var item in list)
                 {
                     leaveHours += new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, item.Attend_End_Time, 0, 0) - new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, item.Attend_Start_Time, 0, 0);
@@ -462,9 +480,10 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
-                    .Where(c => c.Transaction_Date >= startDate && c.Transaction_Date <= endDate)
-                    .Where(c => c.Is_Fixed == true).Where(c => c.isDeleted == null || c.isDeleted == false).Count();
+                return ctx.Attendance_Transaction
+                    .Where(c => c.EmployeeId == empID
+                    && c.Transaction_Date >= startDate && c.Transaction_Date <= endDate
+                    && c.Is_Fixed == true && (c.isDeleted == null || c.isDeleted == false)).Count();
             }
         }
 
@@ -472,9 +491,10 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                return ctx.Attendance_Transaction.Where(c => c.EmployeeId == empID)
-                    .Where(c => c.Transaction_Date >= startDate && c.Transaction_Date <= endDate)
-                    .Where(c => c.isDeleted == true).Count();
+                return ctx.Attendance_Transaction
+                    .Where(c => c.EmployeeId == empID
+                    && c.Transaction_Date >= startDate && c.Transaction_Date <= endDate
+                    && c.isDeleted == true).Count();
             }
         }
 
@@ -605,6 +625,21 @@ namespace EmployeeService
                 }
                 sstoreturn.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 return sstoreturn;
+            }
+        }
+
+
+        public void HideEmployee(Guid empID)
+        {
+            using (var ctx = new Model1Container())
+            {
+                var emp = ctx.Employees.Find(empID);
+                if (emp != null)
+                {
+                    emp.isDeleted = true;
+                    emp.isSync = false;
+                }
+                ctx.SaveChanges();
             }
         }
     }

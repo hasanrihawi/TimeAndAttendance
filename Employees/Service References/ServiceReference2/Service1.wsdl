@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Service1" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Service1" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://taa-service.example.com/Service1.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://taa-service.example.com/Service1.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://taa-service.example.com/Service1.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/EmployeeService" />
+      <xsd:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/EmployeeService" />
+      <xsd:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IService1_getEmployees_InputMessage">
@@ -12,6 +13,54 @@
   </wsdl:message>
   <wsdl:message name="IService1_getEmployees_OutputMessage">
     <wsdl:part name="parameters" element="tns:getEmployeesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getUnSyncEmployees_InputMessage">
+    <wsdl:part name="parameters" element="tns:getUnSyncEmployees" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getUnSyncEmployees_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getUnSyncEmployeesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getUnSyncAttendance_Trans_InputMessage">
+    <wsdl:part name="parameters" element="tns:getUnSyncAttendance_Trans" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getUnSyncAttendance_Trans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getUnSyncAttendance_TransResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getUnSyncMonthly_Sched_InputMessage">
+    <wsdl:part name="parameters" element="tns:getUnSyncMonthly_Sched" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getUnSyncMonthly_Sched_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getUnSyncMonthly_SchedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getUnSyncHolidays_InputMessage">
+    <wsdl:part name="parameters" element="tns:getUnSyncHolidays" />
+  </wsdl:message>
+  <wsdl:message name="IService1_getUnSyncHolidays_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getUnSyncHolidaysResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_syncEmployees_InputMessage">
+    <wsdl:part name="parameters" element="tns:syncEmployees" />
+  </wsdl:message>
+  <wsdl:message name="IService1_syncEmployees_OutputMessage">
+    <wsdl:part name="parameters" element="tns:syncEmployeesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_syncAttendance_Trans_InputMessage">
+    <wsdl:part name="parameters" element="tns:syncAttendance_Trans" />
+  </wsdl:message>
+  <wsdl:message name="IService1_syncAttendance_Trans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:syncAttendance_TransResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_syncMonthly_Sched_InputMessage">
+    <wsdl:part name="parameters" element="tns:syncMonthly_Sched" />
+  </wsdl:message>
+  <wsdl:message name="IService1_syncMonthly_Sched_OutputMessage">
+    <wsdl:part name="parameters" element="tns:syncMonthly_SchedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IService1_syncHolidays_InputMessage">
+    <wsdl:part name="parameters" element="tns:syncHolidays" />
+  </wsdl:message>
+  <wsdl:message name="IService1_syncHolidays_OutputMessage">
+    <wsdl:part name="parameters" element="tns:syncHolidaysResponse" />
   </wsdl:message>
   <wsdl:message name="IService1_getAttendance_TransactionByNameDate_InputMessage">
     <wsdl:part name="parameters" element="tns:getAttendance_TransactionByNameDate" />
@@ -66,30 +115,6 @@
   </wsdl:message>
   <wsdl:message name="IService1_getTechnical_SupportEmployees_OutputMessage">
     <wsdl:part name="parameters" element="tns:getTechnical_SupportEmployeesResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getCheckedIN_InputMessage">
-    <wsdl:part name="parameters" element="tns:getCheckedIN" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getCheckedIN_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getCheckedINResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getCheckedOUT_InputMessage">
-    <wsdl:part name="parameters" element="tns:getCheckedOUT" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getCheckedOUT_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getCheckedOUTResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getStepedINCount_InputMessage">
-    <wsdl:part name="parameters" element="tns:getStepedINCount" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getStepedINCount_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getStepedINCountResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getStepedOUTCount_InputMessage">
-    <wsdl:part name="parameters" element="tns:getStepedOUTCount" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getStepedOUTCount_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getStepedOUTCountResponse" />
   </wsdl:message>
   <wsdl:message name="IService1_getExtendOrNot_InputMessage">
     <wsdl:part name="parameters" element="tns:getExtendOrNot" />
@@ -205,34 +230,48 @@
   <wsdl:message name="IService1_getFixedRowsCount_OutputMessage">
     <wsdl:part name="parameters" element="tns:getFixedRowsCountResponse" />
   </wsdl:message>
-  <wsdl:message name="IService1_SyncEmployee_InputMessage">
-    <wsdl:part name="parameters" element="tns:SyncEmployee" />
+  <wsdl:message name="IService1_getDeletedActionsCount_InputMessage">
+    <wsdl:part name="parameters" element="tns:getDeletedActionsCount" />
   </wsdl:message>
-  <wsdl:message name="IService1_SyncEmployee_OutputMessage">
-    <wsdl:part name="parameters" element="tns:SyncEmployeeResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_SyncIAttendance_Transaction_InputMessage">
-    <wsdl:part name="parameters" element="tns:SyncIAttendance_Transaction" />
-  </wsdl:message>
-  <wsdl:message name="IService1_SyncIAttendance_Transaction_OutputMessage">
-    <wsdl:part name="parameters" element="tns:SyncIAttendance_TransactionResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_SyncIMonthly_Schedule_InputMessage">
-    <wsdl:part name="parameters" element="tns:SyncIMonthly_Schedule" />
-  </wsdl:message>
-  <wsdl:message name="IService1_SyncIMonthly_Schedule_OutputMessage">
-    <wsdl:part name="parameters" element="tns:SyncIMonthly_ScheduleResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_SyncIHolidays_InputMessage">
-    <wsdl:part name="parameters" element="tns:SyncIHolidays" />
-  </wsdl:message>
-  <wsdl:message name="IService1_SyncIHolidays_OutputMessage">
-    <wsdl:part name="parameters" element="tns:SyncIHolidaysResponse" />
+  <wsdl:message name="IService1_getDeletedActionsCount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getDeletedActionsCountResponse" />
   </wsdl:message>
   <wsdl:portType name="IService1">
     <wsdl:operation name="getEmployees">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getEmployees" message="tns:IService1_getEmployees_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/getEmployeesResponse" message="tns:IService1_getEmployees_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getUnSyncEmployees">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getUnSyncEmployees" message="tns:IService1_getUnSyncEmployees_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getUnSyncEmployeesResponse" message="tns:IService1_getUnSyncEmployees_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getUnSyncAttendance_Trans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getUnSyncAttendance_Trans" message="tns:IService1_getUnSyncAttendance_Trans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getUnSyncAttendance_TransResponse" message="tns:IService1_getUnSyncAttendance_Trans_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getUnSyncMonthly_Sched">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getUnSyncMonthly_Sched" message="tns:IService1_getUnSyncMonthly_Sched_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getUnSyncMonthly_SchedResponse" message="tns:IService1_getUnSyncMonthly_Sched_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getUnSyncHolidays">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getUnSyncHolidays" message="tns:IService1_getUnSyncHolidays_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getUnSyncHolidaysResponse" message="tns:IService1_getUnSyncHolidays_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="syncEmployees">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/syncEmployees" message="tns:IService1_syncEmployees_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/syncEmployeesResponse" message="tns:IService1_syncEmployees_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="syncAttendance_Trans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/syncAttendance_Trans" message="tns:IService1_syncAttendance_Trans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/syncAttendance_TransResponse" message="tns:IService1_syncAttendance_Trans_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="syncMonthly_Sched">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/syncMonthly_Sched" message="tns:IService1_syncMonthly_Sched_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/syncMonthly_SchedResponse" message="tns:IService1_syncMonthly_Sched_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="syncHolidays">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/syncHolidays" message="tns:IService1_syncHolidays_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/syncHolidaysResponse" message="tns:IService1_syncHolidays_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="getAttendance_TransactionByNameDate">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getAttendance_TransactionByNameDate" message="tns:IService1_getAttendance_TransactionByNameDate_InputMessage" />
@@ -269,22 +308,6 @@
     <wsdl:operation name="getTechnical_SupportEmployees">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getTechnical_SupportEmployees" message="tns:IService1_getTechnical_SupportEmployees_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/getTechnical_SupportEmployeesResponse" message="tns:IService1_getTechnical_SupportEmployees_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="getCheckedIN">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getCheckedIN" message="tns:IService1_getCheckedIN_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getCheckedINResponse" message="tns:IService1_getCheckedIN_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="getCheckedOUT">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getCheckedOUT" message="tns:IService1_getCheckedOUT_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getCheckedOUTResponse" message="tns:IService1_getCheckedOUT_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="getStepedINCount">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getStepedINCount" message="tns:IService1_getStepedINCount_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getStepedINCountResponse" message="tns:IService1_getStepedINCount_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="getStepedOUTCount">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getStepedOUTCount" message="tns:IService1_getStepedOUTCount_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getStepedOUTCountResponse" message="tns:IService1_getStepedOUTCount_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="getExtendOrNot">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getExtendOrNot" message="tns:IService1_getExtendOrNot_InputMessage" />
@@ -362,27 +385,87 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getFixedRowsCount" message="tns:IService1_getFixedRowsCount_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/getFixedRowsCountResponse" message="tns:IService1_getFixedRowsCount_OutputMessage" />
     </wsdl:operation>
-    <wsdl:operation name="SyncEmployee">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/SyncEmployee" message="tns:IService1_SyncEmployee_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/SyncEmployeeResponse" message="tns:IService1_SyncEmployee_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="SyncIAttendance_Transaction">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/SyncIAttendance_Transaction" message="tns:IService1_SyncIAttendance_Transaction_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/SyncIAttendance_TransactionResponse" message="tns:IService1_SyncIAttendance_Transaction_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="SyncIMonthly_Schedule">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/SyncIMonthly_Schedule" message="tns:IService1_SyncIMonthly_Schedule_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/SyncIMonthly_ScheduleResponse" message="tns:IService1_SyncIMonthly_Schedule_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="SyncIHolidays">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/SyncIHolidays" message="tns:IService1_SyncIHolidays_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/SyncIHolidaysResponse" message="tns:IService1_SyncIHolidays_OutputMessage" />
+    <wsdl:operation name="getDeletedActionsCount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getDeletedActionsCount" message="tns:IService1_getDeletedActionsCount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getDeletedActionsCountResponse" message="tns:IService1_getDeletedActionsCount_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IService1" type="tns:IService1">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <wsdl:operation name="getEmployees">
       <soap:operation soapAction="http://tempuri.org/IService1/getEmployees" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUnSyncEmployees">
+      <soap:operation soapAction="http://tempuri.org/IService1/getUnSyncEmployees" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUnSyncAttendance_Trans">
+      <soap:operation soapAction="http://tempuri.org/IService1/getUnSyncAttendance_Trans" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUnSyncMonthly_Sched">
+      <soap:operation soapAction="http://tempuri.org/IService1/getUnSyncMonthly_Sched" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUnSyncHolidays">
+      <soap:operation soapAction="http://tempuri.org/IService1/getUnSyncHolidays" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="syncEmployees">
+      <soap:operation soapAction="http://tempuri.org/IService1/syncEmployees" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="syncAttendance_Trans">
+      <soap:operation soapAction="http://tempuri.org/IService1/syncAttendance_Trans" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="syncMonthly_Sched">
+      <soap:operation soapAction="http://tempuri.org/IService1/syncMonthly_Sched" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="syncHolidays">
+      <soap:operation soapAction="http://tempuri.org/IService1/syncHolidays" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -464,42 +547,6 @@
     </wsdl:operation>
     <wsdl:operation name="getTechnical_SupportEmployees">
       <soap:operation soapAction="http://tempuri.org/IService1/getTechnical_SupportEmployees" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getCheckedIN">
-      <soap:operation soapAction="http://tempuri.org/IService1/getCheckedIN" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getCheckedOUT">
-      <soap:operation soapAction="http://tempuri.org/IService1/getCheckedOUT" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getStepedINCount">
-      <soap:operation soapAction="http://tempuri.org/IService1/getStepedINCount" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getStepedOUTCount">
-      <soap:operation soapAction="http://tempuri.org/IService1/getStepedOUTCount" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -678,35 +725,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="SyncEmployee">
-      <soap:operation soapAction="http://tempuri.org/IService1/SyncEmployee" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SyncIAttendance_Transaction">
-      <soap:operation soapAction="http://tempuri.org/IService1/SyncIAttendance_Transaction" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SyncIMonthly_Schedule">
-      <soap:operation soapAction="http://tempuri.org/IService1/SyncIMonthly_Schedule" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SyncIHolidays">
-      <soap:operation soapAction="http://tempuri.org/IService1/SyncIHolidays" style="document" />
+    <wsdl:operation name="getDeletedActionsCount">
+      <soap:operation soapAction="http://tempuri.org/IService1/getDeletedActionsCount" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -717,7 +737,7 @@
   </wsdl:binding>
   <wsdl:service name="Service1">
     <wsdl:port name="BasicHttpBinding_IService1" binding="tns:BasicHttpBinding_IService1">
-      <soap:address location="http://taa-service.example.com/Service1.svc" />
+      <soap:address location="http://localhost:55601/Service1.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

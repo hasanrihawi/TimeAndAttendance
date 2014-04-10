@@ -47,8 +47,9 @@ namespace Employees
                 actiontypeCB.ItemsSource = Enum.GetValues(typeof(Transaction_Type));
                 actiontypeCB.SelectedIndex = 0;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("transactionDetailsByDay_Window_Loaded", ex);     
             }
 
         }
@@ -208,8 +209,9 @@ namespace Employees
                 isedited = true;
                 empService.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("transactionDetailsByDay_addAction_Click", ex);
             }
         }
 
@@ -227,8 +229,9 @@ namespace Employees
                     isedited = true;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("transactionDetailsByDay_MenuItem_Click", ex);
             }
         }
     }

@@ -45,8 +45,9 @@ namespace Employees
                     emplist.ScrollIntoView(item);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("attendance_Window_Loaded", ex);  
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
         }
@@ -77,19 +78,10 @@ namespace Employees
                         emplist.ScrollIntoView(item);
                     }
                 }
-                //else
-                //{
-                //    Service1Client empService = new Service1Client();
-                //    emplist.ItemsSource = await empService.getEmployeesAsync();
-                //    empService.Close();
-                //    foreach (var item in emplist.Items)
-                //    {
-                //        emplist.ScrollIntoView(item);
-                //    }
-                //}
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("attendance_empTypeCB_SelectionChanged", ex);   
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
         }
@@ -112,8 +104,9 @@ namespace Employees
                 }
                 return null;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("attendance_FindVisualChild", ex);   
                 return null;
             }
         }
@@ -132,8 +125,9 @@ namespace Employees
                     target.IsChecked = true;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("attendance_checkAll", ex);   
             }
         }
 
@@ -151,8 +145,9 @@ namespace Employees
                     target.IsChecked = false;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("attendance_unCheckAll", ex);   
             }
         }
 
@@ -223,8 +218,9 @@ namespace Employees
                 #endregion
                 MessageBox.Show("Saved");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("attendance_Add_Attendance", ex);   
             }
         }
 
@@ -248,8 +244,9 @@ namespace Employees
                     spTime.Visibility = Visibility.Visible;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("attendance_SelectionChanged", ex);
             }
         }
 

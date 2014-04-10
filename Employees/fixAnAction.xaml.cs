@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -20,9 +21,11 @@ namespace Employees
     /// </summary>
     public partial class fixAnAction : Window
     {
-        public fixAnAction()
+        IEmployee employee;
+        public fixAnAction(IEmployee _emp)
         {
             InitializeComponent();
+            employee = _emp;
         }
 
         private void btnDoAction_Click(object sender, RoutedEventArgs e)
@@ -46,7 +49,6 @@ namespace Employees
                     newDate = newDate.AddDays(-1);
                 }
                 #region do specifed action
-
                 var button = (Button)sender;
                 var x = button.Name;
                 try
@@ -58,28 +60,32 @@ namespace Employees
                             string message = string.Format("You will be Checked In at {0}", newDate);
                             if (MessageBox.Show(message, "Check In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                             {
-                                empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_In);
+                                empService.doSpecifiedAction(employee.Id, newDate, Transaction_Type.Check_In);
+                                MainWindow.sendEmail(Transaction_Type.Check_In, employee);
                             }
                             break;
                         case "btnCheckOut":
                             message = string.Format("You will be Checked Out at {0}", newDate);
                             if (MessageBox.Show(message, "Check Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                             {
-                                empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Check_Out);
+                                empService.doSpecifiedAction(employee.Id, newDate, Transaction_Type.Check_Out);
+                                MainWindow.sendEmail(Transaction_Type.Check_Out, employee);
                             }
                             break;
                         case "btnStepOut":
                             message = string.Format("You will be Stepped Out at {0}", newDate);
                             if (MessageBox.Show(message, "Step Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                             {
-                                empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_Out);
+                                empService.doSpecifiedAction(employee.Id, newDate, Transaction_Type.Step_Out);
+                                MainWindow.sendEmail(Transaction_Type.Step_Out, employee);
                             }
                             break;
                         case "btnStepIn":
                             message = string.Format("You will be Stepped In at {0}", newDate);
                             if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                             {
-                                empService.doSpecifiedAction(FingerprintCapturer.CurrEmployee.Id, newDate, Transaction_Type.Step_In);
+                                empService.doSpecifiedAction(employee.Id, newDate, Transaction_Type.Step_In);
+                                MainWindow.sendEmail(Transaction_Type.Step_In, employee);
                             }
                             break;
                         default:
@@ -88,8 +94,10 @@ namespace Employees
                     empService.Close();
                     vertify();
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                    Log.Instance.ErrorException("fixAnAction", ex);
+                    vertify();
                 }
                 #endregion
             }
@@ -196,11 +204,12 @@ namespace Employees
             try
             {
                 Service1Client empService = new Service1Client();
-                lastAction = empService.getLastAction(FingerprintCapturer.CurrEmployee.Id);
+                lastAction = empService.getLastAction(employee.Id);
                 empService.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("fixAnAction_vertify", ex);
                 MessageBox.Show("There is a problem in connection to the server...");
             }
             #region logic for check in && check out && step in && step out

@@ -44,8 +44,9 @@ namespace Employees
                     empService.Close();
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("employeeSchedule_empTypeCB_SelectionChanged", ex);   
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
         }
@@ -71,11 +72,11 @@ namespace Employees
                 empService.Close();
                 emplist.SelectedItem = emplist.Items[0];
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("employeeSchedule_Window_Loaded", ex);   
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
-
         }
 
         private void emplistS_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -105,8 +106,9 @@ namespace Employees
                     empService.Close();
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("employeeSchedule_getSchedule", ex);   
             }
         }
 
@@ -125,8 +127,9 @@ namespace Employees
                     empService.Close();
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("employeeSchedule_getGrid", ex);
             }
         }
 

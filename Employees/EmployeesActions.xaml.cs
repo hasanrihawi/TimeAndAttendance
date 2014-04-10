@@ -20,8 +20,10 @@ namespace Employees
     /// </summary>
     public partial class EmployeesActions : Window
     {
-        public EmployeesActions()
+        IEmployee loggedEmployee;
+        public EmployeesActions(IEmployee _loggedEmployee)
         {
+            loggedEmployee = _loggedEmployee;
             InitializeComponent();
         }
         private async void Window_Loaded(object sender, RoutedEventArgs e)
@@ -37,23 +39,24 @@ namespace Employees
                 employeeLB.ItemsSource = await empService.getEmployeesAsync();
                 empService.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("EmployeesActions", ex);   
                 MessageBox.Show("There is a problem with connection to the server please please check it and try again.");
             }
         }
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
-            //fix action
-            fixAnAction fa = new fixAnAction();
+            IEmployee ss = (IEmployee)employeeLB.SelectedItem;
+            fixAnAction fa = new fixAnAction(ss);
             fa.ShowDialog();
         }
 
         private async void MenuItem_Click_1(object sender, RoutedEventArgs e)
         {
             IEmployee ss = (IEmployee)employeeLB.SelectedItem;
-            employeeDetails emd = new employeeDetails(ss.Id);
+            employeeDetails emd = new employeeDetails(loggedEmployee,ss);
             emd.ShowDialog();
             await getEmployeesAsync();
         }

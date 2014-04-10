@@ -24,7 +24,7 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>36</ApplicationRevision>
+    <ApplicationRevision>45</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -87,6 +87,9 @@
     </Reference>
     <Reference Include="Microsoft.mshtml, Version=7.0.3300.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
       <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\packages\NLog.2.1.0\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -151,13 +154,13 @@
     <Compile Include="empMonthlyReport.xaml.cs">
       <DependentUpon>empMonthlyReport.xaml</DependentUpon>
     </Compile>
-    <Compile Include="FingerprintCapturer.cs" />
     <Compile Include="fixAnAction.xaml.cs">
       <DependentUpon>fixAnAction.xaml</DependentUpon>
     </Compile>
     <Compile Include="holidays.xaml.cs">
       <DependentUpon>holidays.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Log.cs" />
     <Compile Include="mainHeader.xaml.cs">
       <DependentUpon>mainHeader.xaml</DependentUpon>
     </Compile>
@@ -210,11 +213,36 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="Service References\ServiceReference2\Employees.ServiceReference2.IAttendance_Transaction.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference2\Employees.ServiceReference2.IEmployee.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference2\Employees.ServiceReference2.IHolidays.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference2\Employees.ServiceReference2.IMonthly_Schedule.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference2\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceReference2\configuration.svcinfo" />
+    <None Include="Service References\ServiceReference2\configuration91.svcinfo" />
+    <None Include="Service References\ServiceReference2\Service1.disco" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="Employees_TemporaryKey.pfx" />
+    <Content Include="NLog.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="NLog.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\DataSources\TimeAndAttendanceReports.ServiceReference1.IAttendance_Transaction.datasource" />
     <None Include="Properties\DataSources\TimeAndAttendanceReports.ServiceReference1.IEmployee.datasource" />
@@ -250,18 +278,6 @@
     <None Include="Service References\ServiceReference1\Service13.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ServiceReference2\Employees.ServiceReference2.IAttendance_Transaction.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ServiceReference2\Employees.ServiceReference2.IEmployee.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ServiceReference2\Employees.ServiceReference2.IHolidays.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ServiceReference2\Employees.ServiceReference2.IMonthly_Schedule.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ServiceReference2\Service1.wsdl" />
     <None Include="Service References\ServiceReference2\Service1.xsd">
       <SubType>Designer</SubType>
@@ -272,6 +288,9 @@
     <None Include="Service References\ServiceReference2\Service12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\ServiceReference2\Service13.xsd">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
@@ -279,13 +298,8 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="images\1.jpg" />
-    <Resource Include="images\chech_in.jpg" />
-    <Resource Include="images\chech_out.jpg" />
     <Resource Include="images\company-logo.png" />
     <Resource Include="images\scan_fingure.gif" />
-    <Resource Include="images\step_in.jpg" />
-    <Resource Include="images\step_out.jpg" />
     <Resource Include="images\unknown-person.jpg" />
   </ItemGroup>
   <ItemGroup>
@@ -367,7 +381,6 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="images\close-group.png" />
-    <Resource Include="images\unnamed.png" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5">
@@ -518,29 +531,23 @@
     <Resource Include="images\next.png" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\ServiceReference1\" />
-    <WCFMetadataStorage Include="Service References\ServiceReference2\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ServiceReference2\Service1.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ServiceReference2\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ServiceReference2\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ServiceReference2\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="images\DocumentMap.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Image1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\chech_in.png" />
+    <Resource Include="images\chech_out.png" />
+    <Resource Include="images\step_in.png" />
+    <Resource Include="images\step_out.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\unnamed.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ServiceReference1\" />
+    <WCFMetadataStorage Include="Service References\ServiceReference2\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\ServiceReference1\Service1.disco" />

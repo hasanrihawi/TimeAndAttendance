@@ -17,22 +17,43 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "empSyncService", "empSyncSe
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		CD_ROM|Any CPU = CD_ROM|Any CPU
 		Debug|Any CPU = Debug|Any CPU
+		DVD-5|Any CPU = DVD-5|Any CPU
 		Release|Any CPU = Release|Any CPU
+		SingleImage|Any CPU = SingleImage|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.CD_ROM|Any CPU.ActiveCfg = Release|Any CPU
+		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.CD_ROM|Any CPU.Build.0 = Release|Any CPU
 		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.DVD-5|Any CPU.ActiveCfg = Debug|Any CPU
+		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.DVD-5|Any CPU.Build.0 = Debug|Any CPU
 		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.SingleImage|Any CPU.ActiveCfg = Release|Any CPU
+		{FAA2BD93-86AA-447B-BC72-0F576A7E1685}.SingleImage|Any CPU.Build.0 = Release|Any CPU
+		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.CD_ROM|Any CPU.ActiveCfg = Release|Any CPU
+		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.CD_ROM|Any CPU.Build.0 = Release|Any CPU
 		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.DVD-5|Any CPU.ActiveCfg = Debug|Any CPU
+		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.DVD-5|Any CPU.Build.0 = Debug|Any CPU
 		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.SingleImage|Any CPU.ActiveCfg = Release|Any CPU
+		{20A79C5D-2383-45AC-A41E-6AD17123DF3F}.SingleImage|Any CPU.Build.0 = Release|Any CPU
+		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.CD_ROM|Any CPU.ActiveCfg = Release|Any CPU
+		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.CD_ROM|Any CPU.Build.0 = Release|Any CPU
 		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.DVD-5|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.DVD-5|Any CPU.Build.0 = Debug|Any CPU
 		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.SingleImage|Any CPU.ActiveCfg = Release|Any CPU
+		{AF5A6BB0-D176-42F3-B7B3-FC5530A2819B}.SingleImage|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

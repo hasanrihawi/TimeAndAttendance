@@ -39,7 +39,7 @@ namespace empSyncService
             try
             {
                 #region connect to local DB and get data
-
+                //Log.Instance.Info("connect to local DB and get data ...");
                 ServiceReference1.Service1Client localDB = new ServiceReference1.Service1Client();
                 List<ServiceReference1.IEmployee> employeesList = localDB.getUnSyncEmployees().ToList();
                 List<ServiceReference2.IEmployee> employeesListToSync = new List<ServiceReference2.IEmployee>();
@@ -60,6 +60,7 @@ namespace empSyncService
                 foreach (var item in Monthly_SchedList)
                 {
                     Monthly_SchedListToSync.Add(new ServiceReference2.IMonthly_Schedule { Id = item.Id, Start_Date = item.Start_Date, End_Date = item.End_Date, Attend_Start_Time = item.Attend_Start_Time, Attend_End_Time = item.Attend_End_Time, Type = (ServiceReference2.Schedule_Type)item.Type, Employee_Id = item.Employee_Id, isDeleted = item.isDeleted, isSync = item.isSync });
+                    break;
                 }
 
 
@@ -72,6 +73,7 @@ namespace empSyncService
 
                 #endregion
                 #region upload UnSync data to online database and mark the data as sync
+                //Log.Instance.Info("upload UnSync data to online database and mark the data as sync ...");
                 ServiceReference2.Service1Client onlineDB = new ServiceReference2.Service1Client();
                 if (employeesListToSync.Count >0)
                 {
@@ -116,6 +118,7 @@ namespace empSyncService
                 DateTime nowDate = DateTime.Now;
                 if (nowDate.Day == 1 && emailsSent == false)
 	            {
+                    //Log.Instance.Info("send monthly reports to REDACTED@example.com ...");
 		            DateTime previousMonth = nowDate.AddMonths(-1);
                     DateTime start = new DateTime(previousMonth.Year, previousMonth.Month, 1);
                     DateTime end = new DateTime(previousMonth.Year, previousMonth.Month, DateTime.DaysInMonth(previousMonth.Year,previousMonth.Month));
@@ -123,6 +126,7 @@ namespace empSyncService
                     List<empSyncService.ServiceReference1.IEmployee> emps= empService.getEmployees().ToList();
                     foreach (var emp in emps)
                     {
+                        //Log.Instance.Info(string.Format("Sending to {0} {1}", emp.First_Name, emp.Last_Name));
                         Employees.ReportManager.getSelectedEmployeeReport(emp, start, end);
                         StringBuilder message = Employees.ReportManager.fullReportMessageBody(emp, start, end);
                         System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
@@ -148,9 +152,15 @@ namespace empSyncService
                 }
 	            #endregion
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-
+                Log.Instance.Info("...........................................................................................");
+                Log.Instance.Info("*******************************************************************************************");
+                Log.Instance.Info("...........................................................................................");
+                Log.Instance.ErrorException("Sync Service", ex);
+                Log.Instance.Info("...........................................................................................");
+                Log.Instance.Info("*******************************************************************************************");
+                Log.Instance.Info("...........................................................................................");
             }
             dispatcherTimer.Start();
         }

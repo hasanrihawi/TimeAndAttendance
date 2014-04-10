@@ -49,14 +49,6 @@ namespace EmployeeService
         [OperationContract]
         List<IEmployee> getTechnical_SupportEmployees();
         [OperationContract]
-        int getCheckedIN(Guid CurrEmployeeId);
-        [OperationContract]
-        int getCheckedOUT(Guid CurrEmployeeId);
-        [OperationContract]
-        int getStepedINCount(Guid CurrEmployeeId);
-        [OperationContract]
-        int getStepedOUTCount(Guid CurrEmployeeId);
-        [OperationContract]
         bool[] getExtendOrNot(Guid empID, DateTime start, DateTime end);
         [OperationContract]
         void checkIn(Guid empID);
@@ -73,7 +65,7 @@ namespace EmployeeService
         [OperationContract]
         IAttendance_Transaction getLastAction(Guid empID);
         [OperationContract]
-        void updateEmployeeInformation(Guid empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, Employee_Type Employee_Type, int Salary, bool Is_Admin);
+        void updateEmployeeInformation(Guid empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, byte[] fingerPrint, Employee_Type Employee_Type, int Salary, bool Is_Admin);
         [OperationContract]
         void deleteLastAction(Guid empID);
         [OperationContract]
@@ -97,6 +89,8 @@ namespace EmployeeService
         int getFixedRowsCount(Guid empID, DateTime startDate, DateTime endDate);
         [OperationContract]
         int getDeletedActionsCount(Guid empID, DateTime startDate, DateTime endDate);
+        [OperationContract]
+        void HideEmployee(Guid empID);
     }
 
     [DataContract]

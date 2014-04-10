@@ -245,19 +245,25 @@ namespace Employees
             txtName.Text = string.Format("{0} {1}", employee.First_Name, employee.Last_Name);
             try
             {
-                Service1Client empService = new Service1Client();
-                int days = empService.getVacationsThisYear(employee.Id,DateTime.Now.Year);
-                int hours = (int)empService.getLeavesThisYear(employee.Id, DateTime.Now.Year).Value.TotalHours;
-                int addToDays = hours / 9;
-                hours -= addToDays * 9;
-                txtVacations.Text = days + " Days";
-                txtLeaves.Text = addToDays + " Days and " + hours + " Hours";
-                empService.Close();
+                Vertify();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("Vacations_Window_Loaded", ex);
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
+        }
+
+        private void Vertify()
+        {
+            Service1Client empService = new Service1Client();
+            int days = empService.getVacationsThisYear(employee.Id, DateTime.Now.Year);
+            int hours = (int)empService.getLeavesThisYear(employee.Id, DateTime.Now.Year).Value.TotalHours;
+            int addToDays = hours / 9;
+            hours -= addToDays * 9;
+            txtVacations.Text = days + " Days";
+            txtLeaves.Text = addToDays + " Days and " + hours + " Hours";
+            empService.Close();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -309,10 +315,12 @@ namespace Employees
                     empService.newAttend(employee.Id, dpStart.SelectedDate.Value, dpStart.SelectedDate.Value, hour, hourE, Schedule_Type.leave, txtRemarks.Text);
                 }
                 empService.Close();
+                Vertify();
                 MessageBox.Show("saved");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("Vacations_btnaddAttend_Click", ex);
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
         }

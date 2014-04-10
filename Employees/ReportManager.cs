@@ -48,7 +48,7 @@ namespace Employees
                     bool[] extends = empService.getExtendOrNot(selected.Id,startDate, endDate);
                     empService.Close();
                     int i = 0;
-                    for (DateTime date = startDate; date.Date <= endDate.Date; date = date.AddDays(1))
+                    for (DateTime date = startDate; date.Date < endDate.Date; date = date.AddDays(1))
                     {
                         #region defintions
                         ReportItem reportItem = new ReportItem();
@@ -286,6 +286,7 @@ namespace Employees
                             {
                                 reportItem.end_time = date.Add(attendance.Attend_End_Time.Value);
                             }
+                            // if its full day attendance, there must be one hour as break
                             if (reportItem.end_time - reportItem.start_time > new TimeSpan(6, 0, 0))
                             {
                                 TimeSpan? s = reportItem.end_time - reportItem.start_time - new TimeSpan(1, 0, 0);
@@ -353,7 +354,7 @@ namespace Employees
                                     reportItem.Delay = new TimeSpan();
                                 }
                             }
-                            else if (leave.Attend_End_Time.Value.Hours == 7)
+                            else if (leave.Attend_End_Time.Value.Hours == 19)
                             {
                                 reportItem.cutTime -= reportItem.leave_hours.Value;
                                 if (reportItem.cutTime.Value.Ticks < 0)
@@ -397,8 +398,9 @@ namespace Employees
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("ReportManager_getSelectedEmployeeReport", ex);
             }
             return report;
         }
@@ -467,8 +469,9 @@ namespace Employees
                 FinalReport.numberOfDeletedRows = empService.getDeletedActionsCount(selected.Id, startDate, endDate);
                 empService.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("ReportManager_getFinalReport", ex);   
             }
             #endregion
         }

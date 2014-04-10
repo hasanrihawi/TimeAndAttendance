@@ -250,66 +250,10 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="getCheckedIN">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q25="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="CurrEmployeeId" type="q25:guid" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getCheckedINResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getCheckedINResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getCheckedOUT">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="CurrEmployeeId" type="q26:guid" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getCheckedOUTResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getCheckedOUTResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getStepedINCount">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q27="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="CurrEmployeeId" type="q27:guid" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getStepedINCountResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getStepedINCountResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getStepedOUTCount">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q28="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="CurrEmployeeId" type="q28:guid" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="getStepedOUTCountResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="getStepedOUTCountResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
   <xs:element name="getExtendOrNot">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q29="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q29:guid" />
+        <xs:element xmlns:q25="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q25:guid" />
         <xs:element minOccurs="0" name="start" type="xs:dateTime" />
         <xs:element minOccurs="0" name="end" type="xs:dateTime" />
       </xs:sequence>
@@ -318,14 +262,14 @@
   <xs:element name="getExtendOrNotResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q30="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="getExtendOrNotResult" nillable="true" type="q30:ArrayOfboolean" />
+        <xs:element xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="getExtendOrNotResult" nillable="true" type="q26:ArrayOfboolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="checkIn">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q31="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q31:guid" />
+        <xs:element xmlns:q27="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q27:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -337,7 +281,7 @@
   <xs:element name="checkOut">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q32="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q32:guid" />
+        <xs:element xmlns:q28="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q28:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -349,7 +293,7 @@
   <xs:element name="stepIn">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q33="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q33:guid" />
+        <xs:element xmlns:q29="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q29:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -361,7 +305,7 @@
   <xs:element name="stepOut">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q34="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q34:guid" />
+        <xs:element xmlns:q30="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q30:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -373,12 +317,12 @@
   <xs:element name="newAttend">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q35="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q35:guid" />
+        <xs:element xmlns:q31="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q31:guid" />
         <xs:element minOccurs="0" name="startDate" type="xs:dateTime" />
         <xs:element minOccurs="0" name="endDate" type="xs:dateTime" />
         <xs:element minOccurs="0" name="startHour" type="xs:int" />
         <xs:element minOccurs="0" name="endHour" type="xs:int" />
-        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q36:Schedule_Type" />
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q32:Schedule_Type" />
         <xs:element minOccurs="0" name="remarks" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
@@ -391,9 +335,9 @@
   <xs:element name="doSpecifiedAction">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q37="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q37:guid" />
+        <xs:element xmlns:q33="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q33:guid" />
         <xs:element minOccurs="0" name="date" type="xs:dateTime" />
-        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q38:Transaction_Type" />
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="type" type="q34:Transaction_Type" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -405,21 +349,21 @@
   <xs:element name="getLastAction">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q39="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q39:guid" />
+        <xs:element xmlns:q35="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q35:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="getLastActionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getLastActionResult" nillable="true" type="q40:IAttendance_Transaction" />
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getLastActionResult" nillable="true" type="q36:IAttendance_Transaction" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="updateEmployeeInformation">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q41="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q41:guid" />
+        <xs:element xmlns:q37="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q37:guid" />
         <xs:element minOccurs="0" name="First_Name" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="Last_Name" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
@@ -427,7 +371,8 @@
         <xs:element minOccurs="0" name="Is_Active" type="xs:boolean" />
         <xs:element minOccurs="0" name="Deactivate_Date" type="xs:dateTime" />
         <xs:element minOccurs="0" name="Image" nillable="true" type="xs:base64Binary" />
-        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="Employee_Type" type="q42:Employee_Type" />
+        <xs:element minOccurs="0" name="fingerPrint" nillable="true" type="xs:base64Binary" />
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="Employee_Type" type="q38:Employee_Type" />
         <xs:element minOccurs="0" name="Salary" type="xs:int" />
         <xs:element minOccurs="0" name="Is_Admin" type="xs:boolean" />
       </xs:sequence>
@@ -441,7 +386,7 @@
   <xs:element name="deleteLastAction">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q43="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q43:guid" />
+        <xs:element xmlns:q39="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q39:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -453,7 +398,7 @@
   <xs:element name="deleteSpecifiedAction">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q44="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="actionID" type="q44:guid" />
+        <xs:element xmlns:q40="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="actionID" type="q40:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -465,7 +410,7 @@
   <xs:element name="deleteSpecifiedSchedule">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q45="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="scheduleID" type="q45:guid" />
+        <xs:element xmlns:q41="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="scheduleID" type="q41:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -477,7 +422,7 @@
   <xs:element name="getVacationsThisYear">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q46="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q46:guid" />
+        <xs:element xmlns:q42="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q42:guid" />
         <xs:element minOccurs="0" name="year" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
@@ -492,7 +437,7 @@
   <xs:element name="getLeavesThisYear">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q47="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q47:guid" />
+        <xs:element xmlns:q43="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q43:guid" />
         <xs:element minOccurs="0" name="year" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
@@ -500,7 +445,7 @@
   <xs:element name="getLeavesThisYearResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q48="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="getLeavesThisYearResult" nillable="true" type="q48:duration" />
+        <xs:element xmlns:q44="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="getLeavesThisYearResult" nillable="true" type="q44:duration" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -512,14 +457,14 @@
   <xs:element name="getHolidaysResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getHolidaysResult" nillable="true" type="q49:ArrayOfIHolidays" />
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/EmployeeService" minOccurs="0" name="getHolidaysResult" nillable="true" type="q45:ArrayOfIHolidays" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="deleteHoliday">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q50="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="holdayID" type="q50:guid" />
+        <xs:element xmlns:q46="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="holdayID" type="q46:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -552,14 +497,14 @@
   <xs:element name="isDayHolidayResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q51="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="isDayHolidayResult" nillable="true" type="q51:ArrayOfboolean" />
+        <xs:element xmlns:q47="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="isDayHolidayResult" nillable="true" type="q47:ArrayOfboolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="getFixedRowsCount">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q52="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q52:guid" />
+        <xs:element xmlns:q48="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q48:guid" />
         <xs:element minOccurs="0" name="startDate" type="xs:dateTime" />
         <xs:element minOccurs="0" name="endDate" type="xs:dateTime" />
       </xs:sequence>
@@ -575,7 +520,7 @@
   <xs:element name="getDeletedActionsCount">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q53="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q53:guid" />
+        <xs:element xmlns:q49="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q49:guid" />
         <xs:element minOccurs="0" name="startDate" type="xs:dateTime" />
         <xs:element minOccurs="0" name="endDate" type="xs:dateTime" />
       </xs:sequence>
@@ -586,6 +531,18 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="getDeletedActionsCountResult" type="xs:int" />
       </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HideEmployee">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="empID" type="q50:guid" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HideEmployeeResponse">
+    <xs:complexType>
+      <xs:sequence />
     </xs:complexType>
   </xs:element>
 </xs:schema>

@@ -4,7 +4,7 @@
         xmlns:gif="http://wpfanimatedgif.codeplex.com"
         xmlns:d="clr-namespace:Employees"
         Title="MainWindow"
-        Height="1389.716" Width="1742.91" Loaded="Window_Loaded" WindowState="Maximized" WindowStyle="None" FontSize="18" MouseMove="Window_MouseMove" KeyDown="Window_KeyDown">
+        Height="1389.716" Width="1742.91" Loaded="Window_Loaded" FontSize="18" FontFamily="Segoe UI" WindowState="Maximized" WindowStyle="None" MouseMove="Window_MouseMove" KeyDown="Window_KeyDown">
     <Grid>
         <DockPanel Name="mainDockPanel" LastChildFill="True">
             <StackPanel DockPanel.Dock="Top">
@@ -35,7 +35,7 @@
             <StackPanel DockPanel.Dock="Top" Margin="0">
                 <d:mainHeader></d:mainHeader>
             </StackPanel>
-            <StackPanel Name="spScanFingre" DockPanel.Dock="Top" Margin="10">
+            <StackPanel Name="spScanFingre" DockPanel.Dock="Top" Margin="10,20,10,20">
                 <GroupBox>
                     <StackPanel Margin="10">
                         <TextBlock Name="mainLabel" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="24" Margin="10">Please Scan your finger ...</TextBlock>
@@ -50,13 +50,13 @@
                         <WrapPanel>
                             <Button Name="btnCheckIn"  Margin="5" Width="140" Background="White" BorderBrush="White" Click="btnCheckIn_Click">
                                 <StackPanel Margin="5">
-                                    <Image Source="/images/chech_in.jpg" Width="120"></Image>
+                                    <Image Source="/images/chech_in.png" Width="120"></Image>
                                     <TextBlock HorizontalAlignment="Center">Check in</TextBlock>
                                 </StackPanel>
                             </Button>
                             <Button Name="btnCheckOut"  Margin="5" Width="140" Background="White" BorderBrush="White" Click="btnCheckOut_Click">
                                 <StackPanel Margin="5">
-                                    <Image Source="/images/chech_out.jpg" Width="120"></Image>
+                                    <Image Source="/images/chech_out.png" Width="120"></Image>
                                     <TextBlock HorizontalAlignment="Center">Check Out</TextBlock>
                                 </StackPanel>
                             </Button>
@@ -64,13 +64,13 @@
                         <WrapPanel>
                             <Button Name="btnStepOut"  Margin="5" Width="140" Background="White" BorderBrush="White" Click="btnStepOut_Click">
                                 <StackPanel Margin="5">
-                                    <Image Source="/images/step_out.jpg" Width="120"></Image>
+                                    <Image Source="/images/step_out.png" Width="120"></Image>
                                     <TextBlock HorizontalAlignment="Center">Step Out</TextBlock>
                                 </StackPanel>
                             </Button>
                             <Button Name="btnStepIn"  Margin="5" Width="140" Background="White" BorderBrush="White" Click="btnStepIn_Click">
                                 <StackPanel Margin="5">
-                                    <Image Source="/images/step_in.jpg" Width="120"></Image>
+                                    <Image Source="/images/step_in.png" Width="120"></Image>
                                     <TextBlock HorizontalAlignment="Center">Step in</TextBlock>
                                 </StackPanel>
                             </Button>

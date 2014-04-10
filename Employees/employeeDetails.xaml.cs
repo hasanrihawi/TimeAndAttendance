@@ -23,14 +23,20 @@ namespace Employees
     public partial class employeeDetails : Window
     {
         IEmployee emp;
+        IEmployee loggedEmployee;
         public string imagefileName = string.Empty;
-        public employeeDetails(Guid empID)
+        private DPFP.Capture.Capture Capturer;
+        DPFP.Sample sample;
+        private DPFP.Processing.Enrollment Enroller;
+
+        public employeeDetails(IEmployee _loggedEmployee, IEmployee _emp)
         {
             InitializeComponent();
-            Service1Client empService = new Service1Client();
-            emp = empService.getEmployee(empID);
+            emp = _emp;
+            loggedEmployee = _loggedEmployee;
+            //emp = empService.getEmployee(empID);
         }
-        
+
 
         public byte[] getByteArrayFromImage(BitmapImage imageC)
         {
@@ -64,7 +70,7 @@ namespace Employees
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            //IEmployee emp = FingerprintCapturer.CurrEmployee;
+            //IEmployee emp = employee;
             firstNametb.Text = emp.First_Name;
             lastNametb.Text = emp.Last_Name;
             emailtb.Text = emp.Email;
@@ -74,7 +80,7 @@ namespace Employees
             isActivechb.IsChecked = emp.Is_Active;
             isAdminchb.IsChecked = emp.Is_Admin;
             profileImage.Source = getImageFromBytearray(emp.Image);
-            if (FingerprintCapturer.CurrEmployee.Is_Admin == true)
+            if (loggedEmployee.Is_Admin == true)
             {
                 firstNametb.IsEnabled = true;
                 lastNametb.IsEnabled = true;
@@ -115,7 +121,122 @@ namespace Employees
             }
         }
 
-        private void Button_Click_2(object sender, RoutedEventArgs e)
+        public DPFP.FeatureSet ExtractFeatures(DPFP.Sample Sample, DPFP.Processing.DataPurpose Purpose)
+        {
+            try
+            {
+                DPFP.Processing.FeatureExtraction Extractor = new DPFP.Processing.FeatureExtraction();	// Create a feature extractor
+                DPFP.Capture.CaptureFeedback feedback = DPFP.Capture.CaptureFeedback.None;
+                DPFP.FeatureSet features = new DPFP.FeatureSet();
+                Extractor.CreateFeatureSet(Sample, Purpose, ref feedback, ref features);			// TODO: return features as a result?
+                if (feedback == DPFP.Capture.CaptureFeedback.Good)
+                    return features;
+                else
+                    return null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+        private bool tryVertify()
+        {
+            DPFP.FeatureSet features = ExtractFeatures(sample, DPFP.Processing.DataPurpose.Verification);
+            DPFP.Verification.Verification.Result result = new DPFP.Verification.Verification.Result();
+            DPFP.Verification.Verification Verificator = new DPFP.Verification.Verification();
+            try
+            {
+                Service1Client empService = new Service1Client();
+                List<IEmployee> emps = empService.getEmployees().ToList();
+                empService.Close();
+                foreach (var emp in emps)
+                {
+                    using (MemoryStream fs = new MemoryStream(emp.FingurePrint))
+                    {
+                        DPFP.Template template = new DPFP.Template(fs);
+                        Verificator.Verify(features, template, ref result);
+                    }
+
+                    if (result.Verified)
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Instance.ErrorException("NewEmployee_tryVertify", ex);
+            }
+            return false;
+        }
+
+        private void Instance_FingerprintScanned(object sender, FingerSannedEventArgs _sample)
+        {
+            sample = _sample.Sample;
+            DPFP.FeatureSet features = ExtractFeatures(_sample.Sample, DPFP.Processing.DataPurpose.Enrollment);
+            // Check quality of the sample and add to enroller if it's good
+            if (features != null) try
+                {
+                    //MakeReport("The fingerprint feature set was created.");
+                    try
+                    {
+                        Enroller.AddFeatures(features);		// Add feature set to template.
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Instance.ErrorException("NewEmployee_AddFeatures", ex);
+                        Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                        {
+                            neededtxt.Text = string.Format("Scan the same fingre please ...");
+                        }));
+                    }
+                }
+                finally
+                {
+                    //UpdateStatus();
+                    Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        neededtxt.Text = string.Format("Finger Print Samples Needed {0}", Enroller.FeaturesNeeded);
+                    }));
+                    // Check if template has been created.
+                    switch (Enroller.TemplateStatus)
+                    {
+                        case DPFP.Processing.Enrollment.Status.Ready:	// report success and stop capturing
+                            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                            {
+                                neededtxt.Text = string.Format("Ready");
+                                btnUpdateEmployee.IsEnabled = true;
+                                //CancelNewFingerPrintBtn.Visibility = Visibility.Visible;
+                            }));
+                            break;
+
+                        case DPFP.Processing.Enrollment.Status.Failed:	// report failure and restart capturing
+                            break;
+                    }
+                }
+
+        }
+
+        private void changeFingerPrintBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (changeFingerPrintBtn.IsChecked == true)
+            {
+                neededtxt.Visibility = Visibility.Visible;
+                Enroller = new DPFP.Processing.Enrollment();
+                Capturer = new DPFP.Capture.Capture();
+                MainWindow.FingerprintScanned += new EventHandler<FingerSannedEventArgs>(Instance_FingerprintScanned);
+                neededtxt.Text = string.Format("Finger Print Samples Needed {0}", Enroller.FeaturesNeeded);
+            }
+            else
+            {
+                neededtxt.Visibility = Visibility.Hidden;
+                Enroller = new DPFP.Processing.Enrollment();
+                neededtxt.Text = string.Format("Finger Print Samples Needed {0}", Enroller.FeaturesNeeded);
+            }
+
+        }
+
+        private void btnUpdateEmployee_Click(object sender, RoutedEventArgs e)
         {
             byte[] prfileImage = null;
             if (imagefileName != string.Empty)
@@ -126,14 +247,25 @@ namespace Employees
             try
             {
                 Service1Client empService = new Service1Client();
-                empService.updateEmployeeInformation(emp.Id, firstNametb.Text, lastNametb.Text, emailtb.Text, startDateDP.SelectedDate.Value, isActivechb.IsChecked.Value, emp.Deactivate_Date, prfileImage, (Employee_Type)empTypecb.SelectedItem, emp.Salary, isAdminchb.IsChecked.Value);
+                if (Enroller != null)
+                {
+                    byte[] fingerprint = Enroller.Template.Bytes;
+                    empService.updateEmployeeInformation(emp.Id, firstNametb.Text, lastNametb.Text, emailtb.Text, startDateDP.SelectedDate.Value, isActivechb.IsChecked.Value, emp.Deactivate_Date, prfileImage,fingerprint, (Employee_Type)empTypecb.SelectedItem, emp.Salary, isAdminchb.IsChecked.Value);
+                    
+                }
+                else
+                {
+                    empService.updateEmployeeInformation(emp.Id, firstNametb.Text, lastNametb.Text, emailtb.Text, startDateDP.SelectedDate.Value, isActivechb.IsChecked.Value, emp.Deactivate_Date, prfileImage, emp.FingurePrint, (Employee_Type)empTypecb.SelectedItem, emp.Salary, isAdminchb.IsChecked.Value);
+
+                }
                 string message = string.Format("{0} {1} has updated.", emp.First_Name, emp.Last_Name);
                 empService.Close();
                 MessageBox.Show(message);
                 this.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Instance.ErrorException("employeeDetails_UpdateEmployee", ex);
             }
         }
     }

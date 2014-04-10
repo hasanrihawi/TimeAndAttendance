@@ -116,30 +116,6 @@
   <wsdl:message name="IService1_getTechnical_SupportEmployees_OutputMessage">
     <wsdl:part name="parameters" element="tns:getTechnical_SupportEmployeesResponse" />
   </wsdl:message>
-  <wsdl:message name="IService1_getCheckedIN_InputMessage">
-    <wsdl:part name="parameters" element="tns:getCheckedIN" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getCheckedIN_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getCheckedINResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getCheckedOUT_InputMessage">
-    <wsdl:part name="parameters" element="tns:getCheckedOUT" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getCheckedOUT_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getCheckedOUTResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getStepedINCount_InputMessage">
-    <wsdl:part name="parameters" element="tns:getStepedINCount" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getStepedINCount_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getStepedINCountResponse" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getStepedOUTCount_InputMessage">
-    <wsdl:part name="parameters" element="tns:getStepedOUTCount" />
-  </wsdl:message>
-  <wsdl:message name="IService1_getStepedOUTCount_OutputMessage">
-    <wsdl:part name="parameters" element="tns:getStepedOUTCountResponse" />
-  </wsdl:message>
   <wsdl:message name="IService1_getExtendOrNot_InputMessage">
     <wsdl:part name="parameters" element="tns:getExtendOrNot" />
   </wsdl:message>
@@ -260,6 +236,12 @@
   <wsdl:message name="IService1_getDeletedActionsCount_OutputMessage">
     <wsdl:part name="parameters" element="tns:getDeletedActionsCountResponse" />
   </wsdl:message>
+  <wsdl:message name="IService1_HideEmployee_InputMessage">
+    <wsdl:part name="parameters" element="tns:HideEmployee" />
+  </wsdl:message>
+  <wsdl:message name="IService1_HideEmployee_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HideEmployeeResponse" />
+  </wsdl:message>
   <wsdl:portType name="IService1">
     <wsdl:operation name="getEmployees">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getEmployees" message="tns:IService1_getEmployees_InputMessage" />
@@ -332,22 +314,6 @@
     <wsdl:operation name="getTechnical_SupportEmployees">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getTechnical_SupportEmployees" message="tns:IService1_getTechnical_SupportEmployees_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/getTechnical_SupportEmployeesResponse" message="tns:IService1_getTechnical_SupportEmployees_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="getCheckedIN">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getCheckedIN" message="tns:IService1_getCheckedIN_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getCheckedINResponse" message="tns:IService1_getCheckedIN_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="getCheckedOUT">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getCheckedOUT" message="tns:IService1_getCheckedOUT_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getCheckedOUTResponse" message="tns:IService1_getCheckedOUT_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="getStepedINCount">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getStepedINCount" message="tns:IService1_getStepedINCount_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getStepedINCountResponse" message="tns:IService1_getStepedINCount_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="getStepedOUTCount">
-      <wsdl:input wsaw:Action="http://tempuri.org/IService1/getStepedOUTCount" message="tns:IService1_getStepedOUTCount_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IService1/getStepedOUTCountResponse" message="tns:IService1_getStepedOUTCount_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="getExtendOrNot">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getExtendOrNot" message="tns:IService1_getExtendOrNot_InputMessage" />
@@ -428,6 +394,10 @@
     <wsdl:operation name="getDeletedActionsCount">
       <wsdl:input wsaw:Action="http://tempuri.org/IService1/getDeletedActionsCount" message="tns:IService1_getDeletedActionsCount_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IService1/getDeletedActionsCountResponse" message="tns:IService1_getDeletedActionsCount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HideEmployee">
+      <wsdl:input wsaw:Action="http://tempuri.org/IService1/HideEmployee" message="tns:IService1_HideEmployee_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IService1/HideEmployeeResponse" message="tns:IService1_HideEmployee_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IService1" type="tns:IService1">
@@ -587,42 +557,6 @@
     </wsdl:operation>
     <wsdl:operation name="getTechnical_SupportEmployees">
       <soap:operation soapAction="http://tempuri.org/IService1/getTechnical_SupportEmployees" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getCheckedIN">
-      <soap:operation soapAction="http://tempuri.org/IService1/getCheckedIN" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getCheckedOUT">
-      <soap:operation soapAction="http://tempuri.org/IService1/getCheckedOUT" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getStepedINCount">
-      <soap:operation soapAction="http://tempuri.org/IService1/getStepedINCount" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="getStepedOUTCount">
-      <soap:operation soapAction="http://tempuri.org/IService1/getStepedOUTCount" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -803,6 +737,15 @@
     </wsdl:operation>
     <wsdl:operation name="getDeletedActionsCount">
       <soap:operation soapAction="http://tempuri.org/IService1/getDeletedActionsCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HideEmployee">
+      <soap:operation soapAction="http://tempuri.org/IService1/HideEmployee" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

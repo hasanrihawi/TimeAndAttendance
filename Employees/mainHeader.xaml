@@ -4,17 +4,28 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:dd="clr-namespace:Employees"
-             mc:Ignorable="d" Loaded="UserControl_Loaded" Height="164">
+             mc:Ignorable="d" Loaded="UserControl_Loaded" Height="130">
     <StackPanel DockPanel.Dock="Top" Margin="0">
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="350"/>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="350"/>
             </Grid.ColumnDefinitions>
-            <Image Grid.Column="1" Source="/images/company-logo.png" Margin="0,31,0,151" Height="100" Stretch="Uniform" HorizontalAlignment="Center"></Image>
-            <dd:watch Grid.Column="2" Width="153" DockPanel.Dock="Right"  HorizontalAlignment="Center" Margin="47,-3,50,132"/>
-            <TextBlock Name="txtDate" Grid.Column="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="0,0,0,118" ></TextBlock>
+            <Image Grid.Column="1" Source="/images/company-logo.png" Height="100" Stretch="Uniform" HorizontalAlignment="Center"></Image>
+            <StackPanel Orientation="Horizontal" Grid.Column="2" Height="130" VerticalAlignment="Top" HorizontalAlignment="Right">
+                <dd:watch DockPanel.Dock="Right"  HorizontalAlignment="Center" VerticalAlignment="Top" Margin="5,0,5,0"/>
+                <Grid Margin="10,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="30"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Name="txtDay" Grid.Row="1" FontSize="34" FontFamily="Segoe UI" FontWeight="Bold" HorizontalAlignment="Left"  VerticalAlignment="Center"></TextBlock>
+                    <TextBlock Name="txtDate" Grid.Row="2" FontFamily="Segoe UI" FontSize="18" FontWeight="Bold"  HorizontalAlignment="Left"  VerticalAlignment="Center"></TextBlock>
+                </Grid>
+            </StackPanel>
+
         </Grid>
     </StackPanel>
 </UserControl>

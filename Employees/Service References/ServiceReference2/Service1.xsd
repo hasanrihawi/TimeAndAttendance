@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/EmployeeService" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/EmployeeService" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://taa-service.example.com/Service1.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="http://localhost:55601/Service1.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="ArrayOfIEmployee">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="IEmployee" nillable="true" type="tns:IEmployee" />
@@ -14,7 +14,7 @@
       <xs:element minOccurs="0" name="Employee_Type" type="tns:Employee_Type" />
       <xs:element minOccurs="0" name="FingurePrint" nillable="true" type="xs:base64Binary" />
       <xs:element minOccurs="0" name="First_Name" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Id" type="ser:guid" />
       <xs:element minOccurs="0" name="Image" nillable="true" type="xs:base64Binary" />
       <xs:element minOccurs="0" name="Is_Active" type="xs:boolean" />
       <xs:element minOccurs="0" name="Is_Admin" type="xs:boolean" />
@@ -53,8 +53,8 @@
   <xs:element name="ArrayOfIAttendance_Transaction" nillable="true" type="tns:ArrayOfIAttendance_Transaction" />
   <xs:complexType name="IAttendance_Transaction">
     <xs:sequence>
-      <xs:element minOccurs="0" name="Employee_Id" type="xs:int" />
-      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Employee_Id" type="ser:guid" />
+      <xs:element minOccurs="0" name="Id" type="ser:guid" />
       <xs:element minOccurs="0" name="Is_Fixed" type="xs:boolean" />
       <xs:element minOccurs="0" name="Transaction_Date" type="xs:dateTime" />
       <xs:element minOccurs="0" name="Transaction_Type" type="tns:Transaction_Type" />
@@ -114,9 +114,9 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="Attend_End_Time" nillable="true" type="ser:duration" />
       <xs:element minOccurs="0" name="Attend_Start_Time" nillable="true" type="ser:duration" />
-      <xs:element minOccurs="0" name="Employee_Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Employee_Id" type="ser:guid" />
       <xs:element minOccurs="0" name="End_Date" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Id" type="ser:guid" />
       <xs:element minOccurs="0" name="Start_Date" type="xs:dateTime" />
       <xs:element minOccurs="0" name="Type" type="tns:Schedule_Type" />
       <xs:element minOccurs="0" name="isDeleted" nillable="true" type="xs:boolean" />
@@ -173,20 +173,12 @@
   <xs:element name="ArrayOfIHolidays" nillable="true" type="tns:ArrayOfIHolidays" />
   <xs:complexType name="IHolidays">
     <xs:sequence>
-      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Id" type="ser:guid" />
       <xs:element minOccurs="0" name="date" type="xs:dateTime" />
       <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="isDeleted" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="isSync" nillable="true" type="xs:boolean" />
-      <xs:element minOccurs="0" name="remarks" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="IHolidays" nillable="true" type="tns:IHolidays" />
-  <xs:complexType name="IAuthintication">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="IAuthintication" nillable="true" type="tns:IAuthintication" />
 </xs:schema>

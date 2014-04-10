@@ -81,7 +81,7 @@
                             </StackPanel>
                             <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
                                 <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" BorderBrush="White" Click="Button_Click_2" >
-                                    <StackPanel Margin="5">
+                                    <StackPanel Margin="5" Focusable="True">
                                         <Image Source="/images/addAttend.png" Width="60" Stretch="Uniform"></Image>
                                         <TextBlock HorizontalAlignment="Center">Add to schedule</TextBlock>
                                     </StackPanel>

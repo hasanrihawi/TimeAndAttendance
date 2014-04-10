@@ -15,7 +15,7 @@
                         <Image Source="/images/cancel-md.png" Width="30"></Image>
                     </WrapPanel>
                 </Button>
-                <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" BorderBrush="White" Click="Button_Click_2" >
+                <Button Name="btnUpdateEmployee" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" BorderBrush="White" Click="btnUpdateEmployee_Click" >
                     <WrapPanel Margin="5">
                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Save Changes</TextBlock>
                         <Image Source="/images/apply-md.png" Width="30"></Image>
@@ -45,9 +45,11 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="155"/>
+                            <ColumnDefinition Width="200"/>
                             <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Grid.Row="0" Padding="5" Margin="5">First Name:</TextBlock>
@@ -68,6 +70,22 @@
                         <TextBox Name="salarytb" Width="211" Grid.Column="1" Grid.Row="7" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></TextBox>-->
                         <TextBlock Margin="5" Grid.Column="0" Grid.Row="8" Padding="5">Is Admin:</TextBlock>
                         <CheckBox Name="isAdminchb" Margin="5,15" Grid.Column="1" Grid.Row="8" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>
+
+                        <ToggleButton Name="changeFingerPrintBtn" Margin="5,15" Grid.Column="0" Grid.Row="9" Padding="5" VerticalAlignment="Center" Click="changeFingerPrintBtn_Click" IsChecked="False">
+                            <ToggleButton.Style>
+                                <Style TargetType="ToggleButton">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter  Property="Content"  Value="Cancel" />
+                                        </Trigger>
+                                        <Trigger Property="IsChecked" Value="False">
+                                            <Setter  Property="Content"  Value="Change finger print" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ToggleButton.Style>
+                        </ToggleButton>
+                        <TextBlock Name="neededtxt" Margin="5" Grid.Column="1" Grid.Row="9" Padding="5" Visibility="Hidden" VerticalAlignment="Center">Please scan your finger 3 times</TextBlock>
                     </Grid>
                 </StackPanel>
             </GroupBox>

@@ -54,8 +54,9 @@ namespace Employees
                     ststusDG.ItemsSource = empService.getMonthly_Schedule(emp.Id, year, month);
                     empService.Close();
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                    Log.Instance.ErrorException("Schedules2_", ex);               
                 }
             }
         }

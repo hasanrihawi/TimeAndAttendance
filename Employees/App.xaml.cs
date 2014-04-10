@@ -25,7 +25,8 @@ namespace Employees
 
         private void AppDispatcherUnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
-            ShowUnhandeledException(e);    
+            ShowUnhandeledException(e);
+            Log.Instance.ErrorException("AppDispatcherUnhandledException", (Exception)e.ExceptionObject);  
         }
 
         void ShowUnhandeledException(UnhandledExceptionEventArgs e)
