@@ -35,7 +35,8 @@ namespace Employees
             //string errorMessage = string.Format("An application error occurred.",
             //e.Exception.Message + (e.Exception.InnerException != null ? "\n" +
             //e.Exception.InnerException.Message : null));
-            MessageBox.Show("Application Error {0}", ((Exception)e.ExceptionObject).Message);
+            //MessageBox.Show("Application Error {0}", ((Exception)e.ExceptionObject).Message);
+            Application.Current.Shutdown();
         }
     }
 }

@@ -35,6 +35,7 @@ namespace Employees
         static TimeSpan workedHours = new TimeSpan();
         static TimeSpan breakHours = new TimeSpan();
         List<ReportItem> report = new List<ReportItem>();
+
         System.Windows.Threading.DispatcherTimer dispatcherTimer = new System.Windows.Threading.DispatcherTimer();
         IEmployee employee = new IEmployee();
         DPFP.Sample sample;
@@ -108,7 +109,6 @@ namespace Employees
             {
                 Service1Client empService = new Service1Client();
                 List<IEmployee> emps = empService.getEmployees().ToList();
-                empService.Close();
                 Log.Instance.Info("retrieving employees ...");
                 foreach (var emp in emps)
                 {
@@ -121,12 +121,13 @@ namespace Employees
                     if (result.Verified)
                     {
                         Log.Instance.Info("Vertified ...");
-                        employee = emp;
+                        employee = empService.getEmployee(emp.Id);
                         Vertify();
                         break;
                         //VerificationForm
                     }
                 }
+                empService.Close();
                 if (result.Verified == false)
                 {
                     Log.Instance.Info("UnVertified ...");
@@ -151,7 +152,7 @@ namespace Employees
 
         private void Vertify()
         {
-            if (employee != null && employee.First_Name != string.Empty)
+            if (employee != null && employee.First_Name != null && employee.First_Name != string.Empty)
             {
                 Log.Instance.Info("Calculate Employee information ...");
                 try
@@ -211,8 +212,8 @@ namespace Employees
                             }
                             else
                             {
-                                adminMI.IsEnabled = false;
-                                btnEmps.IsEnabled = true;
+                                //adminMI.IsEnabled = false;
+                                //btnEmps.IsEnabled = true;
                             }
                             #endregion
                             #region logic for check in && check out && step in && step out && extend
@@ -277,7 +278,7 @@ namespace Employees
             }
             else
             {
-                UnVertify("Please Scan your finger ...");
+                UnVertify("Please ReScan your finger ...");
             }
         }
 
@@ -672,8 +673,8 @@ namespace Employees
                        spActions.Visibility = Visibility.Hidden;
                        //spProfile.Visibility = Visibility.Hidden;
                        DockPanel.SetDock(spScanFingre, Dock.Top);
-                       adminMI.IsEnabled = false;
-                       btnEmps.IsEnabled = false;
+                       //adminMI.IsEnabled = false;
+                       //btnEmps.IsEnabled = false;
                    }));
         }
 
@@ -942,23 +943,21 @@ namespace Employees
 
         public static async void sendEmail(Transaction_Type type, IEmployee employee)
         {
+            Log.Instance.Info("Sending Email ...");
+            StringBuilder message = DailyActionsMessageBody(employee);
+            System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
+            MailMessage Empmail = new MailMessage("REDACTED", employee.Email, type.ToString(), message.ToString());
+            MailMessage Adminmail = new MailMessage("REDACTED", "REDACTED@example.com", string.Format("{0} {1} {2} at {3}", employee.First_Name, employee.Last_Name, type.ToString(), DateTime.Now.ToString("f")), message.ToString());
+            SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
+            client.EnableSsl = true;
+            client.Timeout = 100;
+            Empmail.IsBodyHtml = true;
+            Adminmail.IsBodyHtml = true;
+            client.Credentials = SMTPUserInfo;
             try
             {
-                if (CheckForInternetConnection())
-                {
-                    Log.Instance.Info("Sending Email ...");
-                    StringBuilder message = DailyActionsMessageBody(employee);
-                    System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
-                    MailMessage Empmail = new MailMessage("REDACTED", employee.Email, type.ToString(), message.ToString());
-                    MailMessage Adminmail = new MailMessage("REDACTED", "REDACTED@example.com", string.Format("{0} {1} {2} at {3}", employee.First_Name, employee.Last_Name, type.ToString(), DateTime.Now.ToString("f")), message.ToString());
-                    SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
-                    client.EnableSsl = true;
-                    Empmail.IsBodyHtml = true;
-                    Adminmail.IsBodyHtml = true;
-                    client.Credentials = SMTPUserInfo;
-                    await client.SendMailAsync(Empmail);
-                    await client.SendMailAsync(Adminmail);
-                }
+                await client.SendMailAsync(Empmail);
+                await client.SendMailAsync(Adminmail);
             }
             catch (Exception ex)
             {
@@ -969,7 +968,7 @@ namespace Employees
         private void MenuItem_Click_5(object sender, RoutedEventArgs e)
         {
             Log.Instance.Info("open employee Details window ...");
-            employeeDetails emd = new employeeDetails(employee,employee);
+            employeeDetails emd = new employeeDetails(employee, employee);
             emd.ShowDialog();
             Vertify();
         }

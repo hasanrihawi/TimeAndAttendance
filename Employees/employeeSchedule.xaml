@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="clr-namespace:Employees"
         Title="employeeSchedule"
-        Height="700.725" Width="1479" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" FontSize="18" WindowState="Maximized" WindowStyle="None">
+        Height="700.725" Width="1479" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" FontSize="18" WindowState="Maximized" WindowStyle="None" Icon="/Images/TAAIcon.ico">
     <Window.Resources>
         <Style TargetType="DataGridRow">
             <Style.Triggers>

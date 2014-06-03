@@ -11,6 +11,7 @@ namespace Employees
     public class ReportManager
     {
         public static List<ReportItem> report = new List<ReportItem>();
+
         public int duration(DateTime startdate, DateTime enddate)
         {
             TimeSpan ts = enddate.Subtract(startdate);
@@ -248,7 +249,7 @@ namespace Employees
                         }
                         IMonthly_Schedule weekend = schedulesByDay.Where(c => c.Type == Schedule_Type.Weekend).ToList().LastOrDefault();
                         IMonthly_Schedule vacation = schedulesByDay.Where(c => c.Type == Schedule_Type.Vacation).ToList().LastOrDefault();
-                        IMonthly_Schedule leave = schedulesByDay.Where(c => c.Type == Schedule_Type.leave).ToList().LastOrDefault();
+                        List<IMonthly_Schedule> leave = schedulesByDay.Where(c => c.Type == Schedule_Type.leave).ToList();
                         IMonthly_Schedule attendance = schedulesByDay.Where(c => c.Type == Schedule_Type.Attendance).ToList().LastOrDefault();
                         if (holiday != null)
                         {
@@ -303,8 +304,16 @@ namespace Employees
 
                         if (leave != null)
                         {
-                            TimeSpan? s = leave.Attend_End_Time - leave.Attend_Start_Time;
-                            reportItem.leave_hours = s.Value;
+                            reportItem.leave_hours = new TimeSpan();
+                            foreach (var item in leave)
+                            {
+                                if (item.Attend_Start_Time.Value.Hours <= 12 && item.Attend_End_Time.Value.Hours >= 13)
+                                {
+                                    reportItem.mondatory_hours += new TimeSpan(1,0,0);
+                                }
+                                TimeSpan? s = item.Attend_End_Time - item.Attend_Start_Time;
+                                reportItem.leave_hours += s.Value;
+                            }
                         }
 
                         #endregion
@@ -345,22 +354,25 @@ namespace Employees
                         if (reportItem.mondatory_hours != null && reportItem.leave_hours != null)
                         {
                             reportItem.mondatory_hours = reportItem.mondatory_hours.Value - reportItem.leave_hours.Value;
-                            if (leave.Attend_Start_Time.Value.Hours == 9)
+                            foreach (var item in leave)
                             {
-                                reportItem.Delay -= reportItem.leave_hours.Value;
-                                if (reportItem.Delay.Value.Ticks <0)
+                                if (item.Attend_Start_Time.Value.Hours == reportItem.start_time.Value.Hour)
                                 {
-                                    reportItem.overTime = reportItem.overTime + reportItem.Delay.Value.Negate();
-                                    reportItem.Delay = new TimeSpan();
+                                    reportItem.Delay -= reportItem.leave_hours.Value;
+                                    if (reportItem.Delay.Value.Ticks < 0)
+                                    {
+                                        reportItem.overTime = reportItem.overTime + reportItem.Delay.Value.Negate();
+                                        reportItem.Delay = new TimeSpan();
+                                    }
                                 }
-                            }
-                            else if (leave.Attend_End_Time.Value.Hours == 19)
-                            {
-                                reportItem.cutTime -= reportItem.leave_hours.Value;
-                                if (reportItem.cutTime.Value.Ticks < 0)
+                                else if (item.Attend_End_Time.Value.Hours == reportItem.end_time.Value.Hour)
                                 {
-                                    reportItem.overTime = reportItem.overTime + reportItem.cutTime.Value.Negate();
-                                    reportItem.cutTime = new TimeSpan();
+                                    reportItem.cutTime -= (item.Attend_End_Time.Value - item.Attend_Start_Time.Value);
+                                    if (reportItem.cutTime.Value.Ticks < 0)
+                                    {
+                                        reportItem.overTime = reportItem.overTime + reportItem.cutTime.Value.Negate();
+                                        reportItem.cutTime = new TimeSpan();
+                                    }
                                 }
                             }
                         }
@@ -404,6 +416,7 @@ namespace Employees
             }
             return report;
         }
+
         public static void getFinalReport(IEmployee selected, DateTime startDate, DateTime endDate)
         {
             #region defintions
@@ -475,12 +488,20 @@ namespace Employees
             }
             #endregion
         }
+
         static string ToHMString(TimeSpan timespan)
         {
             if (timespan.Ticks < 0) return "-" + ToHMString(timespan.Negate());
-
-            return timespan.TotalHours.ToString("#0") + " Hours " + timespan.Minutes.ToString("00") + " minutes ";
+            if (timespan.TotalHours >= 1)
+            {
+                return timespan.TotalHours.ToString("#0") + " Hours " + timespan.Minutes.ToString("00") + " minutes ";
+            }
+            else
+            {
+                return timespan.Minutes.ToString("00") + " minutes ";
+            }
         }
+
         public static StringBuilder htmlMessageBody(IEmployee selected, DateTime startDate, DateTime endDate)
         {
             StringBuilder strB = new StringBuilder();
@@ -643,6 +664,7 @@ namespace Employees
             }
             return strB;
         }
+
         public static StringBuilder finalReportAsHTML(IEmployee selected, DateTime startDate, DateTime endDate)
         {
             StringBuilder strB = new StringBuilder();

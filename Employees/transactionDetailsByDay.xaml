@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Employees.transactionDetailsByDay" Name="transByDay"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Attendance Details" Height="674" Width="636" Loaded="Window_Loaded" FontSize="18" WindowStartupLocation="CenterScreen">
+        Title="Attendance Details" Height="674" Width="636" Loaded="Window_Loaded" FontSize="18" WindowStartupLocation="CenterScreen" Icon="/Images/TAAIcon.ico">
     <DockPanel>
         <GroupBox Header="Add action on this day" DockPanel.Dock="Top">
             <StackPanel>

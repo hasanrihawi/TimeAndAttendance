@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Employees.empFinalReport"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="empFinalReport" Height="569.2" Width="1091" FontSize="18" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen">
+        Title="empFinalReport" Height="569.2" Width="1091" FontSize="18" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" Icon="/Images/TAAIcon.ico">
     <DockPanel>
         <StackPanel DockPanel.Dock="Bottom">
             <WrapPanel HorizontalAlignment="Right" Margin="10,2" >

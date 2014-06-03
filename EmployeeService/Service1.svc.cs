@@ -21,7 +21,7 @@ namespace EmployeeService
                     List<IEmployee> emps = new List<IEmployee>();
                     foreach (var item in ctx.Employees.ToList())
                     {
-                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin, item.isDeleted, item.isSync);
+                        IEmployee emp = new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, null, item.Employee_Type, item.Salary, item.Is_Admin, item.isDeleted, item.isSync);
                         emps.Add(emp);
                     }
                     return emps;

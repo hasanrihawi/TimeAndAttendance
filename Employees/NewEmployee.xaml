@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="clr-namespace:Employees"
         Title="NewEmployee"
-        Height="800" Width="1325.373" WindowStartupLocation="CenterScreen" WindowStyle="None" Loaded="Window_Loaded" FontSize="18" WindowState="Maximized" 
+        Height="800" Width="1325.373" WindowStartupLocation="CenterScreen" WindowStyle="None" Loaded="Window_Loaded" FontSize="18" WindowState="Maximized"  Icon="/Images/TAAIcon.ico"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <DockPanel LastChildFill="True">
         <StackPanel DockPanel.Dock="Top" Margin="0">

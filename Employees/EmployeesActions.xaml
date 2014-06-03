@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="clr-namespace:Employees"
         Title="EmployeesActions"
-        Height="434" Width="985" Loaded="Window_Loaded" FontSize="18" WindowState="Maximized" WindowStyle="None">
+        Height="434" Width="985" Loaded="Window_Loaded" FontSize="18" WindowState="Maximized" WindowStyle="None" Icon="/Images/TAAIcon.ico">
     <Grid>
         <DockPanel LastChildFill="True">
             <StackPanel DockPanel.Dock="Top" Margin="0">

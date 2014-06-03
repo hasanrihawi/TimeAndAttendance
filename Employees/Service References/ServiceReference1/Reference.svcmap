@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="3f95f37f-7690-4c3c-ae65-2490e938c85f" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="a39ccb89-1f08-486b-a94a-d202ba377391" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -22,12 +22,12 @@
     <MetadataSource Address="http://ACER-PC/EmployeeService/Service1.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Service1.xsd" MetadataType="Schema" ID="fb50b9f6-f0bb-4426-aec2-b58585d17ada" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?xsd=xsd2" />
-    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="5f96c639-0934-4952-8e2d-dce810afee86" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?disco" />
-    <MetadataFile FileName="Service11.xsd" MetadataType="Schema" ID="379c34ce-b41a-4b98-80d7-a5a08a50c327" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?xsd=xsd0" />
-    <MetadataFile FileName="Service12.xsd" MetadataType="Schema" ID="ff29645a-d731-4bc3-8742-71494df36161" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?xsd=xsd3" />
-    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="acafd707-a3ac-410a-99d9-cde131e33212" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?wsdl" />
-    <MetadataFile FileName="Service13.xsd" MetadataType="Schema" ID="0ea47dd4-d711-4201-b90c-e38d7495f27a" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?xsd=xsd1" />
+    <MetadataFile FileName="Service1.xsd" MetadataType="Schema" ID="d88c8299-6d6a-4e52-927d-d9f0461e3d80" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?xsd=xsd2" />
+    <MetadataFile FileName="Service1.disco" MetadataType="Disco" ID="0a93bd38-dd0c-4f4d-86c9-7d0f3f463cd4" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?disco" />
+    <MetadataFile FileName="Service11.xsd" MetadataType="Schema" ID="a22b7d87-5e41-4388-867b-b2ef16c0ee03" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?xsd=xsd0" />
+    <MetadataFile FileName="Service12.xsd" MetadataType="Schema" ID="3123c458-c026-4d37-b9b8-9848cfb48fef" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?xsd=xsd3" />
+    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="49f08735-f863-4bfd-8f94-375ca3994dc3" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?wsdl" />
+    <MetadataFile FileName="Service13.xsd" MetadataType="Schema" ID="b7968b8a-6424-4d12-a4db-8712ae72e3d6" SourceId="1" SourceUrl="http://acer-pc/EmployeeService/Service1.svc?xsd=xsd1" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

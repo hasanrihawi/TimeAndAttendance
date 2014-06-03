@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Employees.columnsSelect"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="columnsSelect" Height="340" Width="300" Loaded="Window_Loaded" WindowStyle="None" WindowStartupLocation="Manual" >
+        Title="columnsSelect" Height="340" Width="300" Loaded="Window_Loaded" WindowStyle="None" WindowStartupLocation="Manual"  Icon="/Images/TAAIcon.ico">
     <StackPanel>
     <GroupBox Padding="10,0" Margin="10,10,10,0" Header="Select Columns">
         <StackPanel Name="spColumns">
