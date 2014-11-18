@@ -1,0 +1,252 @@
+﻿<UserControl x:Class="TAA.LoggedScreen"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                     xmlns:local="clr-namespace:Employees" 
+             xmlns:mouseBehaviours="clr-namespace:Lovatts.MouseBehaviours"
+             xmlns:conv="clr-namespace:Employees.Converters"
+             mc:Ignorable="d" Name="loggedScreen"
+             Height="auto" Width="auto">
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard >
+                    <ThicknessAnimationUsingKeyFrames Storyboard.TargetProperty="Margin" BeginTime="00:00:00">
+                        <SplineThicknessKeyFrame KeyTime="00:00:00" Value="2000, 0,0,0" />
+                        <SplineThicknessKeyFrame KeyTime="00:00:.3" Value="0, 0,0,0" />
+                    </ThicknessAnimationUsingKeyFrames>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary  Source="/Styles/DataGridResourceDictionary.xaml"/>
+                <ResourceDictionary Source="/Styles/ActionsButtonStyle.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="/Styles/DarkButtonStyle.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="/Styles/CircularButtonStyle.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="/Styles/UpDownButtonStyle.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="/Styles/WatchButtonStyle.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="/Styles/ScrollViewerDict.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+            <conv:ByteArrayToBitmapImage x:Key="ByteArrayToBitmapImage"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="225"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="70"/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="360"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0" Grid.Row="0" Background="#1173aa">
+            <Button Style="{StaticResource CircularButton}" VerticalAlignment="Top" Margin="0,28,0,0" Click="Button_Click"  IsCancel="True"></Button>
+        </Grid>
+        <Grid Grid.Column="0" Grid.Row="1" Background="#1173aa"></Grid>
+        <Grid Grid.Column="1" Grid.Row="0" Background="#1173aa">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"></ColumnDefinition>
+                <ColumnDefinition Width="400"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Label Content="Attendance Info" FontFamily="Segoe UI" FontSize="42px" FontWeight="Thin" Foreground="White" VerticalAlignment="Center"></Label>
+            <DataGrid AutoGenerateColumns="False"  Grid.Row="1" Grid.Column="0" ItemsSource="{Binding DailyActions}" Foreground="White"
+                       HeadersVisibility="Column" GridLinesVisibility="None" IsReadOnly="True" FontFamily="Segoe UI" FontSize="18"
+                      SelectionMode="Single" CanUserAddRows="False" CanUserDeleteRows="False" VerticalGridLinesBrush="Black" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <DataGrid.Resources>
+                    <Style x:Key="SmallButton" TargetType="{x:Type Button}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type Button}">
+                                    <Path x:Name="Image" Fill="White" Height="25" Stretch="Uniform"/>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="Content" Value="Check In">
+                                            <Setter Property="Data" TargetName="Image" Value="M21.941,2.83c13.432-0.034,22.435,12.652,17.487,25.122
+		c-2.503,6.309-6.085,12.183-8.768,18.43c-2.272,5.292-3.883,10.865-5.957,16.248c-0.391,1.014-1.517,2.309-2.418,2.404
+		c-0.906,0.097-2.462-0.917-2.862-1.826c-4.512-10.276-8.822-20.641-13.259-30.95c-2.259-5.247-4.272-10.411-2.247-16.311
+		C6.678,7.908,13.44,2.853,21.941,2.83z M21.913,13.868c-4.384,0.045-7.944,3.614-7.889,7.91c0.054,4.164,3.899,7.904,8.069,7.849
+		c4.172-0.057,7.955-3.902,7.897-8.029C29.93,17.287,26.31,13.822,21.913,13.868z"/>
+                                        </Trigger>
+                                        <Trigger Property="Content" Value="Check Out">
+                                            <Setter Property="Data" TargetName="Image" Value="M54.262001,76.007999 C59.450005,76.007999 60.861,78.752003 60.861,82.232998 60.861,96.884998 60.861,129.25501 60.861,131.08001 54.195,131.079 43.746002,131.079 37.080002,131.079 37.080002,114.383 37.080002,100.758 37.080002,82.718998 37.080002,78.371998 35.639999,76.126003 42.838997,76.126003 46.170998,76.126003 50.838997,76.007999 54.262001,76.007999 z M35.464996,0 C42.130997,0 54.196007,0 60.861,0 60.861,2.2560005 60.993996,4.8110008 60.861,7.5060005 60.646996,11.858002 64.540993,11.585003 68.333,11.496002 75.325005,11.333 82.325996,11.542 89.318993,11.418003 93.486,11.344002 97.172997,12.347 100.54501,14.826 108.73,20.842999 127.99,39.006001 127.984,42.506001 127.977,47.364002 107.397,64.398998 97.508995,70.893002 95.377998,72.292004 92.831001,72.610004&#xD;&#xA;90.299995,72.610004 63.155006,72.613003 36.011002,72.568005 8.8659973,72.614002 5.4430008,72.620998 8.7979965,72.615002 0,72.615002 0,54.617001 0,29.676998 0,11.678001 6.1529999,11.678001 10.219002,11.193001 13.790001,11.374001 20.901001,11.735001 18.796997,11.52 29.573997,11.395 33.275002,11.352001 35.542,10.645 35.542,6.295002 35.542,3.6040001 35.464996,2.7560005 35.464996,0 z"/>
+                                        </Trigger>
+                                        <Trigger Property="Content" Value="Step In">
+                                            <Setter Property="Data" TargetName="Image" Value="M45.900146,56.481555 C47.273833,56.448005 48.042232,57.645247 48.130359,58.984 48.223357,60.405997 47.543357,61.750998 45.96136,61.757003 44.609359,61.764998 44.208358,60.480002 44.046359,59.276 44.035357,58.033 44.320357,56.684001 45.617358,56.505 45.714297,56.4915 45.808566,56.483794 45.900146,56.481555 z M51.806746,55.416514 C51.864509,55.413692 51.923423,55.414813 51.983359,55.420001 53.388358,55.541999 54.171359,56.719001 54.30236,58.166999 54.40536,59.315001 53.854358,60.198997 52.705359,60.137 51.172359,60.054999 50.55936,58.879996 50.42036,57.786998 50.333171,56.388251 50.940322,55.458838 51.806746,55.416514 z M37.195125,54.157126 C38.051887,54.192214 38.847857,54.642249 39.50936,55.458999 41.186358,57.528998 40.94736,59.79 39.337359,61.760001 38.575358,62.694999 37.358359,63.258002 36.34936,63.989997 36.01636,63.991996 35.68336,63.991996 35.34936,63.991996 34.526359,63.066001 33.432361,62.263999 32.932361,61.187003 31.682361,58.497001 32.887359,56.423999 35.12036,54.851001 35.82561,54.353564 36.528754,54.129836 37.195125,54.157126 z M57.035243,52.868453 C57.168559,52.868876 57.307361,52.881251 57.450358,52.906001 58.761355,53.131999 59.312358,54.103999 59.415362,55.367999 59.30936,56.555999 58.719356,57.211001 57.483356,56.943999 56.192359,56.665 55.522357,55.663001 55.476359,54.471 55.436984,53.448127 56.101981,52.865485 57.035243,52.868453 z M60.816096,48.512797 C61.768359,48.565814 62.390864,49.9085 63.346362,49.993999 63.346362,50.326999 63.346362,50.659999 63.346362,50.993999 62.16936,51.892001 60.968356,52.857001 59.716357,51.140998 59.22536,50.468001 59.007358,49.616 59.729358,48.984 60.14461,48.620749 60.498668,48.495124 60.816096,48.512797 z M16.389359,40.297999 C17.932359,40.376998 18.445359,41.297999 18.62536,42.496001 18.836358,43.907001 18.467359,45.332 17.065358,45.665999 15.516358,46.035998 14.759358,44.649001 14.564359,43.334998 14.35436,41.904998 15.308358,40.973998 16.389359,40.297999 z M10.905034,39.303535 C11.767215,39.354724 12.267959,40.209991 12.301358,41.167998 12.351359,42.625998 11.752358,43.806998 10.224359,44.057998 9.0203581,44.255 8.5283594,43.36 8.3493586,42.408999 8.4903593,40.841998 9.1033583,39.600001 10.528359,39.330001 10.59661,39.316939 10.663106,39.308429 10.727809,39.304225 10.788468,39.300284 10.847554,39.30012 10.905034,39.303535 z M25.479796,38.180465 C25.54766,38.181129 25.616515,38.183623 25.686358,38.187999 28.764358,38.381999 30.300357,40.72 30.214358,43.687999 30.150359,45.868999 28.858359,47.368999 26.21136,47.373 23.525359,46.818999 22.17036,45.045001 22.203359,42.159999 22.227576,39.903781 23.37609,38.159968 25.479796,38.180465 z M5.7374716,36.811484 C6.6573429,36.835456 7.3117332,37.379375 7.2303591,38.459998 7.1393585,39.674998 6.4743586,40.668998 5.1823587,40.910998 3.9363585,41.145 3.4323587,40.358001 3.2933588,39.353 3.402359,37.945998 3.9923592,37.000998 5.3283587,36.832999 5.4692335,36.815249 5.6060619,36.808063 5.7374716,36.811484 z M2.2717638,32.467223 C3.5402803,32.483451 3.4137335,33.885749 3.3813591,35.004001 2.4713583,35.692 1.5413589,36.324 0.30335903,36.011001 -0.33364105,34.431998 -0.0036411285,32.95 1.6383591,32.549998 1.8808594,32.490874 2.0905466,32.464904 2.2717638,32.467223 z M46.068984,16.288999 C47.702357,16.31475 49.381358,16.967999 50.950358,17.933 57.140361,21.745 57.941356,28.424998 59.36436,34.704001 59.622355,35.825 59.557361,37.019 59.567355,37.158 60.718356,48.797 52.367358,56.378001 42.757358,53.532001 37.119357,51.861999 35.24636,46.574 38.68336,41.843001 39.754359,40.367999 40.969359,38.978999 42.250358,37.680999 45.222358,34.668998 45.05936,31.539001 42.804358,28.256999 42.522357,27.845 42.202357,27.462001&#xD;&#xA;41.909358,27.057998 39.888358,24.265 38.98936,21.162 41.46136,18.409999 42.847857,16.864999 44.435611,16.263249 46.068984,16.288999 z M18.353358,0 C23.411359,3.5279999 24.040359,6.415 20.394359,11.435 17.459359,15.475999 17.534358,18.922999 21.200358,22.465999 23.072358,24.274999 25.089358,26.14 25.562358,28.984 26.657359,35.574 19.426358,39.984 11.949359,37.354999 9.3533583,36.443 7.5073586,34.528998 5.3723583,32.989001 2.8333588,31.938998 2.3073587,29.642001 2.0663586,27.322001 1.3583584,20.454 2.3723583,13.845 5.2403584,7.526 7.2393589,3.1239996 10.540359,0.56999969&#xD;&#xA;15.353358,0.00099945068 16.353358,-4.7683716E-07 17.353358,-4.7683716E-07 18.353358,0 z"/>
+                                        </Trigger>
+                                        <Trigger Property="Content" Value="Step Out">
+                                            <Setter Property="Data" TargetName="Image" Value="M61.653592,26.969002 C62.024687,26.968595 62.421246,27.059967 62.823623,27.254683 63.745499,28.22325 63.168234,30.235187 61.526235,30.635186 59.585234,31.108187 59.464484,29.504687 59.783234,28.181187 60.14401,27.415002 60.837181,26.969896 61.653592,26.969002 z M46.756918,25.059117 C48.187729,25.052871 49.696465,25.296298 51.215434,25.83011 52.705038,26.353996 55.680996,28.333237 57.974666,30.775333 59.678278,32.589189 60.891332,34.900333 61.098434,35.86411 62.548979,42.614415 60.793434,49.34111 57.924434,55.66011 55.925434,60.062109 52.625434,62.61611 47.811434,63.18511 46.811434,63.18511 45.811434,63.18511 44.811434,63.18511 39.753433,59.65711 39.125435,56.770109 42.770433,51.75111 45.704434,47.71011 45.630434,44.263109&#xD;&#xA;41.964434,40.72011 40.092434,38.91111 38.075434,37.04611 37.602434,34.20211 36.729856,28.950704 41.143734,25.083619 46.756918,25.059117 z M58.414532,22.231869 C59.34828,22.24014 59.749249,22.9525 59.869999,23.831 59.760999,25.239 59.171999,26.183 57.834999,26.351 56.708999,26.493 55.839999,25.959 55.932998,24.724 56.023999,23.509 56.688999,22.515 57.980999,22.273 58.136874,22.243875 58.281139,22.230687 58.414532,22.231869 z M53.358903,19.10229 C54.262108,19.154625 54.658374,19.943875 54.814999,20.776 54.673999,22.343 54.060999,23.584 52.635999,23.855 51.543999,24.064 50.900999,23.107 50.862999,22.017 50.812999,20.559 51.410998,19.378 52.939999,19.127 53.090498,19.102375 53.229874,19.094812 53.358903,19.10229 z M46.642199,17.459035 C47.827467,17.49461 48.428373,18.700251 48.598999,19.85 48.809999,21.28 47.855999,22.211 46.774999,22.887001 45.231998,22.808 44.718999,21.887 44.538999,20.689 44.326999,19.278 44.696999,17.853 46.097999,17.519 46.291624,17.47275 46.472874,17.453953 46.642199,17.459035 z M36.952999,15.812 C39.637999,16.366 40.992998,18.139999 40.960999,21.025 40.934999,23.354 39.711998,25.137 37.476999,24.996 34.398998,24.802 32.862,22.464 32.948999,19.496 33.012999,17.316 34.306,15.816 36.952999,15.812 z M1.7354279,11.055469 C2.3133698,11.068293 2.9386292,11.345822 3.4472542,12.042542 3.9382515,12.715542 4.1562538,13.568542 3.4342537,14.200541 1.7732544,15.653542 -0.20085144,12.694144 0.016483307,12.21325 0.14714432,11.583417 0.89074707,11.036724 1.7354279,11.055469 z M16.449707,9.0532265 C17.728325,9.0587597 19.054733,9.2527809 20.405998,9.6529999 26.043999,11.323 27.916998,16.611 24.48,21.342 23.409,22.817 22.194,24.206 20.912998,25.504 17.940998,28.516 18.104,31.646 20.358997,34.928999 20.640999,35.34 20.960999,35.723 21.253998,36.127 23.273998,38.92 24.173,42.023 21.702,44.775999 18.927998,47.865999 15.350998,47.183001 12.212997,45.252001 6.0219994,41.441 5.2210007,34.761&#xD;&#xA;3.7980003,28.481 3.5419998,27.36 3.605999,26.166 3.5960007,26.027 2.6068611,16.024734 8.6359215,9.0194035 16.449707,9.0532265 z M5.2467957,6.1832924 C5.3813286,6.1886406 5.5256233,6.2076244 5.6800003,6.2409992 6.9710007,6.5200005 7.6409988,7.5219994 7.6870003,8.7129993 7.7319984,9.882 6.8569984,10.476 5.7140007,10.278999 4.4029999,10.052999 3.8509979,9.0799999 3.7490005,7.8169994 3.8417511,6.7766247 4.3050613,6.1458588 5.2467957,6.1832924 z M10.249584,3.0472946 C10.316711,3.0439453 10.386189,3.0441246 10.458,3.0480003 11.992001,3.1299992 12.604,4.3050003 12.743999,5.3980007 12.836998,6.8899994 12.139,7.8479996 11.18,7.7649994 9.7749977,7.6429996 8.9920006,6.4659996 8.8610001,5.0179996 8.7644386,3.9417496 9.2426796,3.0975304 10.249584,3.0472946 z M17.202999,1.427 C18.553997,1.4200001 18.955997,2.7040005 19.118,3.9090004 19.128998,5.1520004 18.842999,6.5 17.546997,6.6800003 15.995998,6.8959999 15.127998,5.6289997 15.034,4.2010002 14.940998,2.7789993 15.620998,1.434 17.202999,1.427 z M26.888691,0.0035190582 C26.97765,-0.0013141632 27.065502,-0.0012683868 27.151749,0.0042743683 28.801197,0.11027145 30.080313,1.6710033 30.231424,1.9965 31.481424,4.6875 30.276424,6.7594986 28.043425,8.3324986 26.430424,9.4694996 24.830425,9.1764984 23.654427,7.7244987 21.977425,5.6544991 22.216427,3.3934994 23.826424,1.4235001 23.97121,1.2460327 25.554314,0.076007843 26.888691,0.0035190582 z"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="45">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                                    <Button Content="{Binding ActionString}" Style="{DynamicResource SmallButton}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="#" Binding="{Binding ActionNum}" Width="40" />
+                    <DataGridTextColumn Header="Action Type" Binding="{Binding ActionString}" Width="150" />
+                    <DataGridTextColumn Header="Action Time" Binding="{Binding ActionTime , StringFormat={}{0:hh':'mm' 'tt} }" Width="200" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Column="1" Grid.Row="1">
+                <Grid Margin="0,0,20,0" Width="350">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Label Grid.Column="2" Grid.Row="0" VerticalAlignment="Bottom" Content="Work Time" FontFamily="Segoe UI" FontSize="27" Foreground="White" FontWeight="Thin"></Label>
+                    <Grid Height="100" Grid.Row="1" Background="#085387">
+                        <Label Content="{Binding WorkedHoursString}" FontSize="66" FontFamily="Segoe UI" Foreground="White" FontWeight="Thin" HorizontalContentAlignment="Center"></Label>
+                    </Grid>
+                </Grid>
+                <Grid Margin="0,0,20,0" Width="350">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Label Grid.Column="2" Grid.Row="0" VerticalAlignment="Bottom" Content="Break Time" FontFamily="Segoe UI" FontSize="27" Foreground="White" FontWeight="Thin"></Label>
+                    <Grid Height="100" Grid.Row="1" Background="#085387">
+                        <Label Content="{Binding BreakHoursString}" FontSize="66" FontFamily="Segoe UI" Foreground="White" FontWeight="Thin" HorizontalContentAlignment="Center"></Label>
+                    </Grid>
+                </Grid>
+                <Grid Margin="15,0,35,0" Width="350"  Background="Transparent" Visibility="{Binding IsSpecificTimeEnabled,Converter={StaticResource bool2VisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="1*"/>
+                    </Grid.RowDefinitions>
+                    <Label Background="#1173aa" Grid.Row="0" Grid.ColumnSpan="3" VerticalAlignment="Bottom" Content="Specific Time Action" FontFamily="Segoe UI" FontSize="27" Foreground="White" FontWeight="Thin"/>
+                    <Button Content="Up" Grid.Row="1" Grid.Column="0" Style="{DynamicResource UpDownButton}" Focusable="False" Command="{Binding AdjustTimeCommand}" CommandParameter="UpHour"/>
+                    <TextBox Name="txtHour" Text="{Binding SpecificHour,Mode=TwoWay}" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Grid.Row="2" Grid.Column="0" Height="60"
+                             Background="#085387"  FontSize="40" FontFamily="Segoe UI" Foreground="White" FontWeight="Thin" BorderBrush="#085387"
+                             Padding="0" Margin="0" 
+                             mouseBehaviours:MouseBehaviour.KeyUpCommand="{Binding AdjustTimeCommand}">
+                        <TextBox.Template>
+                            <ControlTemplate TargetType="{x:Type TextBoxBase}">
+                                <Border Background="{TemplateBinding Background}" 
+                x:Name="Bd" BorderBrush="#085387"
+                BorderThickness="0" CornerRadius="0">
+                                    <ScrollViewer x:Name="PART_ContentHost" VerticalContentAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </TextBox.Template>
+                    </TextBox>
+                    <Button Content="Down" Grid.Row="3" Grid.Column="0" Style="{DynamicResource UpDownButton}" Focusable="False" Command="{Binding AdjustTimeCommand}" CommandParameter="DownHour"/>
+                    <Button Content="Up" Grid.Row="1" Grid.Column="1" Style="{DynamicResource UpDownButton}" Focusable="False" Command="{Binding AdjustTimeCommand}" CommandParameter="UpMin"/>
+                    <TextBox Name="txtMin" Text="{Binding SpecificMin,Mode=TwoWay}"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Grid.Row="2" Grid.Column="1" Height="60"
+                             Background="#085387"  FontSize="40" FontFamily="Segoe UI" Foreground="White" FontWeight="Thin" BorderBrush="#085387" 
+                             mouseBehaviours:MouseBehaviour.KeyUpCommand="{Binding AdjustTimeCommand}">
+                        <TextBox.Template>
+                            <ControlTemplate TargetType="{x:Type TextBoxBase}">
+                                <Border Background="{TemplateBinding Background}" 
+                x:Name="Bd" BorderBrush="#085387"
+                BorderThickness="0" CornerRadius="0">
+                                    <ScrollViewer x:Name="PART_ContentHost" VerticalContentAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </TextBox.Template>
+                    </TextBox>
+                    <Button Content="Down" Grid.Row="3" Grid.Column="1" Style="{DynamicResource UpDownButton}" Focusable="False" Command="{Binding AdjustTimeCommand}" CommandParameter="DownMin"/>
+                    <Button Content="{Binding SpecificAmPm,Mode=TwoWay}" Grid.Row="1" Grid.Column="2" Grid.RowSpan="3" Focusable="False" Style="{DynamicResource watchButton}"
+                             Command="{Binding AdjustAmPmCommand}"/>
+                </Grid>
+                <Grid Margin="15,0,35,0" Width="350"  Background="#1173aa" Visibility="{Binding IsSpecificTimeEnabled,Converter={StaticResource bool2VisibilityConverter}}">
+                    <Button Height="30" Content="{Binding SpecificDay}" Background="#085387" Command="{Binding AdjustDayCommand}" Style="{DynamicResource watchButton}"
+                              Focusable="False" FontSize="20"></Button>
+                    <!--<Button Height="30" Content="YesterDay" Grid.Column="1" Background="#085387"
+                             FontSize="20" FontFamily="Segoe UI" Foreground="White" FontWeight="Thin" BorderBrush="#085387" BorderThickness="0"></Button>-->
+                </Grid>
+
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Column="1" Grid.Row="1" Background="#1173aa">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Name="btnCheckIn" Content="Check In" Margin="0,10,0,0" Width="130" Height="130" Style="{DynamicResource CheckInButton}" IsEnabled="{Binding IsCheckInEnabled}" Command="{Binding CheckInCommand }"/>
+                <Button Name="btnCheckOut" Content="Step Out" Margin="20,10,0,0" Width="130" Height="130" Style="{DynamicResource StepOutButton}" IsEnabled="{Binding IsStepOutEnabled}" Command="{Binding StepOutCommand }"/>
+                <Button Name="btnStepIn" Content="Step In"  Margin="20,10,0,0" Width="130" Height="130" Style="{DynamicResource StepInButton}" IsEnabled="{Binding IsStepInEnabled}" Command="{Binding StepInCommand }"/>
+                <Button Name="btnStepOut"  Content="Check Out" Margin="20,10,0,0" Width="130" Height="130" Style="{DynamicResource CheckOutButton}" IsEnabled="{Binding IsCheckOutEnabled}" Command="{Binding CheckOutCommand}"/>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Column="2" Grid.Row="0" Background="#27292a">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="400"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" VerticalAlignment="Center">
+                <!--<Image Source="Hasan Rihawi.png" Width="200" Height="200" ></Image>-->
+                <Grid Width="300" Height="300" Margin="0,10,0,0">
+                    <Border Name="Mask" Background="#999999" BorderBrush="Black" BorderThickness="3" CornerRadius="180"/>
+                    <StackPanel>
+                        <StackPanel.OpacityMask>
+                            <VisualBrush Visual="{Binding ElementName=Mask}" />
+                        </StackPanel.OpacityMask>
+                        <Image x:Name="Receiver" Source="{Binding Employee.Image , Converter={StaticResource ByteArrayToBitmapImage}}" Stretch="UniformToFill" Width="300" Height="300"/>
+                    </StackPanel>
+                </Grid>
+                <Label Content="{Binding EmpFullName}" Foreground="White" FontSize="26px" FontFamily="Segoe UI" FontWeight="Thin" HorizontalAlignment="Center" VerticalContentAlignment="Center" Height="40" ></Label>
+                <Label Content="{Binding EmpType}" Foreground="White" FontSize="16px" FontFamily="Segoe UI" FontWeight="Thin" HorizontalAlignment="Center" Margin="0,-10,0,0"></Label>
+            </StackPanel>
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Button Content="Edit Profile Picture" Style="{DynamicResource darkButton}"  Margin="0" IsEnabled="{Binding IsUndoEnabled}" Command="{Binding EditPictureCommand}"></Button>
+                    <Button Content="Undo Last Action" Style="{DynamicResource darkButton}"  Margin="0" IsEnabled="{Binding IsUndoEnabled}" Command="{Binding UndoLastActionCommand}"></Button>
+                    <Button Content="Send Monthly Report By Email" Style="{DynamicResource darkButton}" Margin="0" Command="{Binding SendReportByEmailCommand}"></Button>
+                    <Button Content="Spesific Time Action" Style="{DynamicResource darkButton}" Margin="0" Command="{Binding SpecificTimeCommand}"></Button>
+                    <Button Content="New Employee" Style="{DynamicResource darkButton}" Margin="0" Visibility="{Binding IsEmpAdmin,Converter={StaticResource bool2VisibilityConverter}}"
+                            Command="{Binding NewEmployeeCommand}" CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"></Button>
+                    <Button Content="ADD Schedule" Style="{DynamicResource darkButton}" Margin="0" Visibility="{Binding IsEmpAdmin,Converter={StaticResource bool2VisibilityConverter}}"
+                            Command="{Binding AddScheduleCommand}"></Button>
+                    <Button Content="Schedules" Style="{DynamicResource darkButton}" Margin="0" Visibility="{Binding IsEmpAdmin,Converter={StaticResource bool2VisibilityConverter}}"
+                            Command="{Binding ViewScheduleCommand}"></Button>
+                    <Button Content="Monthly Report" Style="{DynamicResource darkButton}" Margin="0" Visibility="{Binding IsEmpAdmin,Converter={StaticResource bool2VisibilityConverter}}"
+                            Command="{Binding MonthlyReportCommand}"></Button>
+                    <Button Content="Holidays" Style="{DynamicResource darkButton}" Margin="0" Visibility="{Binding IsEmpAdmin,Converter={StaticResource bool2VisibilityConverter}}"
+                            Command="{Binding HolidaysCommand}"></Button>
+                    <Button Content="Employees" Style="{DynamicResource darkButton}" Margin="0" Visibility="{Binding IsEmpAdmin,Converter={StaticResource bool2VisibilityConverter}}"
+                            Command="{Binding EmployeesCommand}"></Button>
+                    <Border BorderBrush="#414141" Grid.ColumnSpan="2" BorderThickness="0,1,0,0"></Border>
+                    <Border BorderBrush="#000000" Grid.ColumnSpan="2" BorderThickness="0,1,0,0"></Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+        <Grid Grid.Column="2" Grid.Row="1" Background="#27292a">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+            <Grid >
+                <Canvas Background="#424242" Height="80" VerticalAlignment="Top" Margin="10">
+                    <Label Name="TimeStringlb" FontSize="66" Foreground="White" FontFamily="Segoue UI" Content="{Binding TimeString}" FontWeight="Thin" Canvas.Top="0" Canvas.Left="10"></Label>
+                    <Label Name="TimeAmPmlb" FontSize="14" Foreground="White" FontFamily="Segoue UI" Content="{Binding TimeAmPm}" FontWeight="Thin" Canvas.Left="160" Canvas.Top="10"></Label>
+                    <Label Name="DayNamelb" FontSize="22" Foreground="White" FontFamily="Segoue UI" Content="{Binding DayName}" FontWeight="Thin" Canvas.Left="200" Canvas.Top="10"></Label>
+                    <Label Name="ShortDatelb"  FontSize="16" Foreground="White" FontFamily="Segoue UI" Content="{Binding ShortDate}" FontWeight="Thin" Canvas.Left="200" Canvas.Top="35"></Label>
+                </Canvas>
+            </Grid>
+            <Path Margin="15" Grid.Row="1" HorizontalAlignment="Right" Data="M472.133,86.820202 C461.46301,87.907192 451.26901,88.662197 441.172,90.1012 436.50201,90.766193 431.60999,92.034199 427.547,94.321194 420.20499,98.456196 419.82101,107.8842 426.25299,111.90619 438.867,119.7952 460.496,113.6142 466.884,100.13819 468.93301,95.817196 470.41501,91.228191 472.133,86.820202 z M10.205997,85.471203 C20.818001,85.471195 31.365002,85.471195 42.52,85.471203 41.624001,89.067196 40.831001,92.402195 39.959,95.717197 37.639,104.54119 35.324001,113.36719 32.931,122.1722 31.431,127.6892 28.601002,129.9072 22.937004,129.99819 17.453999,130.08519 11.959,130.2022 6.4890022,129.92519 4.2999992,129.81519 2.1620007,128.6852 0,128.0192 0,126.0192 0,124.0192 0,122.0192 2.9349995,111.51419 5.8700008,101.0092&#xD;&#xA;8.8050003,90.505184 9.25,88.910198 9.6930008,87.315197 10.205997,85.471203 z M144.26114,84.971203 C144.9863,84.96529 145.75275,84.997318 146.565,85.061192 153.50101,85.607197 160.51199,85.184193 167.285,85.184193 167.66901,85.769192 168.036,86.080196 167.98399,86.284206 164.73399,98.987194 161.571,111.7172 158.095,124.35819 156.992,128.36719 153.532,129.90819 149.55099,129.99219 145.05701,130.08719 140.55901,130.02219 136.063,130.0192 127.00101,130.01419 126.071,128.9202 128.063,118.44219 121.326,127.2002 112.542,129.3662&#xD;&#xA;104,132.02019 96.333,132.0192 88.667,132.0192 81,132.0192 78.334,131.20319 75.649002,130.44219 73.004005,129.5622 53.753998,123.1532 44.224998,105.4522 49.460991,85.184193 58.634003,85.184193 67.933998,85.174198 77.234001,85.198193 78.357002,85.201199 79.477997,85.385197 80.836998,85.505192 80.836998,87.723194 80.835999,89.683193 80.836998,91.642193 80.846001,102.5072 86.866997,109.93419 97.488998,112.1852 112.179,115.29619&#xD;&#xA;126.81599,108.10019 133.558,92.767185 136.13225,86.913448 139.18501,85.012623 144.26114,84.971203 z M39.29425,35.840073 C42.377251,35.832943 45.459999,35.832695 48.541996,35.873199 53.375999,35.937195 55.150002,37.827194 54.024002,42.370197 51.181999,53.832195 48.098,65.236195 44.919994,76.610195 44.640999,77.610195 42.980999,78.890194 41.942005,78.909206 32.126999,79.084194 22.308998,79.014194 11.789,79.014194 15.142,66.233196 18.212002,54.159199 21.514999,42.14819 22.645,38.036194 25.613998,35.830196 30.044998,35.848194 33.127998,35.861195 36.21125,35.847195&#xD;&#xA;39.29425,35.840073 z M590.40802,33.158192 C596.50403,33.136196 602.77502,33.761196 608.66803,35.262199 621.80402,38.608196 628.784,50.019192 625.59601,63.192188 620.74597,83.227192 615.28497,103.11419 610.08002,123.0622 608.91602,127.5232 605.84399,129.8082 601.40601,129.94919 595.24902,130.1442 589.07703,130.1442 582.91901,129.9632 578.23199,129.8252 576.54401,127.3722 577.73602,122.6052 582.17603,104.86219 586.46301,87.074192 591.29498,69.435184 593.96198,59.698193 589.56201,55.322193&#xD;&#xA;579.79102,54.066196 563.95099,52.029194 549.83099,61.226192 545.23401,76.613194 540.80902,91.422192 537.08301,106.4392 533.07599,121.37319 531.33398,127.86519 528.78699,129.95519 522.20697,130.01119 516.87701,130.0562 511.54401,130.1122 506.216,129.99019 501.03802,129.8722 499.02802,127.5282 500.27301,122.6662 507.12097,95.929195 514.06201,69.215199 521.052,42.51519 522.242,37.967194 525.37402,35.541195 530.17902,35.526199 535.17603,35.509193&#xD;&#xA;540.17401,35.479195 545.17102,35.526199 552.026,35.590195 553.362,37.380196 551.76398,44.205193 551.54602,45.132195 551.31299,46.059196 550.79102,48.203197 562.64301,37.477196 575.87799,33.211197 590.40802,33.158192 z M345.41028,33.077641 C355.99573,33.096802 366.3837,34.730259 376.43701,39.095196 385.686,43.112194 392.68201,49.463192 395.293,59.673206 396.784,65.500195 394.73499,68.373196 388.74399,68.482189 380.76099,68.626194 372.772,68.517193 364.42801,68.517193 363.83301,62.293194 361.97501,56.895199 355.504,54.848194 345.948,51.825191 336.41699,51.509197 327.49799,56.734188 314.508,64.343197 306.50101,85.773197 310.97299,100.1662 313.24899,107.4932 320.09201,112.34119&#xD;&#xA;329.548,112.77719 340.38101,113.27719 349.38,109.78119 355.77301,100.39621 357.19901,98.302197 360.11401,96.088192 362.45901,95.956196 371.52301,95.442196 380.63501,95.747196 390.41501,95.747196 386.353,105.97419 380.233,113.79619 372.07101,120.0842 364.53,125.8942 355.89301,129.19519 346.62,131.0102 345.716,131.1872 344.87201,131.67519 344,132.0192 334.33301,132.0192 324.66699,132.0192 315,132.0192 310.91,130.8312&#xD;&#xA;306.763,129.80919 302.73901,128.4282 282.457,121.46819 276.56,107.78219 277.35999,90.166195 278.74899,59.590199 300.423,37.397194 330.866,33.947197 335.74631,33.393757 340.59869,33.068935 345.41028,33.077641 z M462.37003,33.037075 C470.86929,33.101704 479.34323,34.053883 487.78699,35.994202 488.91901,36.255196 490.03101,36.610195 491.14001,36.9632 506.63397,41.882195 512.078,50.662197 508.41901,66.562199 505.065,81.131199 500.73199,95.473194 497.10797,109.9842 495.91101,114.7782 495.138,119.77419 494.98801,124.7042 494.87201,128.50719 493.18301,129.88919 489.94501,129.97019 483.289,130.13619 476.625,130.21619 469.96799,130.1052 465.12799,130.02419 463.62601,126.5812&#xD;&#xA;463.293,123.0972 455.17401,126.0792 447.086,129.05019 438.99799,132.0212 431.33301,132.0192 423.66699,132.0192 416,132.0192 412.09299,130.6912 408.07599,129.6182 404.29901,127.9912 387.30499,120.6722 384.211,100.30819 398.23901,88.099194 407.28799,80.223194 418.41,77.396198 429.92801,76.052197 440.82901,74.781193 451.80499,74.148197 462.71799,72.959202 466.30399,72.568195 470.19699,72.004192 473.20901,70.248188 475.702,68.795193&#xD;&#xA;477.914,65.727192 478.79501,62.916195 480.01599,59.025196 477.54999,55.975193 474.121,53.889202 463.43201,47.383198 444.92899,50.588192 436.711,60.081188 435.103,61.940197 432.38599,63.797192 430.08301,63.925198 421.81299,64.386196 413.50201,64.106197 404.771,64.106197 406.02499,56.627193 409.194,50.821194 414.54901,46.193199 422.22198,39.561195 431.32101,36.194195 441.194,34.64719 447.04849,33.73032 452.89301,33.191586 458.72595,33.063423&#xD;&#xA;459.94116,33.036724 461.15585,33.027843 462.37003,33.037075 z M234.74319,32.945953 C242.93307,32.938629 251.08707,33.901382 259.155,36.1092 268.039,38.540195 275.98401,42.714195 279.39401,52.204205 282.19101,59.987194 279.93701,63.174198 271.83099,63.183193 265.022,63.191196 258.21399,63.184193 251.211,63.184193 249.81299,53.900196 243.64001,50.739193 235.507,50.851192 230.08501,50.925198 224.50999,51.371197 219.334,52.827198 216.896,53.513195 213.76199,56.891193 213.646,59.186192 213.535,61.392193 216.47,65.007198&#xD;&#xA;218.838,65.858196 227.259,68.883198 236.06799,70.807194 244.616,73.513195 250.767,75.460194 257.142,77.264194 262.707,80.394192 278.095,89.049198 279.659,107.7042 266.328,119.3082 258.125,126.44919 248.15302,129.4332 237.647,131.0562 236.737,131.19719 235.881,131.6892 235.00101,132.0172 225,132.0192 215,132.0192 205,132.0192 201.01199,131.0152 196.756,130.58519 193.09599,128.87819 187.006,126.03719&#xD;&#xA;181.015,122.78319 175.51199,118.94519 170.095,115.16719 169.66,108.74119 169.399,102.7332 169.354,101.7022 171.562,99.684193 172.795,99.629192 180.09599,99.311192 187.431,99.188198 194.71899,99.609196 196.314,99.701199 197.886,102.1642 199.257,103.7202 201.37801,106.12919 202.814,109.64219 205.423,111.03219 214.983,116.1242 225.19501,116.4722 235.367,112.8382 239.66,111.30419 242.80701,108.44819 242.48499,103.1892&#xD;&#xA;242.173,98.103191 238.811,96.099194 234.51199,94.92519 223.771,91.994198 213.022,89.094196 202.3,86.097195 199.589,85.339191 196.957,84.289196 194.304,83.331196 176.84,77.020199 177.50301,54.489193 188.72099,45.731194 196.724,39.483196 205.798,36.204197 215.592,34.594189 221.98169,33.544197 228.37329,32.951656 234.74319,32.945953 z M45.964508,11.785572 C49.203247,11.784945 52.442001,11.825695 55.678001,11.91119 59.880997,12.022196 61.473,14.344194 60.584,18.599194 60.110001,20.867195 59.462997,23.102196 58.830002,25.333191 57.181999,31.133194 54.529999,33.126194 48.429008,33.181187 45.771,33.205196 43.112999,33.186195 40.457001,33.185196 37.301998,33.184196 34.144001,33.250195 30.992008,33.168198 26.062,33.040195 24.613998,31.066196 25.817997,26.137192 26.446999,23.563194 27.208,21.020195&#xD;&#xA;27.932995,18.470196 29.123001,14.284195 31.985001,12.014194 36.250996,11.908197 39.487,11.828196 42.72575,11.786196 45.964508,11.785572 z M187,0.019199371 C187.7,2.5061951 189.479,5.2651958 188.933,7.4402008 183.18401,30.346195 177.09801,53.168194 170.955,75.972187 170.632,77.170193 168.987,78.855198 167.924,78.880192 158.298,79.106197 148.664,79.013195 139.194,79.013203 138.897,78.328197 138.65199,78.038197 138.66701,77.761196 139.745,56.950191 122.724,46.329197 102.752,55.417202 94.372002,59.230198 88.334999,65.430195 84.64801,73.885197 83.928001,75.535198 83.233002,77.197193&#xD;&#xA;82.511002,78.890194 71.865997,78.890194 61.391998,78.890194 50.307991,78.890194 52.253998,69.176197 56.556,60.945194 62.80899,53.752193 78.875999,35.273193 108.516,27.826195 131.40601,36.505192 134.158,37.548195 136.826,39.112194 139.136,40.938198 141.42,42.743195 143.201,45.183193 145.689,47.870197 149.21001,34.752193 152.326,22.201195 156.056,9.8352013 157.12601,6.2881947 159.97,3.2761955 162,0.020204544 170.33299,0.019195557&#xD;&#xA;178.66701,0.019195557 187,0.019199371 z M682.99817,6.8664551E-05 C684.3313,0.0014457703 685.66302,0.023694992 686.99103,0.10719299 687.36798,0.13119507 687.66699,1.3521957 688,2.0191898 686.33899,7.5061951 684.388,12.926195 683.11401,18.501194 682.19299,22.534195 680.34399,23.794193 676.09998,22.282196 677.323,17.787193 678.55902,13.243195 679.79602,8.6991978 679.54401,8.5491943 679.29303,8.3991947 679.04199,8.249197 676.37201,12.241196 673.87402,16.366196 670.93799,20.153194 669.91699,21.469196 667.854,22.430195&#xD;&#xA;666.18701,22.565201 665.534,22.618195 664.323,20.039196 663.95801,18.516193 663.12402,15.037195 662.65399,11.471195 661.32098,7.9911957 660.13599,12.792194 658.953,17.593197 657.72101,22.583195 655.77502,22.583195 654.02899,22.583195 651.97998,22.583195 652.75348,19.212696 653.50873,15.920944 654.25482,12.668444 L656.47424,2.9923515 655.68921,3.4403839 C654.89038,3.9417572 654.07849,4.5111942 653.40503,4.3791904 647.19202,3.1581955 645.77197,7.0091953 644.96002,11.831194 644.604,13.950195 643.61603,15.977196 643.37,18.100201 642.86401,22.454197 640.67401,23.819195 635.94702,22.284195 637.31799,16.701195 638.711,11.032196 640.22803,4.8491936 637.42102,4.6551952 635.00098,4.4881954 632.07703,4.2861938 632.40802,2.7571945 632.70398,1.3891945 633.00098,0.020195007 L656.99683,0.019199371 656.99701,0.018196106 C659.99701,0.018194199 662.99701,0.018194199 665.99701,0.018196106 666.80499,4.836195 667.612,9.6551952 668.64099,15.789192 672.53497,9.8591957 675.76599,4.9381943 678.99701,0.018196106 680.33051,0.018194199 681.66504,-0.0013046265 682.99817,6.8664551E-05 z"
+              Fill="#494949" Width="120" Stretch="Uniform"  />
+        </Grid>
+    </Grid>
+</UserControl>

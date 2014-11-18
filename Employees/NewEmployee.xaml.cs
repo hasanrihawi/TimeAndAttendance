@@ -16,20 +16,51 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TAA;
 
 namespace Employees
 {
     /// <summary>
     /// Interaction logic for NewEmployee.xaml
     /// </summary>
-    public partial class NewEmployee : Window, INotifyPropertyChanged
+    public partial class NewEmployee : Window, DPFP.Capture.EventHandler, INotifyPropertyChanged
     {
         public string imagefileName = string.Empty;
-        private DPFP.Capture.Capture Capturer;
+        public DPFP.Capture.Capture Capturer;
         DPFP.Sample sample;
+        private DPFP.Processing.Enrollment Enroller;
+
+        protected void NotifyPropertyChanged(String propertyName)
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+        }
+        public NewEmployee(NewEmployeeViewModel _viewModel)
+        {
+            InitializeComponent();
+            Enroller = new DPFP.Processing.Enrollment();
+            Capturer = new DPFP.Capture.Capture();
+            Capturer.EventHandler = this;
+            Capturer.StartCapture();
+        }
+
+        private bool ready = false;
+        public bool Ready
+        {
+            get
+            {
+                return ready;
+            }
+            set
+            {
+                ready = value;
+                NotifyPropertyChanged("Ready");
+            }
+        }
 
         private int neededSamples = 4;
-        public int NeededSamples {
+        public int NeededSamples
+        {
             get
             {
                 return this.neededSamples;
@@ -42,20 +73,6 @@ namespace Employees
                     NotifyPropertyChanged("NeededSamples");
                 }
             }
-        }
-
-        
-        protected void NotifyPropertyChanged(String propertyName)
-        {
-            if (PropertyChanged != null)
-                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-        }
-        public NewEmployee()
-        {
-            InitializeComponent();
-            Enroller = new DPFP.Processing.Enrollment();
-            MainWindow.FingerprintScanned += new EventHandler<FingerSannedEventArgs>(Instance_FingerprintScanned);
-
         }
 
         public DPFP.FeatureSet ExtractFeatures(DPFP.Sample Sample, DPFP.Processing.DataPurpose Purpose)
@@ -102,12 +119,11 @@ namespace Employees
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("NewEmployee_tryVertify", ex);  
+                Log.Instance.ErrorException("NewEmployee_tryVertify", ex);
             }
             return false;
         }
 
-        private DPFP.Processing.Enrollment Enroller;
 
 
         protected BitmapSource ToWpfBitmap(System.Drawing.Bitmap bitmap)
@@ -130,7 +146,7 @@ namespace Employees
                 }
                 catch (Exception ex)
                 {
-                    Log.Instance.ErrorException("NewEmployee_ToWpfBitmap", ex);  
+                    Log.Instance.ErrorException("NewEmployee_ToWpfBitmap", ex);
                     return null;
                 }
             }
@@ -146,7 +162,7 @@ namespace Employees
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("NewEmployee_ConvertSampleToBitmap", ex);     
+                Log.Instance.ErrorException("NewEmployee_ConvertSampleToBitmap", ex);
                 return null;
             }
         }
@@ -157,65 +173,6 @@ namespace Employees
             System.Drawing.Bitmap bitmap = ConvertSampleToBitmap(sample);
             BitmapSource ss = ToWpfBitmap(bitmap);
             return ss;
-        }
-        void Instance_FingerprintScanned(object sender, FingerSannedEventArgs _sample)
-        {
-            sample = _sample.Sample;
-            BitmapSource ss = Process();
-            //Application.Current.Dispatcher.BeginInvoke(new Action(() => { scanedpic.Source = ss; }));
-            if (tryVertify())
-            {
-                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
-                {
-                    Samplestxt.Text = string.Format("you are already exists in database ...");
-                }));
-            }
-            else
-            {
-                DPFP.FeatureSet features = ExtractFeatures(_sample.Sample, DPFP.Processing.DataPurpose.Enrollment);
-                // Check quality of the sample and add to enroller if it's good
-                if (features != null) try
-                    {
-                        //MakeReport("The fingerprint feature set was created.");
-                        try
-                        {
-                            Enroller.AddFeatures(features);		// Add feature set to template.
-                        }
-                        catch (Exception ex)
-                        {
-                            Log.Instance.ErrorException("NewEmployee_AddFeatures", ex);     
-                            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
-                            {
-                                Samplestxt.Text = string.Format("Scan the same fingre please ...");
-                            }));
-                        }
-                    }
-                    finally
-                    {
-                        //UpdateStatus();
-                        Application.Current.Dispatcher.BeginInvoke(new Action(() =>
-                        {
-                            NeededSamples = Convert.ToInt32( Enroller.FeaturesNeeded);
-                            Samplestxt.Text = "Finger Print Samples Needed:";
-                        }));
-                        // Check if template has been created.
-                        switch (Enroller.TemplateStatus)
-                        {
-                            case DPFP.Processing.Enrollment.Status.Ready:	// report success and stop capturing
-                                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
-                                {
-                                    Samplestxt.Text = string.Empty;
-                                    btnaddAttend.IsEnabled = true;
-                                }));
-                                break;
-
-                            case DPFP.Processing.Enrollment.Status.Failed:	// report failure and restart capturing
-                                break;
-                        }
-                    }
-            }
-            //Check if this fingerpring is not existed in the db
-
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -274,7 +231,7 @@ namespace Employees
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("NewEmployee_addEmpBtn_Click", ex);     
+                Log.Instance.ErrorException("NewEmployee_addEmpBtn_Click", ex);
                 MessageBox.Show("There was a problem please try again.");
             }
             //FingerprintCapturer.Enroll(temp, firstNametb.Text, lastNametb.Text, emailtb.Text, DateTime.Now, true, DateTime.Now.AddYears(100), (Employee_Type)empTypecb.SelectedItem, Convert.ToInt32(0), false, prfileImage);
@@ -299,5 +256,83 @@ namespace Employees
 
 
         public event PropertyChangedEventHandler PropertyChanged;
+
+        public void OnComplete(object Capture, string ReaderSerialNumber, DPFP.Sample Sample)
+        {
+            sample = Sample;
+            BitmapSource ss = Process();
+            //Application.Current.Dispatcher.BeginInvoke(new Action(() => { scanedpic.Source = ss; }));
+            if (tryVertify())
+            {
+                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    Samplestxt.Text = string.Format("you are already exists in database ...");
+                }));
+            }
+            else
+            {
+                DPFP.FeatureSet features = ExtractFeatures(Sample, DPFP.Processing.DataPurpose.Enrollment);
+                // Check quality of the sample and add to enroller if it's good
+                if (features != null) try
+                    {
+                        //MakeReport("The fingerprint feature set was created.");
+                        try
+                        {
+                            Enroller.AddFeatures(features);		// Add feature set to template.
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Instance.ErrorException("NewEmployee_AddFeatures", ex);
+                            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                            {
+                                Samplestxt.Text = string.Format("Scan the same fingre please ...");
+                            }));
+                        }
+                    }
+                    finally
+                    {
+                        //UpdateStatus();
+                        Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                        {
+                            NeededSamples = Convert.ToInt32(Enroller.FeaturesNeeded);
+                            Samplestxt.Text = "Finger Print Samples Needed:";
+                        }));
+                        // Check if template has been created.
+                        switch (Enroller.TemplateStatus)
+                        {
+                            case DPFP.Processing.Enrollment.Status.Ready:	// report success and stop capturing
+                                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                                {
+                                    Samplestxt.Text = string.Empty;
+                                    btnaddAttend.IsEnabled = true;
+                                }));
+                                break;
+
+                            case DPFP.Processing.Enrollment.Status.Failed:	// report failure and restart capturing
+                                break;
+                        }
+                    }
+            }
+        }
+
+        public void OnFingerGone(object Capture, string ReaderSerialNumber)
+        {
+        }
+
+        public void OnFingerTouch(object Capture, string ReaderSerialNumber)
+        {
+        }
+
+        public void OnReaderConnect(object Capture, string ReaderSerialNumber)
+        {
+        }
+
+        public void OnReaderDisconnect(object Capture, string ReaderSerialNumber)
+        {
+        }
+
+        public void OnSampleQuality(object Capture, string ReaderSerialNumber, DPFP.Capture.CaptureFeedback CaptureFeedback)
+        {
+        }
     }
 }

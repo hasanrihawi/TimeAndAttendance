@@ -31,7 +31,7 @@
                     </ListBox.ItemsPanel>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Height="Auto" Width="Auto" Margin="10" Background="Transparent">
+                            <StackPanel Height="150" Width="160" Margin="10" Background="Transparent">
                                 <StackPanel.ContextMenu>
                                     <ContextMenu>
                                         <MenuItem Header="Edit Profile" Click="MenuItem_Click_1"></MenuItem>

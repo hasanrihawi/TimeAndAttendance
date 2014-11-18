@@ -1,0 +1,157 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <LinearGradientBrush x:Key="EnabledButton" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#ce2848" Offset="0"/>
+        <GradientStop Color="#d93353" Offset="0.5"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DisabledButton" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#908b8b" Offset="0"/>
+        <GradientStop Color="#868080" Offset="0.5"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DisabledStokeImageButton" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#dcdce2" Offset="0"/>
+        <GradientStop Color="#dcdce2" Offset="0.5"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="MouseOverButton" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#c31537" Offset="0"/>
+        <GradientStop Color="#c31537" Offset="0.5"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PressedButton" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#252525" Offset="0"/>
+        <GradientStop Color="#353535" Offset="0.5"/>
+    </LinearGradientBrush>
+
+    <Style x:Key="CheckInButton" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="Segoe UI"></Setter>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="13pt"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid x:Name="grid">
+                        <Ellipse x:Name="border" Fill="{StaticResource EnabledButton}" HorizontalAlignment="Left" Height="{TemplateBinding Height}"  Stroke="White" StrokeThickness="3" VerticalAlignment="Top" Width="{TemplateBinding Width}"/>
+                        <Path x:Name="Image" Fill="White" Data="M21.941,2.83c13.432-0.034,22.435,12.652,17.487,25.122
+		c-2.503,6.309-6.085,12.183-8.768,18.43c-2.272,5.292-3.883,10.865-5.957,16.248c-0.391,1.014-1.517,2.309-2.418,2.404
+		c-0.906,0.097-2.462-0.917-2.862-1.826c-4.512-10.276-8.822-20.641-13.259-30.95c-2.259-5.247-4.272-10.411-2.247-16.311
+		C6.678,7.908,13.44,2.853,21.941,2.83z M21.913,13.868c-4.384,0.045-7.944,3.614-7.889,7.91c0.054,4.164,3.899,7.904,8.069,7.849
+		c4.172-0.057,7.955-3.902,7.897-8.029C29.93,17.287,26.31,13.822,21.913,13.868z" VerticalAlignment="Top" Margin="0,15,0,0" HorizontalAlignment="Center"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" RecognizesAccessKey="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource MouseOverButton}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource PressedButton}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource DisabledButton}"/>
+                            <Setter Property="Stroke" TargetName="border" Value="{StaticResource DisabledStokeImageButton}"/>
+                            <Setter Property="Fill" TargetName="Image" Value="{StaticResource DisabledStokeImageButton}"/>
+                            <Setter Property="Foreground" Value="#dcdce2"></Setter>
+                        </Trigger>
+                        <Trigger Property="IsDefault" Value="False"/>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="CheckOutButton" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="Segoe UI"></Setter>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="13pt"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid x:Name="grid">
+                        <Ellipse x:Name="border"  Fill="{StaticResource EnabledButton}" HorizontalAlignment="Left" Height="{TemplateBinding Height}"  Stroke="White" StrokeThickness="3" VerticalAlignment="Top" Width="{TemplateBinding Width}"/>
+                        <Path x:Name="Image" Width="60" Height="60" Stretch="Uniform" Fill="White" Data="M54.262001,76.007999 C59.450005,76.007999 60.861,78.752003 60.861,82.232998 60.861,96.884998 60.861,129.25501 60.861,131.08001 54.195,131.079 43.746002,131.079 37.080002,131.079 37.080002,114.383 37.080002,100.758 37.080002,82.718998 37.080002,78.371998 35.639999,76.126003 42.838997,76.126003 46.170998,76.126003 50.838997,76.007999 54.262001,76.007999 z M35.464996,0 C42.130997,0 54.196007,0 60.861,0 60.861,2.2560005 60.993996,4.8110008 60.861,7.5060005 60.646996,11.858002 64.540993,11.585003 68.333,11.496002 75.325005,11.333 82.325996,11.542 89.318993,11.418003 93.486,11.344002 97.172997,12.347 100.54501,14.826 108.73,20.842999 127.99,39.006001 127.984,42.506001 127.977,47.364002 107.397,64.398998 97.508995,70.893002 95.377998,72.292004 92.831001,72.610004&#xD;&#xA;90.299995,72.610004 63.155006,72.613003 36.011002,72.568005 8.8659973,72.614002 5.4430008,72.620998 8.7979965,72.615002 0,72.615002 0,54.617001 0,29.676998 0,11.678001 6.1529999,11.678001 10.219002,11.193001 13.790001,11.374001 20.901001,11.735001 18.796997,11.52 29.573997,11.395 33.275002,11.352001 35.542,10.645 35.542,6.295002 35.542,3.6040001 35.464996,2.7560005 35.464996,0 z" VerticalAlignment="Top" Margin="10,20,0,0" HorizontalAlignment="Center" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" RecognizesAccessKey="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource MouseOverButton}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource PressedButton}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource DisabledButton}"/>
+                            <Setter Property="Stroke" TargetName="border" Value="{StaticResource DisabledStokeImageButton}"/>
+                            <Setter Property="Fill" TargetName="Image" Value="{StaticResource DisabledStokeImageButton}"/>
+                            <Setter Property="Foreground" Value="#dcdce2"></Setter>
+                        </Trigger>
+                        <Trigger Property="IsDefault" Value="False"/>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="StepInButton" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="Segoe UI"></Setter>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="13pt"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid x:Name="grid">
+                        <Ellipse x:Name="border"  Fill="{StaticResource EnabledButton}" HorizontalAlignment="Left" Height="{TemplateBinding Height}"  Stroke="White" StrokeThickness="3" VerticalAlignment="Top" Width="{TemplateBinding Width}"/>
+                        <Path x:Name="Image"  Fill="White" Data="M45.900146,56.481555 C47.273833,56.448005 48.042232,57.645247 48.130359,58.984 48.223357,60.405997 47.543357,61.750998 45.96136,61.757003 44.609359,61.764998 44.208358,60.480002 44.046359,59.276 44.035357,58.033 44.320357,56.684001 45.617358,56.505 45.714297,56.4915 45.808566,56.483794 45.900146,56.481555 z M51.806746,55.416514 C51.864509,55.413692 51.923423,55.414813 51.983359,55.420001 53.388358,55.541999 54.171359,56.719001 54.30236,58.166999 54.40536,59.315001 53.854358,60.198997 52.705359,60.137 51.172359,60.054999 50.55936,58.879996 50.42036,57.786998 50.333171,56.388251 50.940322,55.458838 51.806746,55.416514 z M37.195125,54.157126 C38.051887,54.192214 38.847857,54.642249 39.50936,55.458999 41.186358,57.528998 40.94736,59.79 39.337359,61.760001 38.575358,62.694999 37.358359,63.258002 36.34936,63.989997 36.01636,63.991996 35.68336,63.991996 35.34936,63.991996 34.526359,63.066001 33.432361,62.263999 32.932361,61.187003 31.682361,58.497001 32.887359,56.423999 35.12036,54.851001 35.82561,54.353564 36.528754,54.129836 37.195125,54.157126 z M57.035243,52.868453 C57.168559,52.868876 57.307361,52.881251 57.450358,52.906001 58.761355,53.131999 59.312358,54.103999 59.415362,55.367999 59.30936,56.555999 58.719356,57.211001 57.483356,56.943999 56.192359,56.665 55.522357,55.663001 55.476359,54.471 55.436984,53.448127 56.101981,52.865485 57.035243,52.868453 z M60.816096,48.512797 C61.768359,48.565814 62.390864,49.9085 63.346362,49.993999 63.346362,50.326999 63.346362,50.659999 63.346362,50.993999 62.16936,51.892001 60.968356,52.857001 59.716357,51.140998 59.22536,50.468001 59.007358,49.616 59.729358,48.984 60.14461,48.620749 60.498668,48.495124 60.816096,48.512797 z M16.389359,40.297999 C17.932359,40.376998 18.445359,41.297999 18.62536,42.496001 18.836358,43.907001 18.467359,45.332 17.065358,45.665999 15.516358,46.035998 14.759358,44.649001 14.564359,43.334998 14.35436,41.904998 15.308358,40.973998 16.389359,40.297999 z M10.905034,39.303535 C11.767215,39.354724 12.267959,40.209991 12.301358,41.167998 12.351359,42.625998 11.752358,43.806998 10.224359,44.057998 9.0203581,44.255 8.5283594,43.36 8.3493586,42.408999 8.4903593,40.841998 9.1033583,39.600001 10.528359,39.330001 10.59661,39.316939 10.663106,39.308429 10.727809,39.304225 10.788468,39.300284 10.847554,39.30012 10.905034,39.303535 z M25.479796,38.180465 C25.54766,38.181129 25.616515,38.183623 25.686358,38.187999 28.764358,38.381999 30.300357,40.72 30.214358,43.687999 30.150359,45.868999 28.858359,47.368999 26.21136,47.373 23.525359,46.818999 22.17036,45.045001 22.203359,42.159999 22.227576,39.903781 23.37609,38.159968 25.479796,38.180465 z M5.7374716,36.811484 C6.6573429,36.835456 7.3117332,37.379375 7.2303591,38.459998 7.1393585,39.674998 6.4743586,40.668998 5.1823587,40.910998 3.9363585,41.145 3.4323587,40.358001 3.2933588,39.353 3.402359,37.945998 3.9923592,37.000998 5.3283587,36.832999 5.4692335,36.815249 5.6060619,36.808063 5.7374716,36.811484 z M2.2717638,32.467223 C3.5402803,32.483451 3.4137335,33.885749 3.3813591,35.004001 2.4713583,35.692 1.5413589,36.324 0.30335903,36.011001 -0.33364105,34.431998 -0.0036411285,32.95 1.6383591,32.549998 1.8808594,32.490874 2.0905466,32.464904 2.2717638,32.467223 z M46.068984,16.288999 C47.702357,16.31475 49.381358,16.967999 50.950358,17.933 57.140361,21.745 57.941356,28.424998 59.36436,34.704001 59.622355,35.825 59.557361,37.019 59.567355,37.158 60.718356,48.797 52.367358,56.378001 42.757358,53.532001 37.119357,51.861999 35.24636,46.574 38.68336,41.843001 39.754359,40.367999 40.969359,38.978999 42.250358,37.680999 45.222358,34.668998 45.05936,31.539001 42.804358,28.256999 42.522357,27.845 42.202357,27.462001&#xD;&#xA;41.909358,27.057998 39.888358,24.265 38.98936,21.162 41.46136,18.409999 42.847857,16.864999 44.435611,16.263249 46.068984,16.288999 z M18.353358,0 C23.411359,3.5279999 24.040359,6.415 20.394359,11.435 17.459359,15.475999 17.534358,18.922999 21.200358,22.465999 23.072358,24.274999 25.089358,26.14 25.562358,28.984 26.657359,35.574 19.426358,39.984 11.949359,37.354999 9.3533583,36.443 7.5073586,34.528998 5.3723583,32.989001 2.8333588,31.938998 2.3073587,29.642001 2.0663586,27.322001 1.3583584,20.454 2.3723583,13.845 5.2403584,7.526 7.2393589,3.1239996 10.540359,0.56999969&#xD;&#xA;15.353358,0.00099945068 16.353358,-4.7683716E-07 17.353358,-4.7683716E-07 18.353358,0 z" VerticalAlignment="Top" Margin="10,18,0,0" HorizontalAlignment="Center">
+                        </Path>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" RecognizesAccessKey="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource MouseOverButton}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource PressedButton}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource DisabledButton}"/>
+                            <Setter Property="Stroke" TargetName="border" Value="{StaticResource DisabledStokeImageButton}"/>
+                            <Setter Property="Fill" TargetName="Image" Value="{StaticResource DisabledStokeImageButton}"/>
+                            <Setter Property="Foreground" Value="#dcdce2"></Setter>
+                        </Trigger>
+                        <Trigger Property="IsDefault" Value="False"/>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="StepOutButton" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="Segoe UI"></Setter>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="13pt"/>
+        <Setter Property="Template" Value="{DynamicResource darkButtonControlTemplate}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid x:Name="grid">
+                        <Ellipse x:Name="border" Fill="{StaticResource EnabledButton}" HorizontalAlignment="Left" Height="{TemplateBinding Height}"  Stroke="White" StrokeThickness="3" VerticalAlignment="Top" Width="{TemplateBinding Width}"/>
+                        <Path x:Name="Image" Fill="White" Data="M61.653592,26.969002 C62.024687,26.968595 62.421246,27.059967 62.823623,27.254683 63.745499,28.22325 63.168234,30.235187 61.526235,30.635186 59.585234,31.108187 59.464484,29.504687 59.783234,28.181187 60.14401,27.415002 60.837181,26.969896 61.653592,26.969002 z M46.756918,25.059117 C48.187729,25.052871 49.696465,25.296298 51.215434,25.83011 52.705038,26.353996 55.680996,28.333237 57.974666,30.775333 59.678278,32.589189 60.891332,34.900333 61.098434,35.86411 62.548979,42.614415 60.793434,49.34111 57.924434,55.66011 55.925434,60.062109 52.625434,62.61611 47.811434,63.18511 46.811434,63.18511 45.811434,63.18511 44.811434,63.18511 39.753433,59.65711 39.125435,56.770109 42.770433,51.75111 45.704434,47.71011 45.630434,44.263109&#xD;&#xA;41.964434,40.72011 40.092434,38.91111 38.075434,37.04611 37.602434,34.20211 36.729856,28.950704 41.143734,25.083619 46.756918,25.059117 z M58.414532,22.231869 C59.34828,22.24014 59.749249,22.9525 59.869999,23.831 59.760999,25.239 59.171999,26.183 57.834999,26.351 56.708999,26.493 55.839999,25.959 55.932998,24.724 56.023999,23.509 56.688999,22.515 57.980999,22.273 58.136874,22.243875 58.281139,22.230687 58.414532,22.231869 z M53.358903,19.10229 C54.262108,19.154625 54.658374,19.943875 54.814999,20.776 54.673999,22.343 54.060999,23.584 52.635999,23.855 51.543999,24.064 50.900999,23.107 50.862999,22.017 50.812999,20.559 51.410998,19.378 52.939999,19.127 53.090498,19.102375 53.229874,19.094812 53.358903,19.10229 z M46.642199,17.459035 C47.827467,17.49461 48.428373,18.700251 48.598999,19.85 48.809999,21.28 47.855999,22.211 46.774999,22.887001 45.231998,22.808 44.718999,21.887 44.538999,20.689 44.326999,19.278 44.696999,17.853 46.097999,17.519 46.291624,17.47275 46.472874,17.453953 46.642199,17.459035 z M36.952999,15.812 C39.637999,16.366 40.992998,18.139999 40.960999,21.025 40.934999,23.354 39.711998,25.137 37.476999,24.996 34.398998,24.802 32.862,22.464 32.948999,19.496 33.012999,17.316 34.306,15.816 36.952999,15.812 z M1.7354279,11.055469 C2.3133698,11.068293 2.9386292,11.345822 3.4472542,12.042542 3.9382515,12.715542 4.1562538,13.568542 3.4342537,14.200541 1.7732544,15.653542 -0.20085144,12.694144 0.016483307,12.21325 0.14714432,11.583417 0.89074707,11.036724 1.7354279,11.055469 z M16.449707,9.0532265 C17.728325,9.0587597 19.054733,9.2527809 20.405998,9.6529999 26.043999,11.323 27.916998,16.611 24.48,21.342 23.409,22.817 22.194,24.206 20.912998,25.504 17.940998,28.516 18.104,31.646 20.358997,34.928999 20.640999,35.34 20.960999,35.723 21.253998,36.127 23.273998,38.92 24.173,42.023 21.702,44.775999 18.927998,47.865999 15.350998,47.183001 12.212997,45.252001 6.0219994,41.441 5.2210007,34.761&#xD;&#xA;3.7980003,28.481 3.5419998,27.36 3.605999,26.166 3.5960007,26.027 2.6068611,16.024734 8.6359215,9.0194035 16.449707,9.0532265 z M5.2467957,6.1832924 C5.3813286,6.1886406 5.5256233,6.2076244 5.6800003,6.2409992 6.9710007,6.5200005 7.6409988,7.5219994 7.6870003,8.7129993 7.7319984,9.882 6.8569984,10.476 5.7140007,10.278999 4.4029999,10.052999 3.8509979,9.0799999 3.7490005,7.8169994 3.8417511,6.7766247 4.3050613,6.1458588 5.2467957,6.1832924 z M10.249584,3.0472946 C10.316711,3.0439453 10.386189,3.0441246 10.458,3.0480003 11.992001,3.1299992 12.604,4.3050003 12.743999,5.3980007 12.836998,6.8899994 12.139,7.8479996 11.18,7.7649994 9.7749977,7.6429996 8.9920006,6.4659996 8.8610001,5.0179996 8.7644386,3.9417496 9.2426796,3.0975304 10.249584,3.0472946 z M17.202999,1.427 C18.553997,1.4200001 18.955997,2.7040005 19.118,3.9090004 19.128998,5.1520004 18.842999,6.5 17.546997,6.6800003 15.995998,6.8959999 15.127998,5.6289997 15.034,4.2010002 14.940998,2.7789993 15.620998,1.434 17.202999,1.427 z M26.888691,0.0035190582 C26.97765,-0.0013141632 27.065502,-0.0012683868 27.151749,0.0042743683 28.801197,0.11027145 30.080313,1.6710033 30.231424,1.9965 31.481424,4.6875 30.276424,6.7594986 28.043425,8.3324986 26.430424,9.4694996 24.830425,9.1764984 23.654427,7.7244987 21.977425,5.6544991 22.216427,3.3934994 23.826424,1.4235001 23.97121,1.2460327 25.554314,0.076007843 26.888691,0.0035190582 z" VerticalAlignment="Top" Margin="0,15,0,0" HorizontalAlignment="Center"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" RecognizesAccessKey="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource MouseOverButton}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource PressedButton}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Fill" TargetName="border" Value="{StaticResource DisabledButton}"/>
+                            <Setter Property="Stroke" TargetName="border" Value="{StaticResource DisabledStokeImageButton}"/>
+                            <Setter Property="Fill" TargetName="Image" Value="{StaticResource DisabledStokeImageButton}"/>
+                            <Setter Property="Foreground" Value="#dcdce2"></Setter>
+                        </Trigger>
+                        <Trigger Property="IsDefault" Value="False"/>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

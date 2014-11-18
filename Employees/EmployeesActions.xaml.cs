@@ -1,6 +1,7 @@
 ﻿using Employees.ServiceReference1;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,17 +27,24 @@ namespace Employees
             loggedEmployee = _loggedEmployee;
             InitializeComponent();
         }
-        private async void Window_Loaded(object sender, RoutedEventArgs e)
+        private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            await getEmployeesAsync();
+            getEmployeesAsync();
         }
 
-        private async Task getEmployeesAsync()
+        private async void getEmployeesAsync()
         {
             try
             {
                 Service1Client empService = new Service1Client();
-                employeeLB.ItemsSource = await empService.getEmployeesAsync();
+                var templist = empService.getEmployees();
+                List<IEmployee> empList = new List<IEmployee>();
+                templist=await empService.getDeveloperEmployeesAsync();
+                empList.AddRange(templist);
+                templist = await empService.getTechnical_SupportEmployeesAsync();
+                empList.AddRange(templist);
+                templist = null;
+                employeeLB.ItemsSource = empList;
                 empService.Close();
             }
             catch (Exception ex)
@@ -53,12 +61,15 @@ namespace Employees
             fa.ShowDialog();
         }
 
-        private async void MenuItem_Click_1(object sender, RoutedEventArgs e)
+        private void MenuItem_Click_1(object sender, RoutedEventArgs e)
         {
             IEmployee ss = (IEmployee)employeeLB.SelectedItem;
+            Service1Client empService = new Service1Client();
+            ss = empService.getEmployee(ss.Id);
+            empService.Close();
             employeeDetails emd = new employeeDetails(loggedEmployee,ss);
             emd.ShowDialog();
-            await getEmployeesAsync();
+            getEmployeesAsync();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)

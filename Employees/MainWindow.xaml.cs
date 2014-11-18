@@ -19,6 +19,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TAA;
 using WpfAnimatedGif;
 
 namespace Employees
@@ -684,7 +685,7 @@ namespace Employees
             {
                 Log.Instance.Info("open New Employee window ...");
                 dispatcherTimer.Stop();
-                NewEmployee ne = new NewEmployee();
+                NewEmployee ne = new NewEmployee(new NewEmployeeViewModel());
                 ne.ShowDialog();
                 startTimer(3 * 60);
             }
@@ -1070,7 +1071,7 @@ namespace Employees
                 try
                 {
                     dispatcherTimer.Stop();
-                    NewEmployee ne = new NewEmployee();
+                    NewEmployee ne = new NewEmployee(new NewEmployeeViewModel());
                     ne.ShowDialog();
                     startTimer(3 * 60);
                 }
@@ -1150,8 +1151,5 @@ namespace Employees
 
 
     }
-    public class FingerSannedEventArgs : EventArgs
-    {
-        public DPFP.Sample Sample { get; set; }
-    }
+
 }

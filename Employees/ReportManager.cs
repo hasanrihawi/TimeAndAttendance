@@ -307,10 +307,15 @@ namespace Employees
                             reportItem.leave_hours = new TimeSpan();
                             foreach (var item in leave)
                             {
-                                if (item.Attend_Start_Time.Value.Hours <= 12 && item.Attend_End_Time.Value.Hours >= 13)
+                                if (item.Attend_End_Time.Value.Hours == 12)
+                                {
+                                    
+                                }
+                                else if (item.Attend_Start_Time.Value.Hours <= 12 && item.Attend_End_Time.Value.Hours >= 13)
                                 {
                                     reportItem.mondatory_hours += new TimeSpan(1,0,0);
                                 }
+                                 
                                 TimeSpan? s = item.Attend_End_Time - item.Attend_Start_Time;
                                 reportItem.leave_hours += s.Value;
                             }
@@ -359,6 +364,10 @@ namespace Employees
                                 if (item.Attend_Start_Time.Value.Hours == reportItem.start_time.Value.Hour)
                                 {
                                     reportItem.Delay -= reportItem.leave_hours.Value;
+                                    if (item.Attend_End_Time.Value.Hours == 12)
+                                    {
+                                        reportItem.Delay -= new TimeSpan(1,0,0);
+                                    }
                                     if (reportItem.Delay.Value.Ticks < 0)
                                     {
                                         reportItem.overTime = reportItem.overTime + reportItem.Delay.Value.Negate();
