@@ -38,15 +38,15 @@
                         <RadioButton Name="rbGrid" Margin="2,2,0,0" Checked="changeView_Click" Unchecked="changeView_Click">Grid View</RadioButton>
                     </StackPanel>
                 <TextBlock Margin="5">Employees type:</TextBlock>
-                <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
+                <ComboBox Name="empTypeCB" Width="250" HorizontalAlignment="Left" Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
                 <TextBlock Margin="5">Year:</TextBlock>
-                <ComboBox Name="cbYears" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>
+                <ComboBox Name="cbYears" Width="250" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>
                 <TextBlock Margin="5">Month:</TextBlock>
-                <ComboBox Name="cbMonths" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>
+                <ComboBox Name="cbMonths" Width="250" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>
             </StackPanel>
             </GroupBox>
 
-            <telerik:RadListBox Name="emplist" SelectionChanged="emplistS_SelectionChanged" Grid.Row="1" Margin="0,0,0,10">
+            <telerik:RadListBox Name="emplist" SelectionChanged="emplistS_SelectionChanged" Grid.Row="1" Margin="0,0,0,10" Width="300">
                 <telerik:RadListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid>

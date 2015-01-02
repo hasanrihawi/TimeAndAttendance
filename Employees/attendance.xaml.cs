@@ -1,6 +1,7 @@
 ﻿using Employees.ServiceReference1;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -25,7 +26,9 @@ namespace Employees
             InitializeComponent();
         }
 
-        private async void Window_Loaded(object sender, RoutedEventArgs e)
+        EmployeeListViewModel employeeListViewModel = new EmployeeListViewModel();
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
             empTypeCB.SelectedItem = Employee_Type.Developer;
@@ -38,21 +41,28 @@ namespace Employees
             try
             {
                 Service1Client empService = new Service1Client();
-                emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
+                employeeListViewModel.EmployeeList = mapEmployees(empService.getDeveloperEmployees());
+                emplistNew.DataContext = employeeListViewModel.EmployeeList;
                 empService.Close();
-                foreach (var item in emplist.Items)
-                {
-                    emplist.ScrollIntoView(item);
-                }
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("attendance_Window_Loaded", ex);  
+                Log.Instance.ErrorException("attendance_Window_Loaded", ex);
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
             }
         }
 
-        private async void empTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private EmployeeList mapEmployees(IEmployee[] employee)
+        {
+            EmployeeList output = new EmployeeList();
+            foreach (var item in employee)
+            {
+                output.Add(new EmployeeDetail() { Id = item.Id, First_Name = item.First_Name, Last_Name = item.Last_Name, Image = item.Image });
+            }
+            return output;
+        }
+
+        private void empTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             Employee_Type status;
             Enum.TryParse<Employee_Type>(empTypeCB.SelectedValue.ToString(), out status);
@@ -61,53 +71,22 @@ namespace Employees
                 if (status == Employee_Type.Developer)
                 {
                     Service1Client empService = new Service1Client();
-                    emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
+                    employeeListViewModel.EmployeeList = mapEmployees(empService.getDeveloperEmployees());
+                    emplistNew.DataContext = employeeListViewModel.EmployeeList;
                     empService.Close();
-                    foreach (var item in emplist.Items)
-                    {
-                        emplist.ScrollIntoView(item);
-                    }
                 }
                 else if (status == Employee_Type.Technical_Support)
                 {
                     Service1Client empService = new Service1Client();
-                    emplist.ItemsSource = await empService.getTechnical_SupportEmployeesAsync();
+                    employeeListViewModel.EmployeeList = mapEmployees(empService.getTechnical_SupportEmployees());
+                    emplistNew.DataContext = employeeListViewModel.EmployeeList;
                     empService.Close();
-                    foreach (var item in emplist.Items)
-                    {
-                        emplist.ScrollIntoView(item);
-                    }
                 }
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("attendance_empTypeCB_SelectionChanged", ex);   
+                Log.Instance.ErrorException("attendance_empTypeCB_SelectionChanged", ex);
                 MessageBox.Show("There is a problem with connection to the server please check it and try again.");
-            }
-        }
-
-        private childItem FindVisualChild<childItem>(DependencyObject obj) where childItem : DependencyObject
-        {
-            try
-            {
-                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(obj); i++)
-                {
-                    DependencyObject child = VisualTreeHelper.GetChild(obj, i);
-                    if (child != null && child is childItem)
-                        return (childItem)child;
-                    else
-                    {
-                        childItem childOfChild = FindVisualChild<childItem>(child);
-                        if (childOfChild != null)
-                            return childOfChild;
-                    }
-                }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                Log.Instance.ErrorException("attendance_FindVisualChild", ex);   
-                return null;
             }
         }
 
@@ -115,19 +94,14 @@ namespace Employees
         {
             try
             {
-                int count = emplist.Items.Count;
-                foreach (var item in emplist.Items)
+                foreach (var item in employeeListViewModel.EmployeeList)
                 {
-                    ListBoxItem myListBoxItem = (ListBoxItem)(emplist.ItemContainerGenerator.ContainerFromItem(item));
-                    ContentPresenter myContentPresenter = FindVisualChild<ContentPresenter>(myListBoxItem);
-                    DataTemplate myDataTemplate = myContentPresenter.ContentTemplate;
-                    CheckBox target = (CheckBox)myDataTemplate.FindName("ckbEmp", myContentPresenter);
-                    target.IsChecked = true;
+                    item.IsIncluded = true;
                 }
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("attendance_checkAll", ex);   
+                Log.Instance.ErrorException("attendance_checkAll", ex);
             }
         }
 
@@ -135,19 +109,14 @@ namespace Employees
         {
             try
             {
-                int count = emplist.Items.Count;
-                foreach (var item in emplist.Items)
+                foreach (var item in employeeListViewModel.EmployeeList)
                 {
-                    ListBoxItem myListBoxItem = (ListBoxItem)(emplist.ItemContainerGenerator.ContainerFromItem(item));
-                    ContentPresenter myContentPresenter = FindVisualChild<ContentPresenter>(myListBoxItem);
-                    DataTemplate myDataTemplate = myContentPresenter.ContentTemplate;
-                    CheckBox target = (CheckBox)myDataTemplate.FindName("ckbEmp", myContentPresenter);
-                    target.IsChecked = false;
+                    item.IsIncluded = false;
                 }
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("attendance_unCheckAll", ex);   
+                Log.Instance.ErrorException("attendance_unCheckAll", ex);
             }
         }
 
@@ -190,22 +159,19 @@ namespace Employees
                 }
                 #endregion
                 #region get checked employees and for each one set the schedule ranges
-                int count = emplist.Items.Count;
-                for (int i = 0; i < count; i++)
+                foreach (var item in employeeListViewModel.EmployeeList)
                 {
-                    ListBoxItem myListBoxItem = (ListBoxItem)(emplist.ItemContainerGenerator.ContainerFromIndex(i));
-                    ContentPresenter myContentPresenter = FindVisualChild<ContentPresenter>(myListBoxItem);
-                    DataTemplate myDataTemplate = myContentPresenter.ContentTemplate;
-                    CheckBox target = (CheckBox)myDataTemplate.FindName("ckbEmp", myContentPresenter);
-                    if (target.IsChecked == true)
+                    if (item.IsIncluded)
                     {
-                        IEmployee ss = (IEmployee)emplist.Items[i];
                         try
                         {
                             Service1Client empService = new Service1Client();
                             foreach (var rang in ranges)
                             {
-                                empService.newAttend(ss.Id, rang.Start, rang.End, Convert.ToInt32(timeSart.Value), Convert.ToInt32(timeEnd.Value), status,string.Empty);
+                                if (rang.Start == rang.End)
+                                    empService.newAttend(item.Id, rang.Start.Date, rang.End.Date, Convert.ToInt32(timeSart.Value), Convert.ToInt32(timeEnd.Value), status, string.Empty);
+                                else
+                                    empService.newAttend(item.Id, rang.Start, rang.End, Convert.ToInt32(timeSart.Value), Convert.ToInt32(timeEnd.Value), status, string.Empty);
                             }
                             empService.Close();
                         }
@@ -220,7 +186,7 @@ namespace Employees
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("attendance_Add_Attendance", ex);   
+                Log.Instance.ErrorException("attendance_Add_Attendance", ex);
             }
         }
 
@@ -252,7 +218,97 @@ namespace Employees
 
         private void Button_Click_4(object sender, RoutedEventArgs e)
         {
-            
+
+        }
+    }
+
+    public class EmployeeListViewModel : ViewModelBase
+    {
+        private EmployeeList employeeList;
+        public EmployeeList EmployeeList
+        {
+            get { return employeeList; }
+            set
+            {
+                employeeList = value;
+                raisePropertyChanged("EmployeeList");
+            }
+        }
+    }
+
+    public class EmployeeList : ObservableCollection<EmployeeDetail>
+    {
+
+    }
+
+    public class EmployeeDetail : ViewModelBase
+    {
+        private Guid id;
+        public Guid Id
+        {
+            get
+            {
+                return id;
+            }
+            set
+            {
+                id = value;
+                raisePropertyChanged("Id");
+            }
+        }
+        private string first_Name;
+        public string First_Name
+        {
+            get
+            {
+                return first_Name;
+            }
+            set
+            {
+                first_Name = value;
+                raisePropertyChanged("First_Name");
+            }
+        }
+        private string last_Name;
+        public string Last_Name
+        {
+            get
+            {
+                return last_Name;
+            }
+            set
+            {
+                last_Name = value;
+                raisePropertyChanged("Last_Name");
+            }
+        }
+
+        private byte[] image;
+        public byte[] Image
+        {
+            get
+            {
+                return image;
+            }
+            set
+            {
+                image = value;
+                raisePropertyChanged("Image");
+            }
+        }
+
+        private bool isIncluded;
+        public bool IsIncluded
+        {
+            get
+            {
+                return isIncluded;
+            }
+            set
+            {
+                isIncluded = value;
+                raisePropertyChanged("IsIncluded");
+            }
         }
     }
 
