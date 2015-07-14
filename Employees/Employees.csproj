@@ -24,7 +24,7 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>54</ApplicationRevision>
+    <ApplicationRevision>75</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -56,13 +56,19 @@
     <ManifestKeyFile>Employees_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
-    <GenerateManifests>true</GenerateManifests>
+    <GenerateManifests>false</GenerateManifests>
   </PropertyGroup>
   <PropertyGroup>
     <SignManifests>true</SignManifests>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>images\TAAICON.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="DPFPDevNET, Version=1.4.0.1, Culture=neutral, PublicKeyToken=696774c42ee28c57, processorArchitecture=MSIL">
@@ -117,9 +123,6 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
-    <Reference Include="WpfAnimatedGif">
-      <HintPath>..\packages\WpfAnimatedGif.1.4.4\lib\net\WpfAnimatedGif.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -130,59 +133,55 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="attendance.xaml.cs">
+    <Compile Include="Views\attendance.xaml.cs">
       <DependentUpon>attendance.xaml</DependentUpon>
     </Compile>
     <Compile Include="AttendanceReportItem.cs" />
-    <Compile Include="columnsSelect.xaml.cs">
+    <Compile Include="Views\columnsSelect.xaml.cs">
       <DependentUpon>columnsSelect.xaml</DependentUpon>
     </Compile>
     <Compile Include="ConditionalStyleSelector.cs" />
     <Compile Include="Converters\ByteArrayToBitmapImage.cs" />
     <Compile Include="CustomAppoinment.cs" />
-    <Compile Include="empFinalReport.xaml.cs">
+    <Compile Include="Views\empFinalReport.xaml.cs">
       <DependentUpon>empFinalReport.xaml</DependentUpon>
     </Compile>
-    <Compile Include="employeeDetails.xaml.cs">
+    <Compile Include="Views\employeeDetails.xaml.cs">
       <DependentUpon>employeeDetails.xaml</DependentUpon>
     </Compile>
-    <Compile Include="EmployeesActions.xaml.cs">
+    <Compile Include="Views\EmployeesActions.xaml.cs">
       <DependentUpon>EmployeesActions.xaml</DependentUpon>
     </Compile>
-    <Compile Include="employeeSchedule.xaml.cs">
+    <Compile Include="Views\employeeSchedule.xaml.cs">
       <DependentUpon>employeeSchedule.xaml</DependentUpon>
     </Compile>
-    <Compile Include="empMonthlyReport.xaml.cs">
+    <Compile Include="Views\empMonthlyReport.xaml.cs">
       <DependentUpon>empMonthlyReport.xaml</DependentUpon>
     </Compile>
-    <Compile Include="fixAnAction.xaml.cs">
-      <DependentUpon>fixAnAction.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="holidays.xaml.cs">
+    <Compile Include="Views\holidays.xaml.cs">
       <DependentUpon>holidays.xaml</DependentUpon>
     </Compile>
     <Compile Include="Log.cs" />
-    <Compile Include="LoggedScreen.xaml.cs" />
-    <Compile Include="MagicLogIn.xaml.cs">
+    <Compile Include="Views\LoggedScreen.xaml.cs" />
+    <Compile Include="Views\MagicLogIn.xaml.cs">
       <DependentUpon>MagicLogIn.xaml</DependentUpon>
     </Compile>
-    <Compile Include="mainHeader.xaml.cs">
+    <Compile Include="Views\mainHeader.xaml.cs">
       <DependentUpon>mainHeader.xaml</DependentUpon>
     </Compile>
-    <Compile Include="MainScreen.xaml.cs" />
-    <Compile Include="MainWindow.xaml.cs">
-      <DependentUpon>MainWindow.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="Views\MainScreen.xaml.cs" />
+    <Compile Include="ViewModels\LatePersonItem.cs" />
     <Compile Include="ViewModels\MouseBehaviour.cs" />
+    <Compile Include="ViewModels\NewEmployeeViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
-    <Compile Include="NewEmployee.xaml.cs">
+    <Compile Include="Views\NewEmployee.xaml.cs">
       <DependentUpon>NewEmployee.xaml</DependentUpon>
     </Compile>
     <Compile Include="ReportManager.cs" />
-    <Compile Include="Schedules.xaml.cs">
+    <Compile Include="Views\Schedules.xaml.cs">
       <DependentUpon>Schedules.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Schedules2.xaml.cs">
+    <Compile Include="Views\Schedules2.xaml.cs">
       <DependentUpon>Schedules2.xaml</DependentUpon>
     </Compile>
     <Compile Include="Service References\ServiceReference1\Reference.cs">
@@ -190,20 +189,20 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
-    <Compile Include="StandByScreen.xaml.cs">
+    <Compile Include="Views\StandByScreen.xaml.cs">
       <DependentUpon>StandByScreen.xaml</DependentUpon>
     </Compile>
-    <Compile Include="transactionDetailsByDay.xaml.cs">
+    <Compile Include="Views\transactionDetailsByDay.xaml.cs">
       <DependentUpon>transactionDetailsByDay.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UnitConverter.cs" />
-    <Compile Include="Vacations.xaml.cs">
+    <Compile Include="Converters\UnitConverter.cs" />
+    <Compile Include="Views\Vacations.xaml.cs">
       <DependentUpon>Vacations.xaml</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\MainWindowViewModel.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
     <Compile Include="VisualTreeEnumeration.cs" />
-    <Compile Include="watch.xaml.cs">
+    <Compile Include="Views\watch.xaml.cs">
       <DependentUpon>watch.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -222,6 +221,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <Resource Include="images\TAAICON.ico" />
+    <None Include="Properties\app.manifest" />
     <None Include="Service References\ServiceReference1\Employees.ServiceReference1.IAttendance_Transaction.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -292,75 +292,67 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <Page Include="attendance.xaml">
+    <Page Include="Views\attendance.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="columnsSelect.xaml">
+    <Page Include="Views\columnsSelect.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="empFinalReport.xaml">
+    <Page Include="Views\empFinalReport.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="employeeDetails.xaml">
+    <Page Include="Views\employeeDetails.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="EmployeesActions.xaml">
+    <Page Include="Views\EmployeesActions.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="employeeSchedule.xaml">
+    <Page Include="Views\employeeSchedule.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="empMonthlyReport.xaml">
+    <Page Include="Views\empMonthlyReport.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="fixAnAction.xaml">
+    <Page Include="Views\holidays.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="holidays.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="LoggedScreen.xaml">
+    <Page Include="Views\LoggedScreen.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="MagicLogIn.xaml">
+    <Page Include="Views\MagicLogIn.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="mainHeader.xaml">
+    <Page Include="Views\mainHeader.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="MainScreen.xaml">
+    <Page Include="Views\MainScreen.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="MainWindow.xaml">
+    <Page Include="Views\NewEmployee.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="NewEmployee.xaml">
+    <Page Include="Views\Schedules.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Schedules.xaml">
+    <Page Include="Views\Schedules2.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Schedules2.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="StandByScreen.xaml">
+    <Page Include="Views\StandByScreen.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -396,19 +388,19 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Telerik.Windows.Controls.ScheduleView.xaml">
+    <Page Include="Views\Telerik.Windows.Controls.ScheduleView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="transactionDetailsByDay.xaml">
+    <Page Include="Views\transactionDetailsByDay.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Vacations.xaml">
+    <Page Include="Views\Vacations.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="watch.xaml">
+    <Page Include="Views\watch.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -526,9 +518,6 @@
     </PublishFile>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="time_and_date.ico" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="images\breakHour.png" />
     <Resource Include="images\workHours.png" />
   </ItemGroup>
@@ -566,9 +555,6 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="images\DocumentMap.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Image1.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="images\chech_in.png" />

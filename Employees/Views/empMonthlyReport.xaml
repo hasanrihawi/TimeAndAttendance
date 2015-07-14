@@ -78,7 +78,7 @@
             <StackPanel DockPanel.Dock="Top" Margin="0">
                 <d:mainHeader></d:mainHeader>
             </StackPanel>
-            <Grid Name="grid" Margin="10,0">
+            <Grid Name="grid" Margin="10,0" Width="300">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="275"></RowDefinition>
                     <RowDefinition></RowDefinition>

@@ -31,7 +31,9 @@ namespace Employees
             cbEmp.DisplayMemberPath = "Last_Name";
             cbEmp.SelectedValuePath = "Id";
             cbEmp.ItemsSource = emps;
-            cbEmp.SelectedIndex = 11;
+            IEmployee x = emps.Where(e => e.Email.ToUpper().Contains("h.rihawi".ToUpper())).FirstOrDefault();
+            //cbEmp.SelectedValuePath = "First_Name";
+            cbEmp.SelectedItem = x;
             txtPassword.Focus();
         }
 

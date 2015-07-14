@@ -19,7 +19,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using WpfAnimatedGif;
+using TAA;
 
 namespace Employees
 {
@@ -192,18 +192,18 @@ namespace Employees
                                 undoBtn.IsEnabled = false;
                             }
                             #endregion
-                            #region set the user image
-                            if (employee.Image != null)
-                            {
-                                ImageBehavior.SetAnimatedSource(fingurePrint, getImageFromBytearray(employee.Image));
-                            }
-                            else
-                            {
-                                var uri = new Uri("pack://application:,,,/images/unknown-person.jpg");
-                                var bitmap = new BitmapImage(uri);
-                                ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
-                            }
-                            #endregion
+                            //#region set the user image
+                            //if (employee.Image != null)
+                            //{
+                            //    ImageBehavior.SetAnimatedSource(fingurePrint, getImageFromBytearray(employee.Image));
+                            //}
+                            //else
+                            //{
+                            //    var uri = new Uri("pack://application:,,,/images/unknown-person.jpg");
+                            //    var bitmap = new BitmapImage(uri);
+                            //    ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
+                            //}
+                            //#endregion
                             #region set the admin button visibility
                             if (employee.Is_Admin == true)
                             {
@@ -660,9 +660,9 @@ namespace Employees
                        {
 
                            mainLabel.Text = string.Format(message);
-                           var uri = new Uri("pack://application:,,,/images/finger_reader.gif");
-                           var bitmap = new BitmapImage(uri);
-                           ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
+                           //var uri = new Uri("pack://application:,,,/images/finger_reader.gif");
+                           //var bitmap = new BitmapImage(uri);
+                           //ImageBehavior.SetAnimatedSource(fingurePrint, bitmap);
                        }
                        catch (Exception ex)
                        {
@@ -684,7 +684,7 @@ namespace Employees
             {
                 Log.Instance.Info("open New Employee window ...");
                 dispatcherTimer.Stop();
-                NewEmployee ne = new NewEmployee();
+                NewEmployee ne = new NewEmployee(new NewEmployeeViewModel());
                 ne.ShowDialog();
                 startTimer(3 * 60);
             }
@@ -842,8 +842,8 @@ namespace Employees
             {
                 Log.Instance.Info("open fix An Action window ...");
                 dispatcherTimer.Stop();
-                fixAnAction fa = new fixAnAction(employee);
-                fa.ShowDialog();
+                //fixAnAction fa = new fixAnAction(employee);
+                //fa.ShowDialog();
                 Vertify();
                 startTimer(3 * 60);
             }
@@ -1070,7 +1070,7 @@ namespace Employees
                 try
                 {
                     dispatcherTimer.Stop();
-                    NewEmployee ne = new NewEmployee();
+                    NewEmployee ne = new NewEmployee(new NewEmployeeViewModel());
                     ne.ShowDialog();
                     startTimer(3 * 60);
                 }
@@ -1105,15 +1105,15 @@ namespace Employees
             {
                 try
                 {
-                    var controller = ImageBehavior.GetAnimationController(fingurePrint);
-                    if (controller != null)
-                    {
-                        controller.Play();
-                    }
-                    else
-                    {
+                    //var controller = ImageBehavior.GetAnimationController(fingurePrint);
+                    //if (controller != null)
+                    //{
+                    //    controller.Play();
+                    //}
+                    //else
+                    //{
                         tryVertify();
-                    }
+                    //}
                 }
                 catch (Exception ex)
                 {
@@ -1150,8 +1150,5 @@ namespace Employees
 
 
     }
-    public class FingerSannedEventArgs : EventArgs
-    {
-        public DPFP.Sample Sample { get; set; }
-    }
+
 }

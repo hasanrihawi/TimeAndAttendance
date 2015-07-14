@@ -25,7 +25,7 @@ namespace Employees
             InitializeComponent();
         }
 
-        private async void empTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void empTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             Employee_Type status;
             Enum.TryParse<Employee_Type>(empTypeCB.SelectedValue.ToString(), out status);
@@ -34,13 +34,13 @@ namespace Employees
                 if (status == Employee_Type.Developer)
                 {
                     Service1Client empService = new Service1Client();
-                    emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
+                    emplist.ItemsSource = empService.getDeveloperEmployees().OrderBy(c => c.First_Name); 
                     empService.Close();
                 }
                 else if (status == Employee_Type.Technical_Support)
                 {
                     Service1Client empService = new Service1Client();
-                    emplist.ItemsSource = await empService.getTechnical_SupportEmployeesAsync();
+                    emplist.ItemsSource = empService.getTechnical_SupportEmployees().OrderBy(c => c.First_Name);
                     empService.Close();
                 }
             }
@@ -51,7 +51,7 @@ namespace Employees
             }
         }
 
-        private async void Window_Loaded(object sender, RoutedEventArgs e)
+        private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             rbSchedule.IsChecked = true;
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
@@ -68,7 +68,7 @@ namespace Employees
             try
             {
                 Service1Client empService = new Service1Client();
-                emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
+                emplist.ItemsSource = empService.getDeveloperEmployees().OrderBy(c => c.First_Name); 
                 empService.Close();
                 emplist.SelectedItem = emplist.Items[0];
             }

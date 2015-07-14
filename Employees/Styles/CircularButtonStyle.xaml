@@ -1,0 +1,46 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <LinearGradientBrush x:Key="MouseOverBrush" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#878787" Offset="0"/>
+        <GradientStop Color="#878787" Offset="0.5"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PressedBrush" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#cdcdcd" Offset="0"/>
+        <GradientStop Color="#cdcdcd" Offset="0.5"/>
+    </LinearGradientBrush>
+    <Style x:Key="CircularButton" TargetType="{x:Type Button}">
+        <!--<Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="Black" Opacity="0.3" Direction="0" ShadowDepth="1"/>
+            </Setter.Value>
+        </Setter>-->
+        <Setter Property="FontWeight" Value="Regular"></Setter>
+        <Setter Property="FontFamily" Value="Segoe UI"></Setter>
+        <Setter Property="BorderBrush" Value="#252525"></Setter>
+        <Setter Property="Foreground" Value="#5c5c5c"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid Background="Transparent">
+                        <Path x:Name="grid" Data="M62.858186,31.722433 C65.646035,31.720914 68.581285,32.077165 71.665032,32.763166 64.166032,39.513166 56.800035,46.144166 48.261033,53.829164 67.510034,53.829164 85.175035,53.829164 103.10404,53.829164 103.10404,58.702165 103.10404,62.958162 103.10404,67.852167 85.361032,67.852167 67.68403,67.852167 50.008035,67.852167 49.857034,68.302164 49.706033,68.752168 49.556031,69.200166 56.816033,75.701166 64.075036,82.202165 72.362031,89.623163 65.551034,89.623163 60.000031,89.674165&#xD;&#xA;54.451032,89.572168 53.547032,89.556161 52.474034,89.078165 51.784032,88.468164 41.567033,79.460168 31.401032,70.395166 20.724032,60.900163 26.314034,55.931165 31.616033,51.220163 36.916032,46.506166 38.533032,45.068166 40.389031,43.819166 41.718034,42.152166 47.457784,34.951414 54.49466,31.72698 62.858186,31.722433 z M62.304032,7.5721641 C32.224034,7.6581645 7.5870333,31.906164 7.407033,61.604166 7.2270327,91.320161 32.231034,116.04016 62.442033,116.01316 92.62803,115.98817 117.49003,91.264162 117.29303,61.467165 117.09603,31.784166 92.305032,7.4861646 62.304032,7.5721641 z M62.615029,0.00016546249 C96.896035,0.076164722 124.92304,27.867166 124.90804,61.771165 124.89403,95.896165 96.728036,123.63817 62.136033,123.59917 27.832032,123.56116 -0.034967422,95.841165 3.3378601E-05,61.793161 0.036032677,27.426164 27.905034,-0.07783556 62.615029,0.00016546249 z"
+		 Fill="White" Height="30" Canvas.Left="8.711" Stretch="UniformToFill" Canvas.Top="4.811" Width="30.35"/>
+                        <!--<ContentPresenter  Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0" RecognizesAccessKey="True"/>-->
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Fill" TargetName="grid" Value="{StaticResource PressedBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Fill" TargetName="grid" Value="{DynamicResource {x:Static SystemColors.ActiveBorderBrush}}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Fill" TargetName="grid" Value="{StaticResource MouseOverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsDefault" Value="False"/>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

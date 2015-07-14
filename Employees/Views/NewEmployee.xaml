@@ -17,7 +17,7 @@
                         <Image Source="/images/cancel-md.png" Width="30"></Image>
                     </WrapPanel>
                 </Button>
-                <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" Click="addEmpBtn_Click" >
+                <Button Name="btnaddAttend" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" Click="addEmpBtn_Click" IsEnabled="{Binding Ready}">
                     <WrapPanel Margin="5">
                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Save Changes</TextBlock>
                         <Image Source="/images/apply-md.png" Width="30"></Image>
