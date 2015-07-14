@@ -16,13 +16,13 @@
 
                 <StackPanel DockPanel.Dock="Top" Margin="20,0">
                     <TextBlock Margin="5">Employees type:</TextBlock>
-                    <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="10" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
+                    <ComboBox Name="empTypeCB" Width="250" HorizontalAlignment="Left" Margin="10" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
                     <WrapPanel>
                         <Button Content="Check All" Margin="5" Padding="5" Click="Button_Click"></Button>
                         <Button Content="UnCheck All" Margin="5" Padding="5" Click="Button_Click_1"></Button>
                     </WrapPanel>
                 </StackPanel>
-                <ListBox Name="emplist" Margin="5" Padding="5" Grid.Row="1">
+                <ListBox Name="emplistNew" ItemsSource="{Binding}" Margin="5" Padding="5" Grid.Row="1" Width="300">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Grid>
@@ -31,7 +31,7 @@
                                     <ColumnDefinition Width="60"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <CheckBox Name="ckbEmp" Padding="4" Grid.Column="0"  />
+                                <CheckBox Name="ckbEmp" IsChecked="{Binding IsIncluded,Mode=TwoWay}" Padding="4" Grid.Column="0"  />
                                 <Border Grid.Column="1" Margin="5" BorderBrush="Black" BorderThickness="1">
                                     <Image Source="{Binding Path=Image}" Stretch="Fill" Width="50" Height="50" />
                                 </Border>

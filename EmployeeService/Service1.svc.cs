@@ -86,7 +86,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                Employee item = ctx.Employees.Where(c => c.Id == id && ( c.isDeleted == null || c.isDeleted != true)).FirstOrDefault();
+                Employee item = ctx.Employees.Where(c => c.Id == id && (c.isDeleted == null || c.isDeleted != true)).FirstOrDefault();
                 return new IEmployee(item.Id, item.First_Name, item.Last_Name, item.Email, item.FingurePrint, item.Start_Date, item.Is_Active, item.Deactivate_Date, item.Image, item.Employee_Type, item.Salary, item.Is_Admin, item.isDeleted, item.isSync);
             }
         }
@@ -243,7 +243,7 @@ namespace EmployeeService
                 List<Attendance_Transaction> temp = ctx.Attendance_Transaction
                         .Where(c => c.EmployeeId == empID
                         && c.Transaction_Type != Transaction_Type.Extend
-                        && c.Transaction_Date >= currenteDate 
+                        && c.Transaction_Date >= currenteDate
                         && (c.isDeleted == null || c.isDeleted == false)).ToList();
                 temp.Sort((a, b) => a.Transaction_Date.CompareTo(b.Transaction_Date));
                 Attendance_Transaction at = temp.LastOrDefault();
@@ -256,7 +256,7 @@ namespace EmployeeService
             }
         }
 
-        public void updateEmployeeInformation(Guid empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image,byte[] fingerPrint, Employee_Type Employee_Type, int Salary, bool Is_Admin)
+        public void updateEmployeeInformation(Guid empID, string First_Name, string Last_Name, string Email, DateTime Start_Date, bool Is_Active, DateTime Deactivate_Date, byte[] Image, byte[] fingerPrint, Employee_Type Employee_Type, int Salary, bool Is_Admin)
         {
             using (var ctx = new Model1Container())
             {
@@ -300,7 +300,7 @@ namespace EmployeeService
         {
             TimeSpan ts = end.Subtract(start);
             bool[] days;
-            if (ts.Days>0)
+            if (ts.Days > 0)
             {
                 days = new bool[ts.Days];
             }
@@ -316,7 +316,7 @@ namespace EmployeeService
                     days[i] = ctx.Attendance_Transaction
                     .Where(c => c.EmployeeId == empID && c.Transaction_Type == Transaction_Type.Extend
                     && c.Transaction_Date.Day == date.Day && c.Transaction_Date.Month == date.Month && c.Transaction_Date.Year == date.Year
-                    && ( c.isDeleted == null || c.isDeleted == false)).Count() > 0;
+                    && (c.isDeleted == null || c.isDeleted == false)).Count() > 0;
                     i++;
                 }
                 return days;
@@ -388,7 +388,7 @@ namespace EmployeeService
         public int getVacationsThisYear(Guid empID, int year)
         {
             int counter = 0;
-            DateTime lastDayOfYear = new DateTime(year + 1, 1, 1).AddDays(-1);
+            DateTime lastDayOfYear = new DateTime(year + 1, 1, 1).AddDays(1);
             using (var ctx = new Model1Container())
             {
                 List<Monthly_Schedule> list = ctx.Monthly_Schedule
@@ -454,7 +454,7 @@ namespace EmployeeService
         {
             using (var ctx = new Model1Container())
             {
-                Holiday att = new Holiday() { date = date, remarks = description };
+                Holiday att = new Holiday() { id = Guid.NewGuid(), date = date, remarks = description };
                 ctx.Holidays.Add(att);
                 ctx.SaveChanges();
             }

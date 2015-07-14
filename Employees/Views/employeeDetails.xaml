@@ -71,7 +71,7 @@
                         <TextBlock Margin="5" Grid.Column="0" Grid.Row="8" Padding="5">Is Admin:</TextBlock>
                         <CheckBox Name="isAdminchb" Margin="5,15" Grid.Column="1" Grid.Row="8" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>
 
-                        <ToggleButton Name="changeFingerPrintBtn" Margin="5,15" Grid.Column="0" Grid.Row="9" Padding="5" VerticalAlignment="Center" Click="changeFingerPrintBtn_Click" IsChecked="False">
+                        <ToggleButton Name="changeFingerPrintBtn" Visibility="Collapsed" Margin="5,15" Grid.Column="0" Grid.Row="9" Padding="5" VerticalAlignment="Center" Click="changeFingerPrintBtn_Click" IsChecked="False">
                             <ToggleButton.Style>
                                 <Style TargetType="ToggleButton">
                                     <Style.Triggers>
