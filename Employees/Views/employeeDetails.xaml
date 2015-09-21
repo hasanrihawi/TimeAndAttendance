@@ -1,0 +1,94 @@
+﻿<Window x:Class="Employees.employeeDetails"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="clr-namespace:Employees"
+        Title="employeeDetails" Height="718.657" Width="926.866" Loaded="Window_Loaded" WindowState="Maximized" FontSize="18" WindowStyle="None" Icon="/Images/TAAIcon.ico">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="0">
+            <d:mainHeader></d:mainHeader>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                <Button Margin="10" Padding="5" Click="Button_Click" Background="White" BorderBrush="White" IsCancel="true">
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                        <Image Source="/images/cancel-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
+                <Button Name="btnUpdateEmployee" Margin="10" Padding="5" Button.IsDefault ="True" Background="White" BorderBrush="White" Click="btnUpdateEmployee_Click" >
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Save Changes</TextBlock>
+                        <Image Source="/images/apply-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
+            </WrapPanel>
+        </StackPanel>
+        <StackPanel Name="spProfile" DockPanel.Dock="Left" Margin="10">
+            <GroupBox Header="Profile Picture">
+                <StackPanel>
+                    <Image Name="profileImage" Source="/images/unknown-person.jpg" Width="300" Stretch="UniformToFill" Margin="30,50,30,0"></Image>
+                    <Button Content="Choose Image" Margin="30,0,30,0" Click="Button_Click_1"></Button>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Right" Margin="10">
+            <GroupBox Header="Your Information " Padding="20">
+                <StackPanel>
+                    <Grid >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Grid.Row="0" Padding="5" Margin="5">First Name:</TextBlock>
+                        <TextBox Name="firstNametb" Width="150" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Left" Padding="5" Margin="5,5,0,5"></TextBox>
+                        <TextBlock  Grid.Column="0" Grid.Row="1" Padding="5" Margin="5">Last Name:</TextBlock>
+                        <TextBox Name="lastNametb" Width="150" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" Padding="5" Margin="5,5,0,5"/>
+                        <TextBlock Margin="5" Grid.Column="0" Grid.Row="2" Padding="5" >Email:</TextBlock>
+                        <TextBox Name="emailtb" Width="211" Grid.Column="1" Grid.Row="2" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></TextBox>
+                        <TextBlock Margin="5" Grid.Column="0" Grid.Row="3" Padding="5">Type:</TextBlock>
+                        <ComboBox Name="empTypecb" Width="150" Grid.Column="1" Grid.Row="3" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></ComboBox>
+                        <TextBlock Margin="5" Grid.Column="0" Grid.Row="4" Padding="5">Start Date:</TextBlock>
+                        <DatePicker Name="startDateDP" Width="200" Grid.Column="1" Grid.Row="4" Margin="5" Padding="5" HorizontalAlignment="Left"/>
+                        <TextBlock Margin="5,5,5,0" Grid.Column="0" Grid.Row="5" Padding="5" Height="34" VerticalAlignment="Top">Is Active:</TextBlock>
+                        <CheckBox Name="isActivechb" Margin="5,15" Grid.Column="1" Grid.Row="5" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>
+                        <!--<TextBlock Margin="5" Grid.Column="0" Grid.Row="6" Padding="5">Deactivate Date:</TextBlock>
+                        <DatePicker Name="deactiveDateDP" Grid.Column="1" Grid.Row="6" Margin="5" Padding="5"/>-->
+                        <!--<TextBlock Margin="5" Grid.Column="0" Grid.Row="7" Padding="5">Salary:</TextBlock>
+                        <TextBox Name="salarytb" Width="211" Grid.Column="1" Grid.Row="7" Padding="5" Margin="5,5,0,5" HorizontalAlignment="Left"></TextBox>-->
+                        <TextBlock Margin="5" Grid.Column="0" Grid.Row="8" Padding="5">Is Admin:</TextBlock>
+                        <CheckBox Name="isAdminchb" Margin="5,15" Grid.Column="1" Grid.Row="8" Padding="5" VerticalAlignment="Center" Height="14"></CheckBox>
+
+                        <ToggleButton Name="changeFingerPrintBtn" Visibility="Collapsed" Margin="5,15" Grid.Column="0" Grid.Row="9" Padding="5" VerticalAlignment="Center" Click="changeFingerPrintBtn_Click" IsChecked="False">
+                            <ToggleButton.Style>
+                                <Style TargetType="ToggleButton">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter  Property="Content"  Value="Cancel" />
+                                        </Trigger>
+                                        <Trigger Property="IsChecked" Value="False">
+                                            <Setter  Property="Content"  Value="Change finger print" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ToggleButton.Style>
+                        </ToggleButton>
+                        <TextBlock Name="neededtxt" Margin="5" Grid.Column="1" Grid.Row="9" Padding="5" Visibility="Hidden" VerticalAlignment="Center">Please scan your finger 3 times</TextBlock>
+                    </Grid>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </DockPanel>
+</Window>

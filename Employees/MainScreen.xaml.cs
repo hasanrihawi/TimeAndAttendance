@@ -17,7 +17,6 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Employees.ServiceReference1;
-using WpfAnimatedGif;
 
 namespace TAA
 {

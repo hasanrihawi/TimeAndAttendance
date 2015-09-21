@@ -1,0 +1,87 @@
+﻿<Window xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"  x:Class="Employees.employeeSchedule"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="clr-namespace:Employees"
+        Title="employeeSchedule"
+        Height="700.725" Width="1479" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" FontSize="18" WindowState="Maximized" WindowStyle="None" Icon="/Images/TAAIcon.ico">
+    <Window.Resources>
+        <Style TargetType="DataGridRow">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Type}" Value="leave">
+                    <Setter Property="Background" Value="#F5D7D7" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="Vacation">
+                    <Setter Property="Background" Value="#F7EBDF" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="holiday">
+                    <Setter Property="Background" Value="#F7F4DF" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="Weekend">
+                    <Setter Property="Background" Value="#EDF7DF" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top" Margin="0">
+            <d:mainHeader></d:mainHeader>
+        </StackPanel>
+        <Grid Name="grid" Margin="10,0" Width="300">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="310"></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <GroupBox Header="Select View" Grid.Row="0">
+                <StackPanel Grid.Row="0">
+                    <StackPanel>
+                        <RadioButton Name="rbSchedule" Margin="2,6,0,0" Checked="changeView_Click" Unchecked="changeView_Click">Schedule View</RadioButton>
+                        <RadioButton Name="rbGrid" Margin="2,2,0,0" Checked="changeView_Click" Unchecked="changeView_Click">Grid View</RadioButton>
+                    </StackPanel>
+                <TextBlock Margin="5">Employees type:</TextBlock>
+                <ComboBox Name="empTypeCB" Width="250" HorizontalAlignment="Left" Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
+                <TextBlock Margin="5">Year:</TextBlock>
+                <ComboBox Name="cbYears" Width="250" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>
+                <TextBlock Margin="5">Month:</TextBlock>
+                <ComboBox Name="cbMonths" Width="250" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>
+            </StackPanel>
+            </GroupBox>
+
+            <telerik:RadListBox Name="emplist" SelectionChanged="emplistS_SelectionChanged" Grid.Row="1" Margin="0,0,0,10" Width="300">
+                <telerik:RadListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="1" Margin="5" BorderBrush="Black" BorderThickness="1">
+                                <Image Source="{Binding Path=Image}" Stretch="Fill" Width="50" Height="50" />
+                            </Border>
+                            <StackPanel Grid.Column="2" Margin="5">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Path=First_Name}" />
+                                    <TextBlock Text="{Binding Path=Last_Name}" Padding="3,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </telerik:RadListBox.ItemTemplate>
+            </telerik:RadListBox>
+        </Grid>
+
+        <StackPanel DockPanel.Dock="Bottom">
+            <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                <Button Margin="10" Padding="5" Click="Button_Click_2" Background="White" BorderBrush="White" IsCancel="true">
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                        <Image Source="/images/cancel-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
+            </WrapPanel>
+        </StackPanel>
+        <DockPanel Name="ss2" Margin="0,0,20,0" LastChildFill="True">
+
+        </DockPanel>
+    </DockPanel>
+</Window>

@@ -1,0 +1,62 @@
+﻿<Window x:Class="Employees.EmployeesActions"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="clr-namespace:Employees"
+        Title="EmployeesActions"
+        Height="434" Width="985" Loaded="Window_Loaded" FontSize="18" WindowState="Maximized" WindowStyle="None" Icon="/Images/TAAIcon.ico">
+    <Grid>
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Top" Margin="0">
+                <d:mainHeader></d:mainHeader>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                    <Button Margin="10" Padding="5" Click="Button_Click" Background="White" BorderBrush="White" IsCancel="true">
+                        <WrapPanel Margin="5">
+                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                            <Image Source="/images/cancel-md.png" Width="30"></Image>
+                        </WrapPanel>
+                    </Button>
+
+                </WrapPanel>
+            </StackPanel>
+            <StackPanel Name="sbEmp" DockPanel.Dock="Top">
+                <ListBox Name="employeeLB" HorizontalAlignment="Stretch"
+                     Width="{Binding ActualWidth, ElementName=sbEmp}"
+                    Height="{Binding ActualHeight, ElementName=sbEmp}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" ScrollViewer.CanContentScroll="False" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Height="150" Width="160" Margin="10" Background="Transparent">
+                                <StackPanel.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Edit Profile" Click="MenuItem_Click_1"></MenuItem>
+                                        <MenuItem Header="Time Off" Click="MenuItem_Click_3"></MenuItem>
+                                        <MenuItem Header="Delete Employee" Click="MenuItem_Click_4"></MenuItem>
+                                        <MenuItem Header="Deactivate Employee" IsEnabled="{Binding Is_Active}"></MenuItem>
+                                        <MenuItem Header="Add Attendance Schedules" Click="MenuItem_Clicck_1" Command=""></MenuItem>
+                                        <MenuItem Header="View Attendance Schedules" Click="MenuItem_Click_6" Command=""></MenuItem>
+                                        <MenuItem Header="Monthly Report" Click="MenuItem_Click_2"></MenuItem>
+                                    </ContextMenu>
+                                </StackPanel.ContextMenu>
+                                <Image x:Name="imgBlock" IsManipulationEnabled="True" Source="{Binding Image}" Height="90" Width="90" Margin="5"></Image>
+                                <TextBlock TextAlignment="Center" Margin="5">
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0} {1}">
+                                            <Binding Path="First_Name" />
+                                            <Binding Path="Last_Name"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

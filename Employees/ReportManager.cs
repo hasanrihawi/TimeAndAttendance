@@ -675,6 +675,39 @@ namespace Employees
             return strB;
         }
 
+        public static StringBuilder LateListMessageBody(List<LatePersonItem> LateList)
+        {
+            StringBuilder strB = new StringBuilder();
+            //create html & table
+            strB.AppendLine("<html><body><center><" +
+                            "table border='0' align='center' cellpadding='5' cellspacing='0' style='border-collapse:collapse;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
+            strB.AppendLine("<tbody>");
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + DateTime.Now.ToLongDateString()+ ", Late List" + "</td>");
+            strB.AppendLine("</tr>");
+            try
+            {
+                //create table body
+                strB.AppendLine("<tr>");
+                //var rows = GetDataGridRows(dg);
+                foreach (var item in LateList)
+                {
+                    strB.AppendLine("<tr>");
+                    strB.AppendLine("<td style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.EmployeeName + "</td>");
+                    strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + string.Format("{0:D2}:{1:D2}", item.Delay.Hours, item.Delay.Minutes) + "</td>");
+                    strB.AppendLine("</tr>");
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Instance.ErrorException("DailyActionsMessageBody", ex);
+            }
+            strB.AppendLine("</tbody>");
+            ////table footer & end of html file
+            strB.AppendLine("</table></center></body></html>");
+            return strB;
+        }
+
         public static StringBuilder finalReportAsHTML(IEmployee selected, DateTime startDate, DateTime endDate)
         {
             StringBuilder strB = new StringBuilder();
@@ -785,39 +818,6 @@ namespace Employees
                 strB.AppendLine("</table></center></body></html>");
                 #endregion
             }
-            return strB;
-        }
-
-        public static StringBuilder LateListMessageBody(List<LatePersonItem> LateList)
-        {
-            StringBuilder strB = new StringBuilder();
-            //create html & table
-            strB.AppendLine("<html><body><center><" +
-                            "table border='0' align='center' cellpadding='5' cellspacing='0' style='border-collapse:collapse;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
-            strB.AppendLine("<tbody>");
-            strB.AppendLine("<tr>");
-            strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + DateTime.Now.ToLongDateString() + ", Late List" + "</td>");
-            strB.AppendLine("</tr>");
-            try
-            {
-                //create table body
-                strB.AppendLine("<tr>");
-                //var rows = GetDataGridRows(dg);
-                foreach (var item in LateList)
-                {
-                    strB.AppendLine("<tr>");
-                    strB.AppendLine("<td style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.EmployeeName + "</td>");
-                    strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + string.Format("{0:D2}:{1:D2}", item.Delay.Hours, item.Delay.Minutes) + "</td>");
-                    strB.AppendLine("</tr>");
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Instance.ErrorException("DailyActionsMessageBody", ex);
-            }
-            strB.AppendLine("</tbody>");
-            ////table footer & end of html file
-            strB.AppendLine("</table></center></body></html>");
             return strB;
         }
 

@@ -1,0 +1,133 @@
+﻿<Window x:Class="Employees.Vacations"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="clr-namespace:Employees"
+        Title="Vacations" Height="812" Width="990" FontSize="18" Loaded="Window_Loaded" WindowState="Maximized" WindowStyle="None" Icon="/Images/TAAIcon.ico">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="0">
+            <d:mainHeader></d:mainHeader>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="10">
+            <DockPanel>
+                <GroupBox>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Left" Margin="20">
+                            <WrapPanel>
+                                <TextBlock Text="Employee Name:" Margin="5"></TextBlock>
+                                <TextBlock Name="txtName" Text="Hasan Rihawi" Margin="5"></TextBlock>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <TextBlock Text="Vacations taked this year:" Margin="5"></TextBlock>
+                                <TextBlock Name="txtVacations" Text="5" Margin="5"></TextBlock>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <TextBlock Text="Leaves taked this Year:" Margin="5"></TextBlock>
+                                <TextBlock Name="txtLeaves" Text="6" Margin="5"></TextBlock>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Right" Width="200" HorizontalAlignment="Right">
+                            <Image Name="empPic" Margin="20" Width="150" Height="150" HorizontalAlignment="Right"></Image>
+                        </StackPanel>
+                    </DockPanel>
+                </GroupBox>
+
+            </DockPanel>
+            <DockPanel>
+                <GroupBox Name="typeGB" Width="220" Header="Kind of request?">
+                    <StackPanel Name="typeSP" Margin="10">
+                        <RadioButton Name="rbFullDay" Content="Full Day" Margin="5,2" Checked="handelCheckingEvent" Unchecked="handelCheckingEvent"></RadioButton>
+                        <RadioButton Name="rbPartialDay" Content="Partial Day" Margin="5,2" Checked="handelCheckingEvent" Unchecked="handelCheckingEvent"></RadioButton>
+                        <RadioButton Name="rbMultiplt" Content="Multiple Days" Margin="5,2" Checked="handelCheckingEvent" Unchecked="handelCheckingEvent"></RadioButton>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Start and end Date">
+                    <StackPanel Margin="10">
+                        <WrapPanel Margin="5">
+                            <TextBlock Text="Start Date: " VerticalAlignment="Center"></TextBlock>
+                            <DatePicker Name="dpStart" Width="200" HorizontalAlignment="Left"></DatePicker>
+                        </WrapPanel>
+                        <WrapPanel Name="rpEndDate" Margin="5">
+                            <TextBlock Text=" End Date: " VerticalAlignment="Center"></TextBlock>
+                            <DatePicker Name="dpEnd" Width="200" Margin="2,0,0,0" HorizontalAlignment="Left"></DatePicker>
+                        </WrapPanel>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Remarks" Padding="5">
+                    <TextBox Name="txtRemarks"></TextBox>
+                </GroupBox>
+            </DockPanel>
+            <GroupBox Name="gbTimes" Header="Start and end Time">
+                <StackPanel>
+                    <WrapPanel Margin="5">
+                        <TextBlock Text="Start Time: " VerticalAlignment="Center"></TextBlock>
+                        <WrapPanel Margin="10,0,0,0">
+                            <WrapPanel>
+                                <TextBox Name="txtHour" Width="40" FontSize="20" FontWeight="Bold" Text="3" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                <StackPanel>
+                                    <Button Name="btnIncH" Click="btnIncH_Click" Content="▲" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                    <Button Name="btnDecH" Click="btnDecH_Click" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                </StackPanel>
+                            </WrapPanel>
+                            <!--<WrapPanel>
+                                <TextBox Name="txtMin" Width="40" FontSize="20" FontWeight="Bold" Text="00" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                <StackPanel>
+                                    <Button Name="btnIncM" Click="btnIncM_Click" Content="▲" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                    <Button Name="btnDecM" Click="btnDecM_Click" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                </StackPanel>
+                            </WrapPanel>-->
+                            <WrapPanel>
+                                <TextBox Name="txtAM" Width="40" FontSize="20" FontWeight="Bold" Text="PM" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                <StackPanel>
+                                    <Button Name="btnAM" Click="btnAM_Click" Content="▲" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                    <Button Name="btnPM" Click="btnPM_Click" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                </StackPanel>
+                            </WrapPanel>
+                        </WrapPanel>
+                    </WrapPanel>
+                    <WrapPanel Margin="5">
+                        <TextBlock Text=" End Time: " VerticalAlignment="Center"></TextBlock>
+                        <WrapPanel Margin="10,0,0,0">
+                            <WrapPanel Margin="2,0,0,0">
+                                <TextBox Name="txtHourE" Width="40" FontSize="20" FontWeight="Bold" Text="7" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                <StackPanel>
+                                    <Button Name="btnIncHE" Click="btnIncH_ClickE" Content="▲" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                    <Button Name="btnDecHE" Click="btnDecH_ClickE" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                </StackPanel>
+                            </WrapPanel>
+                            <!--<WrapPanel>
+                                <TextBox Name="txtMinE" Width="40" FontSize="20" FontWeight="Bold" Text="00" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                <StackPanel>
+                                    <Button Name="btnIncME" Click="btnIncM_ClickE" Content="▲" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                    <Button Name="btnDecME" Click="btnDecM_ClickE" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                </StackPanel>
+                            </WrapPanel>-->
+                            <WrapPanel>
+                                <TextBox Name="txtAME" Width="40" FontSize="20" FontWeight="Bold" Text="PM" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                <StackPanel>
+                                    <Button Name="btnAME" Click="btnAM_ClickE" Content="▲" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                    <Button Name="btnPME" Click="btnPM_ClickE" Content="▼" Padding="0" Margin="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="25" Width="25"></Button>
+                                </StackPanel>
+                            </WrapPanel>
+                        </WrapPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <WrapPanel HorizontalAlignment="Right" Margin="10,2" >
+                <Button Name="btnaddAttend" Margin="10" Padding="5" Background="White" BorderBrush="White" Click="btnaddAttend_Click" >
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Save Changes</TextBlock>
+                        <Image Source="/images/apply-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
+                <Button Margin="10" Padding="5" Click="Button_Click" Background="White" BorderBrush="White" IsCancel="true">
+                    <WrapPanel Margin="5">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Margin="7">Exit</TextBlock>
+                        <Image Source="/images/cancel-md.png" Width="30"></Image>
+                    </WrapPanel>
+                </Button>
+            </WrapPanel>
+        </StackPanel>
+    </DockPanel>
+</Window>

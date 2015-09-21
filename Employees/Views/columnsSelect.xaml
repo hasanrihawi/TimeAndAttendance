@@ -1,0 +1,16 @@
+﻿<Window x:Class="Employees.columnsSelect"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="columnsSelect" Height="340" Width="300" Loaded="Window_Loaded" WindowStyle="None" WindowStartupLocation="Manual"  Icon="/Images/TAAIcon.ico">
+    <StackPanel>
+    <GroupBox Padding="10,0" Margin="10,10,10,0" Header="Select Columns">
+        <StackPanel Name="spColumns">
+        </StackPanel>
+    </GroupBox>
+        <WrapPanel Margin="10,0">
+            <Button Margin="5" Padding="5" Click="Button_Click_1">Ok</Button>
+            <Button Margin="5" Padding="5" Click="Button_Click">Cancel</Button>
+        </WrapPanel>
+    </StackPanel>
+
+</Window>

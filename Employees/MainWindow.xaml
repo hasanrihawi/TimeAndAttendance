@@ -39,7 +39,7 @@
                 <GroupBox>
                     <StackPanel Margin="10">
                         <TextBlock Name="mainLabel" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="24" Margin="10">Please Scan your finger ...</TextBlock>
-                        <Image Name="fingurePrint" gif:ImageBehavior.AnimatedSource="/images/finger_reader.gif" gif:ImageBehavior.AnimationCompleted="AnimationCompleted" gif:ImageBehavior.AutoStart="False" gif:ImageBehavior.RepeatBehavior="1x" Width="320" Height="320" Stretch="Uniform"></Image>
+                        <!--<Image Name="fingurePrint" gif:ImageBehavior.AnimatedSource="/images/finger_reader.gif" gif:ImageBehavior.AnimationCompleted="AnimationCompleted" gif:ImageBehavior.AutoStart="False" gif:ImageBehavior.RepeatBehavior="1x" Width="320" Height="320" Stretch="Uniform"></Image>-->
                     </StackPanel>
                 </GroupBox>
             </StackPanel>
