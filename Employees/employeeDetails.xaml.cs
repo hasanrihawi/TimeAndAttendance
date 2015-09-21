@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,6 +14,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Employees.ServiceReference1;
 using TAA;
 
 namespace Employees
@@ -193,7 +193,7 @@ namespace Employees
                 neededtxt.Visibility = Visibility.Visible;
                 Enroller = new DPFP.Processing.Enrollment();
                 Capturer = new DPFP.Capture.Capture();
-                MainWindow.FingerprintScanned += new EventHandler<FingerSannedEventArgs>(Instance_FingerprintScanned);
+                //MainWindow.FingerprintScanned += new EventHandler<FingerSannedEventArgs>(Instance_FingerprintScanned);
                 neededtxt.Text = string.Format("Finger Print Samples Needed {0}", Enroller.FeaturesNeeded);
             }
             else

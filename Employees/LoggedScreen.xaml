@@ -213,7 +213,9 @@
                 <StackPanel>
                     <Button Content="Edit Profile Picture" Style="{DynamicResource darkButton}"  Margin="0" IsEnabled="{Binding IsUndoEnabled}" Command="{Binding EditPictureCommand}"></Button>
                     <Button Content="Undo Last Action" Style="{DynamicResource darkButton}"  Margin="0" IsEnabled="{Binding IsUndoEnabled}" Command="{Binding UndoLastActionCommand}"></Button>
-                    <Button Content="Send Monthly Report By Email" Style="{DynamicResource darkButton}" Margin="0" Command="{Binding SendReportByEmailCommand}"></Button>
+                    <Button Content="Get My Report To Email" Style="{DynamicResource darkButton}" Margin="0" Command="{Binding SendReportByEmailCommand}"></Button>
+                    <Button Content="Get Late List To Email" Style="{DynamicResource darkButton}" Margin="0" Command="{Binding SendLateListByEmailCommand}"
+                            Visibility="{Binding IsEmpAdmin,Converter={StaticResource bool2VisibilityConverter}}"></Button>
                     <Button Content="Spesific Time Action" Style="{DynamicResource darkButton}" Margin="0" Command="{Binding SpecificTimeCommand}"></Button>
                     <Button Content="New Employee" Style="{DynamicResource darkButton}" Margin="0" Visibility="{Binding IsEmpAdmin,Converter={StaticResource bool2VisibilityConverter}}"
                             Command="{Binding NewEmployeeCommand}" CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"></Button>

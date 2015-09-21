@@ -30,17 +30,20 @@ namespace Employees
     /// </summary>
     public partial class empMonthlyReport : Window
     {
-        public empMonthlyReport()
+        public empMonthlyReport(Guid userID)
         {
             InitializeComponent();
+            this.userID = userID;
         }
         static bool[] columnsState = null;
+        private Guid userID;
+
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
             this.Close();
         }
 
-        private async void Window_Loaded(object sender, RoutedEventArgs e)
+        private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             ReportManager.report = new List<ReportItem>();
             empTypeCB.ItemsSource = Enum.GetValues(typeof(Employee_Type));
@@ -51,7 +54,7 @@ namespace Employees
             try
             {
                 Service1Client empService = new Service1Client();
-                emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
+                emplist.ItemsSource = empService.getDeveloperEmployees().OrderBy(c => c.First_Name);
                 empService.Close();
             }
             catch (Exception ex)
@@ -121,7 +124,7 @@ namespace Employees
             }
         }
 
-        private async void empTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void empTypeCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             Employee_Type status;
             Enum.TryParse<Employee_Type>(empTypeCB.SelectedValue.ToString(), out status);
@@ -130,13 +133,13 @@ namespace Employees
                 if (status == Employee_Type.Developer)
                 {
                     Service1Client empService = new Service1Client();
-                    emplist.ItemsSource = await empService.getDeveloperEmployeesAsync();
+                    emplist.ItemsSource = empService.getDeveloperEmployees().OrderBy(c => c.First_Name);
                     empService.Close();
                 }
                 else if (status == Employee_Type.Technical_Support)
                 {
                     Service1Client empService = new Service1Client();
-                    emplist.ItemsSource = await empService.getTechnical_SupportEmployeesAsync();
+                    emplist.ItemsSource = empService.getTechnical_SupportEmployees().OrderBy(c => c.First_Name);
                     empService.Close();
                 }
             }
@@ -182,7 +185,7 @@ namespace Employees
                 ReportItem item = (ReportItem)ststusDG.SelectedItem;
                 //DateTime detailTime = new DateTime(item..Year, DateTime.Now.Month, item.day);
                 IEmployee selected = (IEmployee)emplist.SelectedItem;
-                transactionDetailsByDay tdbd = new transactionDetailsByDay(selected, item);
+                transactionDetailsByDay tdbd = new transactionDetailsByDay(userID, selected, item);
                 tdbd.ShowDialog();
                 if (tdbd.edited == true)
                 {
@@ -449,7 +452,7 @@ namespace Employees
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("empMonthlyReport_Getreport", ex);  
+                Log.Instance.ErrorException("empMonthlyReport_Getreport", ex);
             }
         }
     }

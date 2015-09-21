@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Employees.ServiceReference1;
 
 namespace Employees
 {
@@ -28,10 +28,11 @@ namespace Employees
         {
             get { return isedited; }
         }
-        public transactionDetailsByDay(IEmployee _emp, ReportItem _item)
+        public transactionDetailsByDay(Guid userId, IEmployee _emp, ReportItem _item)
         {
             empID = _emp;
             item = _item;
+            this.userId = userId;
             //date = new DateTime(_date.Year, _date.Month, _date.Day, 0, 0, 0);
             InitializeComponent();
         }
@@ -171,35 +172,35 @@ namespace Employees
                         string message = string.Format("Adding Checked In at {0}", newDate);
                         if (MessageBox.Show(message, "Check In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Check_In);
+                            empService.doSpecifiedAction(userId,empID.Id, newDate, Transaction_Type.Check_In);
                         }
                         break;
                     case Transaction_Type.Check_Out:
                         message = string.Format("Adding Checked Out at {0}", newDate);
                         if (MessageBox.Show(message, "Check Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Check_Out);
+                            empService.doSpecifiedAction(userId, empID.Id, newDate, Transaction_Type.Check_Out);
                         }
                         break;
                     case Transaction_Type.Step_In:
                         message = string.Format("Adding Stepped Out at {0}", newDate);
                         if (MessageBox.Show(message, "Step Out Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Step_In);
+                            empService.doSpecifiedAction(userId, empID.Id, newDate, Transaction_Type.Step_In);
                         }
                         break;
                     case Transaction_Type.Step_Out:
                         message = string.Format("Adding Stepped In at {0}", newDate);
                         if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Step_Out);
+                            empService.doSpecifiedAction(userId, empID.Id, newDate, Transaction_Type.Step_Out);
                         }
                         break;
                     case Transaction_Type.Extend:
                         message = string.Format("Adding Extended In at {0}", newDate);
                         if (MessageBox.Show(message, "Step In Action", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                         {
-                            empService.doSpecifiedAction(empID.Id, newDate, Transaction_Type.Extend);
+                            empService.doSpecifiedAction(userId, empID.Id, newDate, Transaction_Type.Extend);
                         }
                         break;
                     default:
@@ -234,5 +235,7 @@ namespace Employees
                 Log.Instance.ErrorException("transactionDetailsByDay_MenuItem_Click", ex);
             }
         }
+
+        public Guid userId { get; set; }
     }
 }

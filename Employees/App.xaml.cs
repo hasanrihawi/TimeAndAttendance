@@ -18,6 +18,7 @@ namespace Employees
         {
             AppDomain.CurrentDomain.UnhandledException += new UnhandledExceptionEventHandler(AppDispatcherUnhandledException);
         }
+
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             //this.DispatcherUnhandledException += new DispatcherUnhandledExceptionEventHandler(AppDispatcherUnhandledException);

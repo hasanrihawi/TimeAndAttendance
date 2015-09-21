@@ -841,12 +841,12 @@ namespace Employees
         {
             try
             {
-                Log.Instance.Info("open fix An Action window ...");
-                dispatcherTimer.Stop();
-                fixAnAction fa = new fixAnAction(employee);
-                fa.ShowDialog();
-                Vertify();
-                startTimer(3 * 60);
+                //Log.Instance.Info("open fix An Action window ...");
+                //dispatcherTimer.Stop();
+                //fixAnAction fa = new fixAnAction(employee);
+                //fa.ShowDialog();
+                //Vertify();
+                //startTimer(3 * 60);
             }
             catch (Exception ex)
             {

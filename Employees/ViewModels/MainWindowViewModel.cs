@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -13,7 +12,10 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
+using Employees.ServiceReference1;
+using Employees.ViewModels;
 using TAA;
+using TAA.Reporting;
 
 namespace Employees
 {
@@ -21,6 +23,7 @@ namespace Employees
     {
         MainScreen mainWindow;
         public NewEmployeeViewModel newEmpVM;
+        //ReportManager reportManager = new ReportManager();
         public MainWindowViewModel(MainScreen _mainWindow)
         {
             mainWindow = _mainWindow;
@@ -39,6 +42,7 @@ namespace Employees
             editPictureCommand = new RelayCommand(new Action<object>(editPictureCommand_Execute));
             undoLastActionCommand = new RelayCommand(new Action<object>(undoLastActionCommand_Execute));
             sendReportByEmailCommand = new RelayCommand(new Action<object>(sendReportByEmailCommand_Execute));
+            SendLateListByEmailCommand = new RelayCommand(SendLateListByEmailCommand_Executed);
 
             newEmployeeCommand = new RelayCommand(new Action<object>(newEmployeeCommand_Execute));
             addScheduleCommand = new RelayCommand(new Action<object>(addScheduleCommand_Execute));
@@ -47,6 +51,8 @@ namespace Employees
             holidaysCommand = new RelayCommand(new Action<object>(holidaysCommand_Execute));
             employeesCommand = new RelayCommand(new Action<object>(employeesCommand_Execute));
         }
+
+
 
         private IEmployee employee;
         public IEmployee Employee
@@ -441,7 +447,7 @@ namespace Employees
                 Service1Client empService = new Service1Client();
                 if (isSpecificTimeEnabled)
                 {
-                    empService.doSpecifiedAction(employee.Id, SpecificDate, Transaction_Type.Check_In);
+                    empService.doSpecifiedAction(Employee.Id, employee.Id, SpecificDate, Transaction_Type.Check_In);
                     sendEmail(Transaction_Type.Check_In, employee, SpecificDate, workedHours, breakHours);
                 }
                 else
@@ -553,7 +559,7 @@ namespace Employees
                 Service1Client empService = new Service1Client();
                 if (isSpecificTimeEnabled)
                 {
-                    empService.doSpecifiedAction(employee.Id, SpecificDate, Transaction_Type.Check_Out);
+                    empService.doSpecifiedAction(employee.Id, employee.Id, SpecificDate, Transaction_Type.Check_Out);
                     sendEmail(Transaction_Type.Check_Out, employee, SpecificDate, workedHours, breakHours);
                 }
                 else
@@ -586,7 +592,7 @@ namespace Employees
                 Service1Client empService = new Service1Client();
                 if (isSpecificTimeEnabled)
                 {
-                    empService.doSpecifiedAction(employee.Id, SpecificDate, Transaction_Type.Step_In);
+                    empService.doSpecifiedAction(employee.Id, employee.Id, SpecificDate, Transaction_Type.Step_In);
                     sendEmail(Transaction_Type.Step_In, employee, SpecificDate, workedHours, breakHours);
                 }
                 else
@@ -613,7 +619,7 @@ namespace Employees
                 Service1Client empService = new Service1Client();
                 if (isSpecificTimeEnabled)
                 {
-                    empService.doSpecifiedAction(employee.Id, SpecificDate, Transaction_Type.Step_Out);
+                    empService.doSpecifiedAction(employee.Id, employee.Id, SpecificDate, Transaction_Type.Step_Out);
                     sendEmail(Transaction_Type.Step_Out, employee, SpecificDate, workedHours, breakHours);
                 }
                 else
@@ -722,7 +728,8 @@ namespace Employees
                 Mouse.OverrideCursor = Cursors.Wait;
                 DateTime startD = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
                 DateTime endD = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month));
-                ReportManager.getSelectedEmployeeReport(employee, startD, endD);
+                report= ReportManager.getSelectedEmployeeReport(employee, startD, endD);
+                //finalReport = reportManager.getFinalReport(employee.Id, startD, endD,report);
                 StringBuilder message = ReportManager.htmlMessageBody(employee, startD, endD);
                 System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
                 MailMessage mail = new MailMessage("REDACTED", employee.Email, "Monthly Report", "your monthly report is in Attachments");
@@ -745,7 +752,77 @@ namespace Employees
             }
         }
 
+        private void SendLateListByEmailCommand_Executed(object obj)
+        {
+            #region Send Late Message To ssgeneral
 
+            List<LatePersonItem> latePeople = new List<LatePersonItem>();
+            List<AbsencePersonItem> AbsencePeople = new List<AbsencePersonItem>();
+            List<PersonLeaveItem> PeopleOnLeave = new List<PersonLeaveItem>();
+            //latenessTimer.Stop();
+            TimeSpan CurrentTime = DateTime.Now.TimeOfDay;
+
+            try
+            {
+                Service1Client empService = new Service1Client();
+                var empList = empService.getEmployees();
+                foreach (var emp in empList)
+                {
+                    ReportItem report = ReportManager.getSelectedEmployeeReport(emp, DateTime.Now.Date, DateTime.Now.AddDays(1).Date).FirstOrDefault();
+                    if (report != null && report.Delay != null && report.Delay.Value > TimeSpan.FromMinutes(30))
+                    {
+                        latePeople.Add(new LatePersonItem() { EmployeeName = emp.First_Name + " " + emp.Last_Name, Delay = report.Delay.Value });
+                    }
+                    if (report.type == Schedule_Type.Attendance && report.actual_attend == null)
+                    {
+                        AbsencePeople.Add(new AbsencePersonItem() { EmployeeName = emp.First_Name + " " + emp.Last_Name });
+                    }
+                    if (report.leave_hours != null && report.leave_hours.Value > new TimeSpan(0,0,1) )
+                    {
+                        PeopleOnLeave.Add(new PersonLeaveItem() { EmployeeName = emp.First_Name + " " + emp.Last_Name, LeaveHours = report.leave_hours.Value });
+                    }
+                }
+                StringBuilder LateListMessage = ReportManager.LateListMessageBody(latePeople);
+
+                #region Send Message
+                Log.Instance.Info("Sending Email ...");
+
+                System.Net.NetworkCredential SMTPUserInfo = new System.Net.NetworkCredential("REDACTED", GetPassword());
+                MailMessage Empmail = new MailMessage("REDACTED", Employee.Email, "Late List Email  -  " + DateTime.Now.ToLongDateString(), LateListMessage.ToString());
+                //MailMessage Ahumail = new MailMessage("REDACTED", "REDACTED@example.com", "Late List Email  -  " + DateTime.Now.ToLongDateString(), LateListMessage.ToString());
+                //MailMessage hasanmail = new MailMessage("REDACTED", "REDACTED@example.com", "Late List Email  -  " + DateTime.Now.ToLongDateString(), LateListMessage.ToString());
+                SmtpClient client = new SmtpClient("mail.messagingengine.com", 587);
+                client.EnableSsl = true;
+                client.Timeout = 10000;
+                Empmail.IsBodyHtml = true;
+                //Ahumail.IsBodyHtml = true;
+                //hasanmail.IsBodyHtml = true;
+                client.Credentials = SMTPUserInfo;
+                try
+                {
+                    client.Send(Empmail);
+                    MessageBox.Show("An Email has sent to you");
+                    //client.Send(Ahumail);
+                    //client.Send(hasanmail);
+                }
+                catch (Exception ex)
+                {
+                    Log.Instance.ErrorException("sendEmail", ex);
+                    MessageBox.Show("Error in seding the email, please try again!");
+                }
+
+
+                #endregion
+
+            }
+            catch (Exception ex)
+            {
+                Log.Instance.ErrorException("Generating Late List Failded", ex);
+            }
+
+
+            #endregion
+        }
 
         private RelayCommand newEmployeeCommand;
         public ICommand NewEmployeeCommand { get { return newEmployeeCommand; } }
@@ -784,7 +861,7 @@ namespace Employees
         private void monthlyReportCommand_Execute(object parameter)
         {
             Log.Instance.Info("open Monthly Report window ...");
-            empMonthlyReport empReport = new empMonthlyReport();
+            empMonthlyReport empReport = new empMonthlyReport(employee.Id);
             empReport.ShowDialog();
         }
 
@@ -798,11 +875,14 @@ namespace Employees
         }
 
         private RelayCommand employeesCommand;
+        public RelayCommand SendLateListByEmailCommand { get; set; }
+        private List<ReportItem> report;
+        //private FinalReport finalReport;
         public ICommand EmployeesCommand { get { return employeesCommand; } }
         private void employeesCommand_Execute(object parameter)
         {
             Log.Instance.Info("open Employees Actions window ...");
-            EmployeesActions emps = new EmployeesActions(employee);
+            EmployeesActions emps = new EmployeesActions(Employee);
             emps.ShowDialog();
         }
 

@@ -1,4 +1,5 @@
 ﻿using Employees.ServiceReference1;
+using Employees.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,10 +44,10 @@ namespace Employees
                 if (selected != null)
                 {
                     Service1Client empService = new Service1Client();
-                    List<IAttendance_Transaction> rangeTrans = empService.getAttendTransByIDDate(selected.Id, startDate,endDate).ToList();
+                    List<IAttendance_Transaction> rangeTrans = empService.getAttendTransByIDDate(selected.Id, startDate, endDate).ToList();
                     List<IMonthly_Schedule> rangeSchedules = empService.getDaySechedByIDDate(selected.Id, startDate, endDate).ToList();
                     bool[] holidays = empService.isDayHoliday(startDate, endDate);
-                    bool[] extends = empService.getExtendOrNot(selected.Id,startDate, endDate);
+                    bool[] extends = empService.getExtendOrNot(selected.Id, startDate, endDate);
                     empService.Close();
                     int i = 0;
                     for (DateTime date = startDate; date.Date < endDate.Date; date = date.AddDays(1))
@@ -309,13 +310,13 @@ namespace Employees
                             {
                                 if (item.Attend_End_Time.Value.Hours == 12)
                                 {
-                                    
+
                                 }
                                 else if (item.Attend_Start_Time.Value.Hours <= 12 && item.Attend_End_Time.Value.Hours >= 13)
                                 {
-                                    reportItem.mondatory_hours += new TimeSpan(1,0,0);
+                                    reportItem.mondatory_hours += new TimeSpan(1, 0, 0);
                                 }
-                                 
+
                                 TimeSpan? s = item.Attend_End_Time - item.Attend_Start_Time;
                                 reportItem.leave_hours += s.Value;
                             }
@@ -366,7 +367,7 @@ namespace Employees
                                     reportItem.Delay -= reportItem.leave_hours.Value;
                                     if (item.Attend_End_Time.Value.Hours == 12)
                                     {
-                                        reportItem.Delay -= new TimeSpan(1,0,0);
+                                        reportItem.Delay -= new TimeSpan(1, 0, 0);
                                     }
                                     if (reportItem.Delay.Value.Ticks < 0)
                                     {
@@ -387,7 +388,7 @@ namespace Employees
                         }
                         #endregion
                         #region Calculate the balance time and if its value very big reset it to zero
-                        
+
                         reportItem.balanceTime = reportItem.overTime - reportItem.Delay - reportItem.cutTime;
                         if (reportItem.cutTime != null && reportItem.Delay != null && reportItem.overTime != null && reportItem.balanceTime != null && Math.Abs(reportItem.balanceTime.Value.TotalHours) > 4)
                         {
@@ -493,7 +494,7 @@ namespace Employees
             }
             catch (Exception ex)
             {
-                Log.Instance.ErrorException("ReportManager_getFinalReport", ex);   
+                Log.Instance.ErrorException("ReportManager_getFinalReport", ex);
             }
             #endregion
         }
@@ -613,10 +614,10 @@ namespace Employees
                     }
                     if (item.balanceTime.HasValue)
                     {
-                        string ss=string.Empty;
+                        string ss = string.Empty;
                         if (item.balanceTime.Value.Ticks < 0)
                             ss += "-";
-                        ss+= Math.Abs(item.balanceTime.Value.Hours).ToString("#0")+":" + Math.Abs( item.balanceTime.Value.Minutes).ToString("00");
+                        ss += Math.Abs(item.balanceTime.Value.Hours).ToString("#0") + ":" + Math.Abs(item.balanceTime.Value.Minutes).ToString("00");
                         strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + ss + "</td>");
                     }
                     else
@@ -778,6 +779,202 @@ namespace Employees
                 strB.AppendLine("<td width='(100 / 2)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Leave Hours" + "</td>");
                 strB.AppendLine("<td width='(100 / 2)%' style='background-color:white;border:2px solid #DDDDDD;'>" + (int)FinalReport.leavesHours.Value.TotalHours + " Hours" + "</td>");
                 strB.AppendLine("</tr>");
+                #endregion
+                strB.AppendLine("</tbody>");
+                ////table footer & end of html file
+                strB.AppendLine("</table></center></body></html>");
+                #endregion
+            }
+            return strB;
+        }
+
+        public static StringBuilder LateListMessageBody(List<LatePersonItem> LateList)
+        {
+            StringBuilder strB = new StringBuilder();
+            //create html & table
+            strB.AppendLine("<html><body><center><" +
+                            "table border='0' align='center' cellpadding='5' cellspacing='0' style='border-collapse:collapse;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
+            strB.AppendLine("<tbody>");
+            strB.AppendLine("<tr>");
+            strB.AppendLine("<td colspan='2' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + DateTime.Now.ToLongDateString() + ", Late List" + "</td>");
+            strB.AppendLine("</tr>");
+            try
+            {
+                //create table body
+                strB.AppendLine("<tr>");
+                //var rows = GetDataGridRows(dg);
+                foreach (var item in LateList)
+                {
+                    strB.AppendLine("<tr>");
+                    strB.AppendLine("<td style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.EmployeeName + "</td>");
+                    strB.AppendLine("<td width='25%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + string.Format("{0:D2}:{1:D2}", item.Delay.Hours, item.Delay.Minutes) + "</td>");
+                    strB.AppendLine("</tr>");
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Instance.ErrorException("DailyActionsMessageBody", ex);
+            }
+            strB.AppendLine("</tbody>");
+            ////table footer & end of html file
+            strB.AppendLine("</table></center></body></html>");
+            return strB;
+        }
+
+        public static StringBuilder fullReportMessageBody(IEmployee selected, DateTime startDate, DateTime endDate)
+        {
+            StringBuilder strB = new StringBuilder();
+            if (selected != null)
+            {
+                strB.AppendLine(finalReportAsHTML(selected, startDate, endDate).ToString());
+                #region Details report
+                strB.AppendLine("<table border= '0' align= 'center' cellpadding= '5' cellspacing= '0' style= 'border-collapse:collapse;table-layout: fixed;background-color:#44557E;border:5px solid #5A698D;color:black;font-family:arial,helvetica,sans-serif;text-align:center;'>");
+                strB.AppendLine("<tbody>");
+                //strB.AppendLine("<tr>");
+                //strB.AppendLine("<td colspan='13' width='25%' style='padding:5px; text-align:center; background-color:#5A698D; color:white;font-size:150%;border:2px solid #5A698D;'>" + string.Format("{0} {1}", ((IEmployee)emplist.SelectedItem).First_Name, ((IEmployee)emplist.SelectedItem).Last_Name) + " monthly report until " + DateTime.Now.ToLongDateString() + "</td>");
+                //strB.AppendLine("</tr>");
+
+                //cteate table header
+                strB.AppendLine("<tr>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Day" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Type" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Schedule Start" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Actual Start" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Schedule End" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Actual End" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Delay" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Over Time" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Cut Time" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Balance Time" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Schedule Attendance" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Actual Attendance" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Breaks" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Is Extended" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "Partial leave" + "</td>");
+                strB.AppendLine("<td width='(100 / 16)%' style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + "State" + "</td>");
+                strB.AppendLine("</tr>");
+
+                //create table body
+                //strB.AppendLine("<tr>");
+                //var rows = GetDataGridRows(dg);
+                #region build table
+                foreach (var item in report)
+                {
+                    strB.AppendLine("<tr>");
+                    strB.AppendLine("<td style='text-align:center;background-color:#F6F6F6;color:#343434;font-size:125%;border:2px solid #DDDDDD;'>" + item.dayAsString + "</td>");
+                    strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.type + "</td>");
+                    if (item.start_time.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.start_time.Value.ToString("hh:mm tt") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.start_time + "</td>");
+                    }
+                    if (item.actual_attend.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.actual_attend.Value.ToString("hh:mm tt") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.actual_attend + "</td>");
+                    }
+                    if (item.end_time.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.end_time.Value.ToString("hh:mm tt") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.end_time + "</td>");
+                    }
+
+                    if (item.actual_leave.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.actual_leave.Value.ToString("hh:mm tt") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.actual_leave + "</td>");
+                    }
+
+                    if (item.Delay.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.Delay.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.Delay + "</td>");
+                    }
+                    if (item.overTime.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.overTime.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.overTime + "</td>");
+                    }
+                    if (item.cutTime.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.cutTime.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.cutTime + "</td>");
+                    }
+                    if (item.balanceTime.HasValue)
+                    {
+                        string ss = string.Empty;
+                        if (item.balanceTime.Value.Ticks < 0)
+                            ss += "-";
+                        ss += Math.Abs(item.balanceTime.Value.Hours).ToString("#0") + ":" + Math.Abs(item.balanceTime.Value.Minutes).ToString("00");
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + ss + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.balanceTime + "</td>");
+                    }
+
+
+
+                    if (item.mondatory_hours.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.mondatory_hours.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.mondatory_hours + "</td>");
+                    }
+                    if (item.attendance_hours.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.attendance_hours.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.attendance_hours + "</td>");
+                    }
+                    if (item.break_hours.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.break_hours.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.break_hours + "</td>");
+                    }
+
+
+                    strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.extended + "</td>");
+
+                    if (item.leave_hours.HasValue)
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.leave_hours.Value.ToString(@"hh\:mm") + "</td>");
+                    }
+                    else
+                    {
+                        strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.leave_hours + "</td>");
+                    }
+                    strB.AppendLine("<td style='background-color:white;border:2px solid #DDDDDD;'>" + item.transResult + "</td>");
+                    strB.AppendLine("</tr>");
+                }
                 #endregion
                 strB.AppendLine("</tbody>");
                 ////table footer & end of html file

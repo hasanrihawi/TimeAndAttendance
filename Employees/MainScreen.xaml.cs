@@ -1,5 +1,4 @@
 ﻿using Employees;
-using Employees.ServiceReference1;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -17,6 +16,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Employees.ServiceReference1;
 using WpfAnimatedGif;
 
 namespace TAA
@@ -597,5 +597,13 @@ namespace TAA
     public class FingerSannedEventArgs : EventArgs
     {
         public DPFP.Sample Sample { get; set; }
+    }
+
+    public enum TransactionsResult : int
+    {
+        Ok = 1,
+        Incomplete = 2,
+        ActionsError = 3,
+        TimeError = 4
     }
 }

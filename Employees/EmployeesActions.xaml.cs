@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -13,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Employees.ServiceReference1;
 
 namespace Employees
 {
@@ -25,6 +25,7 @@ namespace Employees
         public EmployeesActions(IEmployee _loggedEmployee)
         {
             loggedEmployee = _loggedEmployee;
+            this.userId = userId;
             InitializeComponent();
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -56,9 +57,9 @@ namespace Employees
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
-            IEmployee ss = (IEmployee)employeeLB.SelectedItem;
-            fixAnAction fa = new fixAnAction(ss);
-            fa.ShowDialog();
+            //IEmployee ss = (IEmployee)employeeLB.SelectedItem;
+            //fixAnAction fa = new fixAnAction(ss);
+            //fa.ShowDialog();
         }
 
         private void MenuItem_Click_1(object sender, RoutedEventArgs e)
@@ -91,7 +92,7 @@ namespace Employees
 
         private void MenuItem_Click_2(object sender, RoutedEventArgs e)
         {
-            empMonthlyReport empR = new empMonthlyReport();
+            empMonthlyReport empR = new empMonthlyReport(loggedEmployee.Id);
             empR.ShowDialog();
         }
 
@@ -100,6 +101,29 @@ namespace Employees
             IEmployee ss = (IEmployee)employeeLB.SelectedItem;
             Vacations va = new Vacations(ss);
             va.ShowDialog();
+        }
+
+        public Guid userId { get; set; }
+
+        private void MenuItem_Click_4(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (System.Windows.MessageBox.
+                    Show("This Employee will be deleted, Are you sure ?", "Delete Action", System.Windows.MessageBoxButton.YesNo)
+                    == System.Windows.MessageBoxResult.Yes)
+                {
+                    Log.Instance.Info("Delete Action ...");
+                    Service1Client empservice = new Service1Client();
+                    IEmployee ss = (IEmployee)employeeLB.SelectedItem;
+                    empservice.HideEmployee(ss.Id);
+                    empservice.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Instance.ErrorException("Delete Action", ex);
+            }
         }
     }
 }

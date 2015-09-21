@@ -80,46 +80,46 @@
             </StackPanel>
             <Grid Name="grid" Margin="10,0">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="275"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
                     <RowDefinition></RowDefinition>
                 </Grid.RowDefinitions>
                 <StackPanel Grid.Row="0">
-                    <WrapPanel>
-                        <Button Name="btnColumns" Background="White" BorderBrush="White" Click="Button_Click_4">
+                    <Button Name="btnColumns" Background="White" BorderBrush="White" Click="Button_Click_4" HorizontalAlignment="Left" Margin="5,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/images/columns.png" Width="30" Stretch="Uniform"></Image>
+                            <TextBlock VerticalAlignment="Center">Choose Columns</TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <GroupBox Header="Employees type:" Margin="5,0,0,0">
+                        <ComboBox Name="empTypeCB" Width="280" HorizontalAlignment="Left"  Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
+                    </GroupBox>
+                    <GroupBox Header="Date:" Margin="5,0,0,0">
+                        <StackPanel>
+                            <TextBlock  Margin="5,0,0,0">Start Date:</TextBlock>
+                            <DatePicker Name="dpStart" Width="280" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                            <!--<ComboBox Name="cbYears" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>-->
+                            <TextBlock  Margin="5,0,0,0">End Date:</TextBlock>
+                            <DatePicker Name="dpEnd" Width="280" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                            <!--<ComboBox Name="cbMonths" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>-->
+
+                        </StackPanel>
+                    </GroupBox>
+                    <WrapPanel Margin="5,0,0,0">
+                        <Button Background="White" BorderBrush="White" Click="Button_Click_6" FontSize="14">
                             <WrapPanel>
-                                <Image Source="/images/columns.png" Width="30" Stretch="Uniform"></Image>
-                                <TextBlock VerticalAlignment="Center">Choose Columns</TextBlock>
+                                <Image Margin="3" Source="/images/previous.png" Width="20" Stretch="Uniform"></Image>
+                                <TextBlock VerticalAlignment="Center">Previous Month</TextBlock>
+                            </WrapPanel>
+                        </Button>
+                        <Button Background="White" BorderBrush="White" Click="Button_Click_7" FontSize="14">
+                            <WrapPanel>
+                                <TextBlock VerticalAlignment="Center">Next Month</TextBlock>
+                                <Image Margin="3" Source="/images/next.png" Width="20" Stretch="Uniform"></Image>
                             </WrapPanel>
                         </Button>
                     </WrapPanel>
-                    <TextBlock Margin="5">Employees type:</TextBlock>
-                    <ComboBox Name="empTypeCB" Width="200" HorizontalAlignment="Left" Margin="5" ItemsSource="{Binding Employee_Type}" SelectionChanged="empTypeCB_SelectionChanged"></ComboBox>
-                    <TextBlock Margin="5">Start Date:</TextBlock>
-                    <DatePicker Name="dpStart"/>
-                    <!--<ComboBox Name="cbYears" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbYears_SelectionChanged"></ComboBox>-->
-                    <TextBlock Margin="5">End Date:</TextBlock>
-                    <DatePicker Name="dpEnd"/>
-                    <!--<ComboBox Name="cbMonths" Width="200" HorizontalAlignment="Left" Margin="5" SelectionChanged="cbMonths_SelectionChanged"></ComboBox>-->
-                    <WrapPanel>
-                        <WrapPanel VerticalAlignment="Center" Margin="5">
-                            <Button Background="White" BorderBrush="White" Click="Button_Click_6" FontSize="14">
-                                <WrapPanel>
-                                    <Image Margin="3" Source="/images/previous.png" Width="20" Stretch="Uniform"></Image>
-                                    <TextBlock VerticalAlignment="Center">Previous Month</TextBlock>
-                                </WrapPanel>
-                            </Button>
-                        </WrapPanel>
-                        <WrapPanel VerticalAlignment="Center" Margin="5">
-                            <Button Background="White" BorderBrush="White" Click="Button_Click_7" FontSize="14">
-                                <WrapPanel>
-                                    <TextBlock VerticalAlignment="Center">Next Month</TextBlock>
-                                    <Image Margin="3" Source="/images/next.png" Width="20" Stretch="Uniform"></Image>
-                                </WrapPanel>
-                            </Button>
-                        </WrapPanel>
-                    </WrapPanel>
                 </StackPanel>
-                <telerik:RadListBox Name="emplist" SelectionChanged="emplistS_SelectionChanged" Grid.Row="1" Margin="0,0,0,10">
+                <telerik:RadListBox Name="emplist" SelectionChanged="emplistS_SelectionChanged" Width="300" Grid.Row="1" Margin="0,0,0,10">
                     <telerik:RadListBox.ItemTemplate>
                         <DataTemplate>
                             <Grid>
@@ -188,22 +188,22 @@
                 <GroupBox Height="{Binding ActualHeight, ElementName=ss2}">
                     <telerik:RadGridView Name="ststusDG" AutoGenerateColumns="False" SelectionMode="Single" MouseDoubleClick="ststusDG_MouseDoubleClick" GroupRenderMode="Flat" RowStyleSelector="{StaticResource selector}">
                         <telerik:RadGridView.Columns>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding dayAsString}" Header="Date" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding type}" Header="Type" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding start_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Schedule In" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding actual_attend, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="In Time" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding end_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Schedule Out" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding actual_leave, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Out Time" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding Delay, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Late" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding overTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Over Time" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding cutTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Early Out" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding balanceTimeString, TargetNullValue=' --- '}" Header="Balance Time" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding mondatory_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Regular Hrs" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding attendance_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Work Hrs" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding break_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="breaks" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding extended}" Header="Extend" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding leave_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="leave" Width="120" IsReadOnly="True"/>
-                            <telerik:GridViewDataColumn DataMemberBinding="{Binding transResult}" Header="State" IsReadOnly="True"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding dayAsString}" Header="Date" Width="210" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding type}" Header="Type" Width="120" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding start_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Schedule In" Width="120" IsReadOnly="True" IsVisible="False" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding actual_attend, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="In Time" Width="120" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding end_time, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Schedule Out" Width="120" IsReadOnly="True" IsVisible="False" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding actual_leave, StringFormat={}{0:hh':'mm' 'tt}, TargetNullValue=' --- '}" Header="Out Time" Width="120" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding Delay, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Delay" Width="120" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding overTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Over Time" Width="120" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding cutTime, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Early Out" Width="120" IsReadOnly="True" IsVisible="False" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding balanceTimeString, TargetNullValue=' --- '}" Header="Balance Time" Width="120" IsReadOnly="True" IsVisible="False" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding mondatory_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Regular Hrs" Width="120" IsReadOnly="True" IsVisible="False" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding attendance_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="Work Hrs" Width="120" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding break_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="breaks" Width="120" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding extended}" Header="Extend" IsReadOnly="True" IsVisible="False" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding leave_hours, StringFormat={}{0:hh':'mm}, TargetNullValue=' --- '}" Header="leave" Width="120" IsReadOnly="True" TextAlignment="Center" HeaderTextAlignment="Center"/>
+                            <telerik:GridViewDataColumn DataMemberBinding="{Binding transResult}" Header="State" IsReadOnly="True" IsVisible="False" TextAlignment="Center" HeaderTextAlignment="Center"/>
                         </telerik:RadGridView.Columns>
                     </telerik:RadGridView>
                 </GroupBox>

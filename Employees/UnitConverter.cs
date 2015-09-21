@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Data;
+using Employees.ServiceReference1;
 
 namespace Employees
 {
@@ -11,15 +12,15 @@ namespace Employees
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            if (((ReportItem)value).type == ServiceReference1.Schedule_Type.holiday)
+            if (((ReportItem)value).type == Schedule_Type.holiday)
             {
                 return 3;
             }
-            if (((ReportItem)value).type == ServiceReference1.Schedule_Type.Vacation)
+            if (((ReportItem)value).type == Schedule_Type.Vacation)
             {
                 return 4;
             }
-            if (((ReportItem)value).type == ServiceReference1.Schedule_Type.Weekend)
+            if (((ReportItem)value).type == Schedule_Type.Weekend)
             {
                 return 5;
             }

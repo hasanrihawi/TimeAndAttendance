@@ -61,7 +61,7 @@ namespace EmployeeService
         [OperationContract]
         void newAttend(Guid empID, DateTime startDate, DateTime endDate, int startHour, int endHour, Schedule_Type type, string remarks);
         [OperationContract]
-        void doSpecifiedAction(Guid empID, DateTime date, Transaction_Type type);
+        void doSpecifiedAction(Guid userID, Guid empID, DateTime date, Transaction_Type type);
         [OperationContract]
         IAttendance_Transaction getLastAction(Guid empID);
         [OperationContract]

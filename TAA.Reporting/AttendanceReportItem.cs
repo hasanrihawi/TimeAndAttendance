@@ -1,11 +1,11 @@
-﻿using empSyncService.ServiceReference1;
+﻿using EmployeeServiceClient.ServiceReference1;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Employees
+namespace TAA.Reporting
 {
     public class ReportItem
     {
@@ -40,20 +40,11 @@ namespace Employees
                 }
             }
         }
-        //public string overTimeString
-        //{
-        //    get
-        //    {
-        //        return ToHMString(overTime.Value);
-        //    }
-        //}
         public Nullable<TimeSpan> mondatory_hours { get; set; }
         public Nullable<TimeSpan> attendance_hours { get; set; }
         public IsExtended extended { get; set; }
         public Nullable<TimeSpan> break_hours { get; set; }
         public Nullable<TimeSpan> leave_hours { get; set; }
-        
-
         static string ToHMString(TimeSpan timespan)
         {
             if (timespan.Ticks < 0) return "-" + ToHMString(timespan.Negate());
@@ -61,22 +52,22 @@ namespace Employees
             return timespan.Hours.ToString("#0") + ":" + timespan.Minutes.ToString("00");
         }
     }
-    public static class FinalReport
+    public class FinalReport
     {
-        public static TimeSpan mondatoryHours { get; set; }
-        public static TimeSpan attendedHours { get; set; }
-        public static TimeSpan totalDelayshours { get; set; }
-        public static TimeSpan totalOverTimeshours { get; set; }
-        public static TimeSpan totalCuthours { get; set; }
-        public static TimeSpan Balancehours { get; set; }
-        public static int numberOfFiexedRows { get; set; }
-        public static int numberOfDeletedRows { get; set; }
-        public static int workDays { get; set; }
-        public static int attendedDays { get; set; }
-        public static int holidayDays { get; set; }
-        public static int vacationDays { get; set; }
-        public static int weekendDays { get; set; }
-        public static TimeSpan? leavesHours = new TimeSpan();
+        public TimeSpan mondatoryHours { get; set; }
+        public TimeSpan attendedHours { get; set; }
+        public TimeSpan totalDelayshours { get; set; }
+        public TimeSpan totalOverTimeshours { get; set; }
+        public TimeSpan totalCuthours { get; set; }
+        public TimeSpan Balancehours { get; set; }
+        public int numberOfFiexedRows { get; set; }
+        public int numberOfDeletedRows { get; set; }
+        public int workDays { get; set; }
+        public int attendedDays { get; set; }
+        public int holidayDays { get; set; }
+        public int vacationDays { get; set; }
+        public int weekendDays { get; set; }
+        public TimeSpan? leavesHours = new TimeSpan();
     }
 
     public enum IsExtended : int

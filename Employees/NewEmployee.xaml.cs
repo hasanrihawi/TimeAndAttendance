@@ -1,5 +1,4 @@
-﻿using Employees.ServiceReference1;
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,6 +15,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Employees.ServiceReference1;
 using TAA;
 
 namespace Employees
@@ -180,7 +180,7 @@ namespace Employees
             empTypecb.ItemsSource = Enum.GetValues(typeof(Employee_Type));
             empTypecb.SelectedIndex = 0;
             Capturer = new DPFP.Capture.Capture();				// Create a capture operation.
-            MainWindow scanOperation = new MainWindow();
+            //MainWindow scanOperation = new MainWindow();
         }
 
         public byte[] getByteArrayFromImage(BitmapImage imageC)

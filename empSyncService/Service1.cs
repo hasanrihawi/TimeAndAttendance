@@ -9,6 +9,7 @@ using System.Security;
 using System.ServiceProcess;
 using System.Text;
 using System.Timers;
+using Employees.ServiceReference1;
 
 namespace empSyncService
 {
@@ -29,7 +30,7 @@ namespace empSyncService
         protected override void OnStart(string[] args)
         {
             dispatcherTimer.Elapsed += new ElapsedEventHandler(OnTimedEvent);
-            dispatcherTimer.Interval =  1000;
+            dispatcherTimer.Interval = 1000;
             dispatcherTimer.Enabled = true;
         }
 
@@ -40,22 +41,22 @@ namespace empSyncService
             {
                 #region connect to local DB and get data
                 //Log.Instance.Info("connect to local DB and get data ...");
-                ServiceReference1.Service1Client localDB = new ServiceReference1.Service1Client();
-                List<ServiceReference1.IEmployee> employeesList = localDB.getUnSyncEmployees().ToList();
+                Service1Client localDB = new Service1Client();
+                List<IEmployee> employeesList = localDB.getUnSyncEmployees().ToList();
                 List<ServiceReference2.IEmployee> employeesListToSync = new List<ServiceReference2.IEmployee>();
                 foreach (var item in employeesList)
                 {
                     employeesListToSync.Add(new ServiceReference2.IEmployee { Id = item.Id, First_Name = item.First_Name, Last_Name = item.Last_Name, Email = item.Email, FingurePrint = item.FingurePrint, Start_Date = item.Start_Date, Is_Active = item.Is_Active, Deactivate_Date = item.Deactivate_Date, Image = item.Image, Employee_Type = (ServiceReference2.Employee_Type)item.Employee_Type, Salary = item.Salary, Is_Admin = item.Is_Admin, isDeleted = item.isDeleted, isSync = item.isSync });
                 }
 
-                List<ServiceReference1.IAttendance_Transaction> Attendance_TransList = localDB.getUnSyncAttendance_Trans().ToList();
+                List<IAttendance_Transaction> Attendance_TransList = localDB.getUnSyncAttendance_Trans().ToList();
                 List<ServiceReference2.IAttendance_Transaction> Attendance_TransListToSync = new List<ServiceReference2.IAttendance_Transaction>();
                 foreach (var item in Attendance_TransList)
                 {
                     Attendance_TransListToSync.Add(new ServiceReference2.IAttendance_Transaction { Id = item.Id, Transaction_Date = item.Transaction_Date, Transaction_Type = (ServiceReference2.Transaction_Type)item.Transaction_Type, Is_Fixed = item.Is_Fixed, Employee_Id = item.Employee_Id, isDeleted = item.isDeleted, isSync = item.isSync });
                 }
 
-                List<ServiceReference1.IMonthly_Schedule> Monthly_SchedList = localDB.getUnSyncMonthly_Sched().ToList();
+                List<IMonthly_Schedule> Monthly_SchedList = localDB.getUnSyncMonthly_Sched().ToList();
                 List<ServiceReference2.IMonthly_Schedule> Monthly_SchedListToSync = new List<ServiceReference2.IMonthly_Schedule>();
                 foreach (var item in Monthly_SchedList)
                 {
@@ -64,7 +65,7 @@ namespace empSyncService
                 }
 
 
-                List<ServiceReference1.IHolidays> HolidaysList = localDB.getUnSyncHolidays().ToList();
+                List<IHolidays> HolidaysList = localDB.getUnSyncHolidays().ToList();
                 List<ServiceReference2.IHolidays> HolidaysListToSync = new List<ServiceReference2.IHolidays>();
                 foreach (var item in HolidaysList)
                 {
@@ -75,7 +76,7 @@ namespace empSyncService
                 #region upload UnSync data to online database and mark the data as sync
                 //Log.Instance.Info("upload UnSync data to online database and mark the data as sync ...");
                 ServiceReference2.Service1Client onlineDB = new ServiceReference2.Service1Client();
-                if (employeesListToSync.Count >0)
+                if (employeesListToSync.Count > 0)
                 {
                     bool x = onlineDB.SyncEmployee(GetAuth(), employeesListToSync.ToArray());
                     if (x == true)
@@ -93,7 +94,7 @@ namespace empSyncService
                         x = false;
                     }
                 }
-                if (Monthly_SchedListToSync.Count >0)
+                if (Monthly_SchedListToSync.Count > 0)
                 {
                     bool x = onlineDB.SyncIMonthly_Schedule(GetAuth(), Monthly_SchedListToSync.ToArray());
                     if (x == true)
@@ -102,7 +103,7 @@ namespace empSyncService
                         x = false;
                     }
                 }
-                if (HolidaysListToSync.Count >0)
+                if (HolidaysListToSync.Count > 0)
                 {
                     bool x = onlineDB.SyncIHolidays(GetAuth(), HolidaysListToSync.ToArray());
                     if (x == true)
@@ -117,13 +118,13 @@ namespace empSyncService
                 #region send monthly reports to REDACTED@example.com
                 DateTime nowDate = DateTime.Now;
                 if (nowDate.Day == 1 && emailsSent == false)
-	            {
+                {
                     //Log.Instance.Info("send monthly reports to REDACTED@example.com ...");
-		            DateTime previousMonth = nowDate.AddMonths(-1);
+                    DateTime previousMonth = nowDate.AddMonths(-1);
                     DateTime start = new DateTime(previousMonth.Year, previousMonth.Month, 1);
-                    DateTime end = new DateTime(previousMonth.Year, previousMonth.Month, DateTime.DaysInMonth(previousMonth.Year,previousMonth.Month));
-                    ServiceReference1.Service1Client empService = new ServiceReference1.Service1Client();
-                    List<empSyncService.ServiceReference1.IEmployee> emps= empService.getEmployees().ToList();
+                    DateTime end = new DateTime(previousMonth.Year, previousMonth.Month, DateTime.DaysInMonth(previousMonth.Year, previousMonth.Month));
+                    Service1Client empService = new Service1Client();
+                    List<IEmployee> emps = empService.getEmployees().ToList();
                     foreach (var emp in emps)
                     {
                         //Log.Instance.Info(string.Format("Sending to {0} {1}", emp.First_Name, emp.Last_Name));
@@ -145,12 +146,12 @@ namespace empSyncService
                         //client.Send(empmail);
                     }
                     emailsSent = true;
-	            }
-                if (nowDate.Day == DateTime.DaysInMonth(nowDate.Year,nowDate.Month))
+                }
+                if (nowDate.Day == DateTime.DaysInMonth(nowDate.Year, nowDate.Month))
                 {
                     emailsSent = false;
                 }
-	            #endregion
+                #endregion
             }
             catch (Exception ex)
             {
